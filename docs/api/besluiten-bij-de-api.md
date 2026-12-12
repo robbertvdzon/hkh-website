@@ -47,6 +47,7 @@ van het ontwerp, is dit besloten.
 | S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
 | S20 | **De stand van een vraag komt met een wachtende aanroep.** De server antwoordt pas als er iets verandert, of na 25 seconden. Gewoon herhaald opvragen blijft ook werken. In het beheer blijft het herhaald opvragen. |
 | S21 | **Tien vragen tegelijk, in te stellen tot dertig.** Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken. |
+| S22 | **De server krijgt ten minste 32 GB geheugen.** Wat een vraag aan de AI kost, wordt gemeten voordat de server wordt gekocht; de uitkomst bepaalt de standaard voor het aantal vragen tegelijk. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom

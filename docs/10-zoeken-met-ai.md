@@ -55,6 +55,46 @@ Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](0
 - **Test en productie delen het abonnement** en dezelfde container van de AI. Test krijgt een lagere
   grens, zodat proberen op test het zoeken op productie niet stillegt.
 
+## Hoeveel vragen tegelijk
+
+Hoeveel vragen de AI tegelijk mag beantwoorden, is een instelling. De beheerder wijzigt haar in het
+technische beheer, onder Zoeken met AI; herstarten is niet nodig.
+
+| | |
+|---|---|
+| Standaard | 10 vragen tegelijk |
+| In te stellen | van 1 tot 30 |
+| Komt er een vraag bij terwijl het vol is | die wacht op haar beurt; de bezoeker ziet dat het druk is en hoeveel vragen er voor zijn |
+| Langste duur van één vraag | 10 minuten (ook een instelling); daarna wordt ze afgebroken |
+| Terugkijken | het beheer toont per uur of per dag hoeveel er tegelijk liep, hoe lang de wachtrij was en hoe lang mensen wachtten |
+
+Twee dingen begrenzen het aantal:
+
+- **Geheugen en processor van de server.** Elke lopende vraag is een eigen AI-programma in de
+  container van de AI.
+- **De limiet van het abonnement.** Alle vragen delen die. Veel vragen tegelijk maken haar sneller
+  op, en dan ligt de AI stil voor iedereen tot de teller weer op nul gaat.
+
+**Eerst meten.** De tien is een keuze zonder meting. Voordat de server wordt gekocht, wordt gemeten
+wat een vraag kost, op de computer van de ontwikkelaar, met de container van de AI zoals hij straks
+draait:
+
+1. dezelfde reeks proefvragen stellen met 1, 5, 10, 20 en 30 vragen tegelijk;
+2. per reeks noteren: het geheugen en de processor van de container op het drukste moment, hoe lang
+   een vraag duurde, en hoeveel procent van de limiet van het abonnement de reeks kostte;
+3. daaruit volgt hoeveel geheugen één lopende vraag vraagt, en bij welk aantal de vragen merkbaar
+   trager worden.
+
+De uitkomst komt in deze tabel, en bepaalt de standaard en of 32 GB genoeg is.
+
+| Tegelijk | Geheugen op het drukste moment | Processor | Duur per vraag | Van de limiet |
+|---|---|---|---|---|
+| 1 | nog te meten | | | |
+| 5 | | | | |
+| 10 | | | | |
+| 20 | | | | |
+| 30 | | | | |
+
 Het gewone zoeken in het archief heeft geen AI nodig en blijft ook werken als de AI niet
 beschikbaar is.
 

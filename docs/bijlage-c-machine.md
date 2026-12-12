@@ -8,16 +8,19 @@ uitvoeringen, twee soorten Windows, de geschatte kosten en wat de winkel moet we
 | Onderdeel | Minimaal | Aangeraden |
 |---|---|---|
 | Processor | 6 kernen (Ryzen 5 of Core i5) | hetzelfde |
-| Geheugen | 16 GB, met twee vrije plekken | 32 GB |
+| Geheugen | 32 GB, met twee vrije plekken | 32 GB |
 | Opslag | één SSD van 1 TB | twee SSD's van 1 TB in spiegeling |
 | Voeding en kast | eenvoudig, van een goed merk | hetzelfde, met een stillere koeler |
 | Noodstroom | geen | een kleine noodvoeding (UPS) |
 
-Het verschil zit in drie dingen:
+**Geheugen: in beide uitvoeringen 32 GB.** Er draaien zeven containers, waaronder twee keer het
+programma, twee keer de database en de AI. Elke vraag aan de AI die loopt, is een eigen programma
+dat geheugen gebruikt, en er mogen er tien tot dertig tegelijk lopen
+([hoofdstuk 10](10-zoeken-met-ai.md)). Hoeveel dat kost, wordt gemeten; 32 GB is het minimum om
+daar ruimte voor te hebben. Twee plekken blijven vrij om later uit te breiden.
 
-- **Geheugen.** Er draaien zeven containers, waaronder twee keer het programma, twee keer de
-  database en de AI. 16 GB is naar schatting genoeg om te beginnen; 32 GB geeft ruimte. Dit is een
-  schatting, geen meting. Geheugen is nu duur, en uitbreiden kan later.
+Het verschil zit in twee dingen:
+
 - **Twee SSD's in spiegeling.** Gaat er één stuk, dan draait de server door en gaat er niets
   verloren. Met één SSD is de back-up naar een andere plek het enige vangnet, en ligt de server
   stil tot er een nieuwe in zit.
@@ -57,12 +60,12 @@ SSD's zijn in 2026 ongeveer twee keer zo duur geworden; die prijzen kunnen snel 
 |---|---|---|
 | Processor, 6 kernen | 190 | 200 |
 | Moederbord | 120 | 140 |
-| Geheugen | 220 (16 GB) | 430 (32 GB) |
+| Geheugen | 430 (32 GB) | 430 (32 GB) |
 | SSD | 175 (één) | 350 (twee) |
 | Kast, voeding en koeler | 130 | 185 |
 | Noodvoeding | geen | 120 |
 | Bouwen en Windows installeren | 100 | 120 |
-| **De computer** | **ongeveer 935** | **ongeveer 1.545** |
+| **De computer** | **ongeveer 1.145** | **ongeveer 1.545** |
 
 Met de licentie erbij, via TechSoup:
 

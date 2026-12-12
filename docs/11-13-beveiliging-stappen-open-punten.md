@@ -31,7 +31,8 @@
 ## 12. Stappen
 
 1. **Proef en server.** Eerst op een willekeurige Windows-computer proberen: Podman, een container
-   met Claude Code op het abonnement, en vanzelf starten na een herstart. Daarna de server kopen en
+   met Claude Code op het abonnement, en vanzelf starten na een herstart. Ook: meten wat een vraag
+   aan de AI kost bij 1 tot 30 vragen tegelijk ([hoofdstuk 10](10-zoeken-met-ai.md)). Daarna de server kopen en
    inrichten: de nieuwe repository `hkh-website` met een leeg `hkh-server`, de containers, de
    bijwerker en de back-up. Tegelijk: de map
    `dev` op de hosting, en publiceren daarheen vanaf de eigen computer.

@@ -99,7 +99,7 @@ alleen code (sjablonen, opmaak, programma).
 
 | | Nagemaakte hosting op de eigen computer | `dev` op de echte hosting |
 |---|---|---|
-| Wat het is | één extra container: een webserver met een ftp-server ervoor | het subdomein `dev` ([hoofdstuk 3](03-hosting.md)) |
+| Wat het is | de bestaande container `zcbs` uit hkh-workflow: een webserver met ftp ervoor | het subdomein `dev` ([hoofdstuk 3](03-hosting.md)) |
 | Waarvoor | het dagelijkse bouwen en de automatische tests | controleren wat thuis niet na te maken is |
 | Hoe vaak | bij elke wijziging | af en toe, en altijd vóór iets naar `test` gaat |
 | Snelheid | publiceren duurt een seconde, werkt ook zonder internet | zoals het straks echt is |
@@ -115,6 +115,58 @@ Op `dev` wordt gecontroleerd wat alleen de echte hosting kan laten zien:
 - of de regels in `.htaccess` daar werken, want dat hangt af van wat de hoster toestaat;
 - hoe lang het publiceren van de hele site echt duurt;
 - of de site vanaf dat adres goed met de API praat.
+
+### Alles lokaal draaien
+
+De hele opzet draait op de computer van de ontwikkelaar (een MacBook), met de Windows-testlaptop
+erbij voor hkh-workflow. Er is geen Windows-server, geen echte hosting en geen tunnel voor nodig.
+
+| Onderdeel | Waar het draait | Hoe het wordt bereikt |
+|---|---|---|
+| `hkh-server` | op de MacBook, uit de IDE of als container | `http://localhost:8080` |
+| het beheer | uitgeleverd door `hkh-server` | `http://localhost:8080/beheer/` |
+| de database | container op de MacBook | alleen door `hkh-server` |
+| de AI | container op de MacBook, met de inlog van het abonnement | alleen door `hkh-server` |
+| de bijwerker | container op de MacBook | alleen door `hkh-server` |
+| de nagemaakte hosting | de bestaande container `zcbs` uit hkh-workflow (`tools/docker/zcbs`) | de site op `http://localhost:8081`, ftp op poort 2121 |
+| hkh-workflow | de Windows-testlaptop | meldt zich bij `http://<adres van de MacBook>:8080` |
+
+**De nagemaakte hosting bestaat al.** De container `zcbs` uit hkh-workflow heeft een webserver met
+ftp en sftp ervoor, en de bestanden van ZCBS erin. `hkh-server` gebruikt hem voor twee dingen, net
+als straks de echte hosting: de site ernaartoe sturen, en het archief inlezen uit de bestanden van
+ZCBS. De site komt in een eigen map naast die van ZCBS, zodat hkh-workflow en `hkh-server` elkaar
+niet in de weg zitten.
+
+**De Windows-laptop bereikt de MacBook over het thuisnetwerk.** Dat doet hij nu al voor ftp. In het
+instellingenbestand van de container staat daarvoor `BIND_ADDRESS=0.0.0.0`, met het adres van de
+MacBook als `PASV_ADDRESS`. Voor `hkh-server` komt er één ding bij: hij luistert ook op het
+thuisnetwerk, en hkh-workflow krijgt als adres van de server het adres van de MacBook met poort
+8080. De sleutel van hkh-workflow is een proefsleutel uit het instellingenbestand voor ontwikkelen.
+
+**Starten.**
+
+1. de nagemaakte hosting: `docker compose up -d` in `tools/docker/zcbs` van hkh-workflow;
+2. de containers van deze repository: de database, de AI en de bijwerker, met één opdracht;
+3. `hkh-server` uit de IDE, met de instellingen voor ontwikkelen;
+4. op de Windows-laptop hkh-workflow, als die meedoet.
+
+Stap 2 en 3 worden uitgewerkt als de repository zijn eerste code heeft; de opdrachten komen dan
+hier te staan.
+
+**Wat lokaal anders is dan straks.**
+
+| | Lokaal | Straks |
+|---|---|---|
+| Inloggen met Google | een eigen nummer bij Google voor `localhost` | één per omgeving |
+| Sturen naar de hosting | ftp naar de container | FTPS naar de hoster |
+| E-mail | wordt niet verstuurd; het beheer toont wat er verstuurd zou zijn | via de SMTP-server |
+| De AI | hetzelfde abonnement; vragen tellen mee voor de limiet | hetzelfde |
+| Back-up | naar een map op de MacBook | naar de netwerkschijf en de hosting |
+
+**Wat lokaal niet te testen is:** Podman op Windows, vanzelf starten na een herstart, BitLocker en
+de netwerkschijf (daarvoor is de proef op een Windows-computer, stap 1 van
+[hoofdstuk 12](11-13-beveiliging-stappen-open-punten.md)); en de echte hosting en de tunnel
+(daarvoor is `dev`).
 
 ### De dagelijkse gang
 
