@@ -205,7 +205,7 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const assistantSettings = { model: 'large', concurrent: 2, maxSeconds: 180, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
+const assistantSettings = { model: 'large', concurrent: 2, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
 const C = {
@@ -426,7 +426,7 @@ const T = {
     
   },
   assistantSettings: {
-    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken',
+    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     shortAnswerFirst: 'of de AI eerst een kort antwoord geeft en daarna de toelichting',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',
