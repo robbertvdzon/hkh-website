@@ -4,6 +4,9 @@
 
 - **Geheimen** (ftp-wachtwoord, databasewachtwoord, sleutels) staan in een instellingenbestand op de
   server, buiten de repository. Deze repository is openbaar.
+- **Het beheer staat op de server, niet op de hosting.** Op de hosting draait ook het oude
+  WordPress. Wie daar een bestand van het beheerscherm zou kunnen wijzigen, kan de inlog van de
+  beheerder opvangen. Daarom levert `hkh-server` het scherm zelf uit ([hoofdstuk 3](03-hosting.md)).
 - **Ftp-accounts.** Drie accounts, `new`, `test` en `dev`, die elk alleen in de map van hun eigen
   omgeving kunnen ([hoofdstuk 3](03-hosting.md)). Daarnaast het bestaande account voor ZCBS: hkh-workflow schrijft
   ermee, `hkh-server` productie leest er alleen mee. Een alleen-lezen ftp-account kan de hosting
@@ -62,13 +65,12 @@ dan bij de HKH en niet meer thuis.
 | Zoeken met AI | welke vorm van het Claude-abonnement; staan de voorwaarden gebruik via de website toe; hoeveel vragen per dag | HKH |
 | Onderzoeksapp | mee naar de hosting of vervallen | HKH |
 | Namen op de hosting | botst `/archief/` met een map van ZCBS | maplijst van de hosting |
-| Subdomeinen en ftp-accounts | zes subdomeinen aanmaken (`new`, `test`, `dev` en hun beheer), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |
+| Subdomeinen en ftp-accounts | drie subdomeinen aanmaken (`new`, `test`, `dev`), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |
 | De nieuwe server | Windows Server of Windows 11 Pro; de minimale of de aangeraden uitvoering; aanmelden bij TechSoup; offerte bij een computerwinkel ([bijlage C](bijlage-c-machine.md)) | HKH |
 | Beheer op afstand van de server | hoe wordt er ingelogd als de bijwerker niet werkt | HKH |
 | Windows-updates | wie doet ze, en wanneer mag de server herstarten | HKH |
 | Niet-gepubliceerde stukken en de AI | mag de AI stukken gebruiken die nog niet openbaar zijn, zoals recente nummers van Heemskring; keuze 1 tot en met 4 in [hoofdstuk 5](05-hkh-server.md). Andere niet-gepubliceerde stukken gebruikt de AI nooit | HKH |
 | Bestanden van ZCBS | waar staan de gegevensbestanden, hoe zijn ze opgebouwd, waar staat het kenmerk gepubliceerd, en waaraan is een stuk van Heemskring te herkennen; staan pdf's van niet-gepubliceerde stukken in een openbare map | beheerder van ZCBS |
-| Subdomeinen voor het beheer | `new-admin`, `test-admin` en `dev-admin` aanmaken; wel of geen wachtwoord van de hosting op het beheer | beheerder van de hosting en HKH |
 | Dossiers en artikelen | de serverkant niet overzetten ([bijlage A7](bijlage-a-adressen.md)) | HKH |
 | Afbeeldingen van het archief | rechtstreeks van de hosting in plaats van via de server ([hoofdstuk 5](05-hkh-server.md)); waar komen de miniaturen van pdf-scans te staan, en hoeveel ruimte kost dat | ontwikkelaar en de beheerder van de hosting |
 | Back-up buiten het gebouw | de versleutelde kopie op de hosting ([hoofdstuk 4](04-windows-server.md)) of een andere plek | HKH |

@@ -16,7 +16,7 @@ Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunt
 
 | Bestand | Waar het over gaat |
 |---|---|
-| [3. De hosting](03-hosting.md) | de subdomeinen voor de site en het beheer, de ftp-accounts, de wissel van `www` |
+| [3. De hosting](03-hosting.md) | de subdomeinen voor de site, waar het beheer staat, de ftp-accounts, de wissel van `www` |
 | [4. De Windows-server](04-windows-server.md) | de containers, Podman, de machine, bijwerken op afstand, hkh-workflow, de opslag |
 | [5. Het programma `hkh-server`](05-hkh-server.md) | de modules, opnieuw beginnen in een nieuwe repository, het archief inlezen, niet-gepubliceerde stukken |
 | [6 tot en met 8. Publiceren, omgevingen en uitrollen](06-08-publiceren-en-omgevingen.md) | publiceren naar de hosting; test, productie en ontwikkelen; uitrollen zonder pijplijn |

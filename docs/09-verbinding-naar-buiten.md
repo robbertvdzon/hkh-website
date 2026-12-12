@@ -1,7 +1,8 @@
 # 9. Verbinding naar buiten
 
 De API op de Windows-server moet van buiten te bereiken zijn, voor bezoekers en voor de redactie
-thuis. Het adres wordt `api.historischekringheemskerk.nl`.
+thuis. Het adres wordt `api.historischekringheemskerk.nl`; voor test `api-test.historischekringheemskerk.nl`.
+Op hetzelfde adres staat het beheerscherm, onder `/beheer/`.
 
 ## Gekozen: een tunnel van Cloudflare
 
@@ -18,7 +19,7 @@ De domeinnaam van de HKH blijft waar hij is. Zo wordt het ingericht:
 3. **Cloudflare neemt het adres `api.historischekringheemskerk.nl` aan** en stuurt het verkeer door
    de tunnel naar `hkh-server`.
 
-De site en het beheer gebruiken alleen `api.historischekringheemskerk.nl`. Het nieuwe domein is de
+De site gebruikt alleen `api.historischekringheemskerk.nl`; het beheer staat daar zelf. Het nieuwe domein is de
 kapstok waar de tunnel aan hangt; bezoekers krijgen het niet te zien. De website, de mail en alle
 bestaande regels van de domeinnaam blijven zoals ze zijn.
 

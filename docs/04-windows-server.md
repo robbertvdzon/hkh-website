@@ -143,8 +143,8 @@ vastloopt:
 
 | Wat loopt vast | Hoe het wordt teruggezet |
 |---|---|
-| Test start niet meer na een nieuwe versie | in het beheer van productie (`admin`) test terugzetten naar de vorige versie |
-| Productie start niet meer na een nieuwe versie | in het beheer van test (`test-admin`) productie terugzetten naar de vorige versie |
+| Test start niet meer na een nieuwe versie | in het beheer van productie test terugzetten naar de vorige versie |
+| Productie start niet meer na een nieuwe versie | in het beheer van test productie terugzetten naar de vorige versie |
 
 De gewone volgorde is daarom: eerst test bijwerken en daar kijken of alles werkt, daarna
 productie. Gaat het bij test mis, dan heeft geen bezoeker er last van en staat het met een paar

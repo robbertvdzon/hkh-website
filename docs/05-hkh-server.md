@@ -10,8 +10,8 @@ Twee namen lopen makkelijk door elkaar:
 
 - **`hkh-server`** is het programma op de Windows-server. Het is de hele API: voor bezoekers van de
   site én voor het beheer.
-- **Het beheer** is de schermen op `admin`, die op de hosting staan ([hoofdstuk 3](03-hosting.md)). Die gebruiken
-  een deel van de API, na inloggen.
+- **Het beheer** is de schermen op `/beheer/`, die `hkh-server` zelf uitlevert ([hoofdstuk 3](03-hosting.md)). Die
+  gebruiken een deel van de API, na inloggen.
 
 Er is dus geen apart programma voor het beheer. Binnen `hkh-server` is het een eigen groep modules.
 Daar is voor gekozen omdat:
@@ -113,20 +113,19 @@ volstaat.
 ## Waar het beheerscherm staat
 
 Het beheerscherm (`website/admin`) is HTML en JavaScript, zonder eigen programma erachter. Het logt
-in met een code die het bij elke aanroep meestuurt, en werkt daardoor ook als het op een ander
-adres staat dan de server.
+in met een code die het bij elke aanroep meestuurt.
 
-Het komt op de hosting, op een eigen subdomein ([hoofdstuk 3](03-hosting.md)). De Windows-server is dan een zuivere
-API: hij geeft alleen gegevens en levert geen schermen.
+`hkh-server` levert het zelf uit, op `/beheer/`, via de verbinding naar buiten. Het staat niet op de
+hosting ([hoofdstuk 3](03-hosting.md)): wie daar een bestand zou kunnen wijzigen, zou anders de inlog
+van de beheerder kunnen opvangen.
 
-- **Bijwerken:** `hkh-server` stuurt het beheerscherm mee bij het publiceren, naar de map van het
-  beheer. Scherm en server passen daardoor altijd bij elkaar.
-- **Als de server uit staat:** het scherm opent en meldt dat de server niet bereikbaar is.
-- **Bescherming:** inloggen met Google, rechten per redacteur, een grens aan het aantal pogingen,
-  en naar keuze een wachtwoord van de hosting op het hele subdomein.
+- **Bijwerken:** het scherm zit in de image van `hkh-server`. Scherm en server passen daardoor
+  altijd bij elkaar.
+- **Als de server uit staat:** dan is er geen beheer. Terugzetten kan via het beheer van de andere
+  omgeving.
+- **Bescherming:** inloggen met Google, rechten per persoon, en een grens aan het aantal pogingen.
 
-De API krijgt het adres `api.` van de HKH ([hoofdstuk 9](09-verbinding-naar-buiten.md)). De site en de API vallen dan onder
-hetzelfde domein, zodat de browser ook cookies meestuurt.
+De API krijgt het adres `api.` van de HKH ([hoofdstuk 9](09-verbinding-naar-buiten.md)). Er worden geen cookies gebruikt.
 
 ## Het archief inlezen
 

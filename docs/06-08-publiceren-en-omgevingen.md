@@ -75,7 +75,7 @@ map van `test`.
 | Database | eigen container | eigen container | eigen, lokaal |
 | Publiceert naar | `new` (later `www`) | `test` | `dev` |
 | Ftp-account | `new`: alleen de map van productie | `test`: alleen de map van test | `dev`: alleen de map van ontwikkelen |
-| Beheer op | `new-admin` (later `admin`) | `test-admin` | `dev-admin` |
+| Beheer op | `api…/beheer/` | `api-test…/beheer/` | de eigen computer |
 | Versie | de versie die op test is goedgekeurd | de versie die de ontwikkelaar daar neerzet | wat er op dat moment wordt gebouwd |
 | Balk in het beheer | geen | "testomgeving" | "ontwikkelomgeving" |
 

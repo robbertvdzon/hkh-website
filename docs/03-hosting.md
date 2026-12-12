@@ -1,46 +1,50 @@
 # 3. De hosting
 
-Op de hosting komen zes subdomeinen bij, elk met een eigen map: drie voor de site en drie voor het
-beheer.
+Op de hosting komen drie subdomeinen bij, elk met een eigen map. Op de hosting staat alleen de
+publieke site. Het beheer staat er niet: dat levert `hkh-server` zelf uit (zie hieronder).
 
 | Adres | Map | Inhoud | Wie schrijft erin |
 |---|---|---|---|
 | `www` | hoofdmap | nu WordPress en ZCBS | niemand van ons, tot de wissel |
 | `new` | eigen map | de nieuwe site, met de echte inhoud | hkh-server productie |
-| `new-admin` | eigen map | het beheer van productie | hkh-server productie |
 | `test` | eigen map | de testsite | hkh-server test |
-| `test-admin` | eigen map | het beheer van test | hkh-server test |
 | `dev` | eigen map | proefinhoud tijdens het bouwen | de ontwikkelaar, vanaf de eigen computer |
-| `dev-admin` | eigen map | het beheer tijdens het bouwen | de ontwikkelaar, vanaf de eigen computer |
 
 Een subdomein en geen submap, omdat alle links in de site bij de hoofdmap beginnen (`/assets/…`,
 `/nieuws/…`). `test` krijgt een wachtwoord via de hosting. Alle subdomeinen zeggen tegen
-zoekmachines dat ze niet geïndexeerd mogen worden; voor de site geldt dat tot de wissel, voor het
-beheer altijd.
+zoekmachines dat ze niet geïndexeerd mogen worden, tot de wissel.
 
-Bij de wissel wordt `new` de site op `www`, en krijgt `new-admin` de naam `admin`.
+Bij de wissel wordt `new` de site op `www`.
 
-## Het beheer op een eigen adres
+## Het beheer staat niet op de hosting
 
-Het beheer staat los van de site, op een eigen subdomein. Dat heeft drie voordelen:
+Het beheerscherm wordt uitgeleverd door `hkh-server` zelf, via de verbinding naar buiten
+([hoofdstuk 9](09-verbinding-naar-buiten.md)): `api.historischekringheemskerk.nl/beheer/` voor productie en
+`api-test.historischekringheemskerk.nl/beheer/` voor test. Tijdens het bouwen draait het op de
+computer van de ontwikkelaar.
 
-- **De site en het beheer zitten voor de browser in aparte hokjes.** De inlog van een redacteur
-  wordt bewaard bij het adres van het beheer. Een fout in een pagina van de site kan daar niet bij.
-- **Een extra slot is eenvoudig.** De hosting kan op het hele subdomein van het beheer een
-  wachtwoord zetten, vóór het eigen inlogscherm. Dat is een goedkope tweede drempel.
-- **Los bij te werken.** Een wijziging aan het beheer raakt de bestanden van de site niet, en
-  omgekeerd.
+De reden is beveiliging. Op de hosting draait ook het oude WordPress, en bestanden gaan er met ftp
+heen. Wie op de hosting een bestand van het beheerscherm zou kunnen wijzigen, kan de inlog van de
+beheerder opvangen en daarmee de Windows-server bedienen. Staat het scherm op de server, dan kan de
+hosting hooguit de publieke site raken.
+
+- **De site en het beheer zitten voor de browser in aparte hokjes.** De inlog wordt bewaard bij het
+  adres van de server. Een fout in een pagina van de site kan daar niet bij.
+- **Scherm en server passen altijd bij elkaar.** Het scherm zit in dezelfde image als de server en
+  wordt dus tegelijk bijgewerkt.
+- **Als de server uit staat, is er geen beheer.** Dat is geen verlies: zonder server valt er ook
+  niets te beheren. Terugzetten kan dan via het beheer van de andere omgeving
+  ([hoofdstuk 4](04-windows-server.md)).
 
 Het beheer heeft twee delen, op hetzelfde adres:
 
 | Deel | Voor wie | Wat |
 |---|---|---|
-| Functioneel | redacteuren | agenda, nieuws, pagina's, foto's, inschrijvingen en wachtlijsten, publiceren |
-| Technisch | de technisch beheerder | het logboek, de containers bijwerken, de site opnieuw naar de hosting sturen, back-up, het archief inlezen, en alles van hkh-workflow: doorlopen, logregels, opdrachten op afstand, bestanden opvragen |
+| Functioneel | wie een recht voor de inhoud heeft | agenda, nieuws, foto's, inschrijvingen en wachtlijsten, publiceren |
+| Technisch | de beheerder | het logboek, de containers bijwerken, de site opnieuw naar de hosting sturen, back-up, het archief inlezen, en alles van hkh-workflow: doorlopen, logregels, opdrachten op afstand, bestanden opvragen |
 
-Wie alleen redacteur is, ziet het technische deel niet. Het deel voor hkh-workflow krijgt geen eigen
-adres: het is één onderdeel van het technische beheer, voor dezelfde persoon, en een vierde reeks
-subdomeinen zou meer beheer geven dan het oplevert.
+Wie geen beheerder is, ziet het technische deel niet. Het deel voor hkh-workflow krijgt geen eigen
+adres: het is één onderdeel van het technische beheer, voor dezelfde persoon.
 
 ## Drie ftp-accounts, elk met een eigen map
 
@@ -48,30 +52,14 @@ Elke omgeving krijgt een eigen ftp-account dat alleen in zijn eigen map kan:
 
 | Account | Kan alleen in | Wie gebruikt het |
 |---|---|---|
-| `new` | de map van productie: `new` en `new-admin` | hkh-server productie |
-| `test` | de map van test: `test` en `test-admin` | hkh-server test |
-| `dev` | de map van ontwikkelen: `dev` en `dev-admin` | de ontwikkelaar, vanaf de eigen computer |
+| `new` | de map van productie | hkh-server productie |
+| `test` | de map van test | hkh-server test |
+| `dev` | de map van ontwikkelen | de ontwikkelaar, vanaf de eigen computer |
 
 Zo kan geen omgeving een andere raken. Een fout op test of tijdens het bouwen kan de echte site
 niet overschrijven, en geen van de drie accounts kan bij `www` of bij ZCBS.
 
-De hosting zet een ftp-account vast op één map. Omdat elke omgeving twee subdomeinen heeft (de site
-en het beheer), krijgt elke omgeving daarom één map met twee mappen erin:
-
-```
-new/
-  site/      → subdomein new
-  admin/     → subdomein new-admin
-test/
-  site/      → subdomein test
-  admin/     → subdomein test-admin
-dev/
-  site/      → subdomein dev
-  admin/     → subdomein dev-admin
-```
-
-Nog na te gaan bij de hosting: of een subdomein naar een zelfgekozen map kan wijzen. Kan dat niet,
-dan worden het zes accounts, één per subdomein. Voor de opzet maakt dat geen verschil.
+De hosting zet een ftp-account vast op één map; elk subdomein wijst naar de map van zijn omgeving.
 
 **De bestanden van ZCBS** vallen buiten deze drie accounts. Om het archief in te lezen moet
 `hkh-server` productie die bestanden kunnen ophalen. Daarvoor gebruikt het een tweede account: het
