@@ -66,7 +66,7 @@ dan bij de HKH en niet meer thuis.
 | Zoeken met AI | welke vorm van het Claude-abonnement; staan de voorwaarden gebruik via de website toe | HKH |
 | Onderzoeksapp | mee naar de hosting of vervallen | HKH |
 | Subdomeinen en ftp-accounts | drie subdomeinen aanmaken (`new`, `test`, `dev`), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |
-| De nieuwe server | Windows Server of Windows 11 Pro; de minimale of de aangeraden uitvoering; aanmelden bij TechSoup; offerte bij een computerwinkel ([bijlage C](bijlage-c-machine.md)) | HKH |
+| De nieuwe server | aanmelden bij TechSoup voor Windows 11 Pro; offerte bij een computerwinkel; eerst meten wat de AI aan geheugen vraagt ([bijlage C](bijlage-c-machine.md)) | HKH |
 | Beheer op afstand van de server | hoe wordt er ingelogd als de bijwerker niet werkt | HKH |
 | Windows-updates | wie doet ze, en wanneer mag de server herstarten | HKH |
 | Niet-gepubliceerde stukken en de AI | mag de AI stukken gebruiken die nog niet openbaar zijn, zoals recente nummers van Heemskring; keuze 1 tot en met 4 in [hoofdstuk 5](05-hkh-server.md). Andere niet-gepubliceerde stukken gebruikt de AI nooit | HKH |

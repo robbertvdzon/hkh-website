@@ -70,14 +70,12 @@ Wat de opzet van de machine vraagt:
 - een echte machine, geen virtuele, zodat de Linux-laag van Podman zonder meer werkt;
 - virtualisatie aan in de instellingen van het moederbord, voor WSL 2;
 - vanzelf opstarten als de stroom terugkomt;
-- ten hoogste 16 kernen, omdat de licentie van Windows Server per kern gaat;
 - bekabeld netwerk.
 
-**De keuze in het kort.** Er zijn twee uitvoeringen uitgewerkt, een minimale en een aangeraden, en
-twee soorten Windows. Het advies is Windows Server Standard, met de licentie via TechSoup, op de
-minimale uitvoering met een tweede SSD in spiegeling: naar schatting ongeveer 1.730 euro met btw.
-Windows 11 Pro is het goedkopere alternatief. De uitvoeringen, de vergelijking, de geschatte kosten
-en het lijstje voor de winkel staan in [bijlage C](bijlage-c-machine.md).
+**De keuze in het kort.** Een pc met 32 GB geheugen (uit te breiden tot 64), een processor met ten
+minste zes kernen, één SSD van 1 TB, een noodvoeding en Windows 11 Pro: naar schatting 1.350 tot
+1.450 euro met btw. De eisen, de keuze voor Windows en de opgezochte prijzen staan in
+[bijlage C](bijlage-c-machine.md).
 
 ### Bijwerken van Windows
 
@@ -95,9 +93,8 @@ geprobeerd: Podman installeren, een container met het AI-programma starten met d
 abonnement, en nagaan dat alles vanzelf terugkomt na een herstart. Lukt dat niet, dan wordt dan
 bekeken hoe verder.
 
-De documentatie van Podman is geschreven voor gewone Windows. Of het op Windows Server net zo
-werkt, hoort daarom bij deze proef. Microsoft biedt een proefversie van Windows Server aan die een
-half jaar werkt; daarmee kan het worden geprobeerd voordat de licentie is gekocht.
+De documentatie van Podman is geschreven voor gewone Windows. De server krijgt Windows 11 Pro
+([bijlage C](bijlage-c-machine.md)), dus de proef kan op elke computer met Windows 11.
 
 ## Bijwerken op afstand
 
