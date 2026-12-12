@@ -27,8 +27,8 @@ Wat daarbij hoort:
 - **De code verloopt.** Hij moet af en toe worden vernieuwd. Het beheer toont een waarschuwing als
   de AI niet meer kan inloggen.
 - **Eén account is ook één limiet.** Vragen van bezoekers van de site tellen mee voor wat de mensen
-  bij de HKH zelf met Claude kunnen doen, en omgekeerd. De grens aan het aantal vragen per dag
-  (hieronder) is daarvoor de rem.
+  bij de HKH zelf met Claude kunnen doen, en omgekeerd. De grens aan het aantal vragen per kwartier
+  per bezoeker is daarvoor de rem; een grens per dag is er niet.
 
 Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](04-windows-server.md)).
 
@@ -46,6 +46,10 @@ Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](0
 - **Wat de Agent Runtime nu regelt**, doet `hkh-server` straks zelf: een wachtrij met een grens aan
   het aantal vragen tegelijk, een tijdslimiet per vraag, afbreken, en de voortgang die de bezoeker
   te zien krijgt.
+- **De AI kan geen opdrachten uitvoeren en geen bestanden lezen.** Hij krijgt alleen de
+  gereedschappen om in het archief te zoeken en het antwoord in te leveren. De inlog van het
+  abonnement staat wel in de container, maar de AI kan er niet bij. Een bezoeker kan hem dus niet
+  vragen die te tonen. De server kijkt elk antwoord ook nog na op iets dat op een sleutel lijkt.
 - **De AI mag alleen zoeken in het archief via `hkh-server`** ([bijlage A2](bijlage-a-adressen.md)). De container van de AI
   kan verder alleen bij de aanbieder van de AI.
 - **Test en productie delen het abonnement** en dezelfde container van de AI. Test krijgt een lagere
@@ -55,7 +59,7 @@ Het gewone zoeken in het archief heeft geen AI nodig en blijft ook werken als de
 beschikbaar is.
 
 Uit te zoeken: welke vorm van het abonnement, of de voorwaarden gebruik door bezoekers van een
-website toestaan, hoe lang de code geldig blijft, en hoeveel vragen per dag ermee kunnen.
+website toestaan, en hoe lang de code geldig blijft.
 
 ---
 

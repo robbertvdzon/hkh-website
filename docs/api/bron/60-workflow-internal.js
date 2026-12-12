@@ -86,7 +86,9 @@ APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
   how: [
     { h: 'Waarom de AI een eigen API heeft', p: [
       'De AI draait in een eigen container en kan niet bij de database. Alles wat hij van het archief weet, vraagt hij hier op. Wat deze API niet teruggeeft, kan dus ook niet in een antwoord terechtkomen. Dat is de plek waar de regel voor niet-gepubliceerde stukken wordt afgedwongen.',
-      'De container van de AI kan verder alleen bij de aanbieder van de AI. Hij kan niet het internet op en niet bij de andere containers.'
+      'De container van de AI kan verder alleen bij de aanbieder van de AI. Hij kan niet het internet op en niet bij de andere containers.',
+      'De AI krijgt alleen de gereedschappen van deze API: zoeken, lezen, voortgang melden en het antwoord inleveren. Hij kan geen opdrachten uitvoeren en geen bestanden lezen. Zo kan een bezoeker hem niet de inlog van het abonnement laten tonen, hoe de vraag ook is gesteld.',
+      'Voordat een antwoord wordt opgeslagen, kijkt de server na of er niets in staat dat op een sleutel of inlog lijkt. Staat dat er wel in, dan mislukt de vraag en komt er een regel in het logboek.'
     ] },
     { h: 'Een vraag, van de kant van de AI', steps: [
       '`hkh-server` geeft de container van de AI een opdracht: het nummer van de vraag, de vraag, het eerdere gesprek en de regels. Dat is een aanroep van de server naar de AI, en hoort dus niet bij deze API.',

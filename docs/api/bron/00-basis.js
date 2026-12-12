@@ -111,6 +111,7 @@ const PP = {
   publication: ['het nummer van de publicatie', 'pub_120', 'Uit het antwoord op `POST /v1/editorial/publications`, of uit de lijst.'],
   editor: ['het nummer van de persoon', 'usr_14', 'Uit `GET /v1/editorial/users`.'],
   questionTech: ['het nummer van de vraag', 'qst_2', 'Uit `GET /v1/technical/assistant/questions`.'],
+  versionNo: ['het volgnummer van de eerdere versie', '3', 'Uit de lijst met eerdere versies van het bericht of de activiteit.'],
   container: ['de naam van de container', 'hkh-server-production', 'Uit `GET /v1/technical/containers`. Er zijn er zeven, met vaste namen.'],
   update: ['het nummer van de update', 'upd_55', 'Uit het antwoord op het starten van de update, of uit `GET /v1/technical/updates`.'],
   upload: ['het nummer van de keer sturen', 'upl_310', 'Uit het antwoord op `POST /v1/technical/hosting/uploads`, of uit de lijst.'],

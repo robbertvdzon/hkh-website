@@ -49,7 +49,7 @@ const GLOSSARY = [
 const TABLES = [
   { title: 'Accounts', rows: [['users', 'elk account: het nummer van Google, het e-mailadres, de naam en de rechten; een account zonder rechten is een gewone bezoeker'], ['sessions', 'de inlogs: de vingerafdruk van de code, van wie, en tot wanneer']] },
   { title: 'Inhoud van de site', rows: [['news_items', 'de werkversie van elk bericht en elke nieuwsbrief'], ['activities', 'de werkversie van elke activiteit en elke expositie, en de instellingen voor inschrijven'],
-    ['published_versions', 'per pagina, bericht en activiteit de versie die op de site staat'], ['media', 'de geüploade foto\'s en documenten; de bestanden zelf staan in een map op de server'],
+    ['published_versions', 'per bericht en activiteit de versie die op de site staat'], ['published_history', 'elke versie die ooit op de site heeft gestaan, om terug te kijken en terug te halen'], ['media', 'de geüploade foto\'s en documenten; de bestanden zelf staan in een map op de server'],
     ['publications, publication_items', 'elke publicatie, en wat erin zat']] },
   { title: 'Formulieren', rows: [['registrations', 'de inschrijvingen, met de vingerafdruk van de code om af te melden'], ['messages', 'contactberichten en aanmeldingen als lid'], ['idempotency_keys', 'de eenmalige sleutels van de afgelopen dag, met het antwoord dat erbij hoorde'],
     ['outbox_mails', 'de e-mails die verstuurd moeten worden of zijn']] },

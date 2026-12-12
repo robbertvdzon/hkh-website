@@ -41,9 +41,14 @@ van het ontwerp, is dit besloten.
 | S12 | Geen cookies: de inlog gaat alleen als kopregel mee. |
 | S14 | **Een voorbeeld is alleen de pagina van het bericht of de activiteit zelf**, niet de hele site. Er wordt niets voor bewaard. Dit vervangt B16. |
 | S15 | Geen aparte tabel voor waar een foto wordt gebruikt; de server zoekt dat op het moment zelf op. |
+| S16 | **De AI kan geen opdrachten uitvoeren en geen bestanden lezen**, alleen zoeken in het archief. De server kijkt elk antwoord na op iets dat op een sleutel lijkt. |
+| S17 | **Eerdere versies blijven bewaard.** Elke gepubliceerde versie van een bericht of activiteit is terug te kijken en terug te halen. |
+| S18 | **Een vervolgvraag blijft mogelijk.** Het begrip gesprek blijft dus. |
+| S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
-Nog open: de AI kan zijn eigen inlog van het abonnement lezen.
+Nog open: het adres `/archief/` bestaat al op de hosting; het onderdeel van de nieuwe site krijgt een
+andere naam, of de bestaande map wordt verplaatst.
 
 ## 1. Besloten in de tweede ronde
 
@@ -114,5 +119,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 142 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 40, Techniek 52,
+Het ontwerp heeft 146 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 52,
 Workflow 9, Intern 8.

@@ -99,9 +99,11 @@ met een regel in de serverinstelling van de hoofdmap (`.htaccess`):
 Terugdraaien is de oude `.htaccess` terugzetten. WordPress en zijn database blijven onaangeroerd
 staan.
 
-**Vooraf uit te zoeken:** de nieuwe site heeft een onderdeel `/archief/`. Als ZCBS op de hosting een
-map met dezelfde naam gebruikt, moet het onderdeel van de nieuwe site anders gaan heten. Hiervoor is
-een maplijst van de hosting nodig.
+**Eén naam botst.** De nieuwe site heeft een onderdeel `/archief/`, en op de hosting bestaat al een
+map met die naam (het adres geeft nu 403). De andere namen van de nieuwe site zijn vrij: `agenda`,
+`assets`, `educatie`, `geheugen`, `media`, `ontdek` en `vereniging` bestaan niet; `nieuws` en
+`exposities` zijn nu alleen doorverwijzingen van WordPress. Het onderdeel krijgt dus een andere
+naam, of de bestaande map wordt verplaatst. Wat er in die map staat, is nog na te gaan.
 
 ---
 
