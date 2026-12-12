@@ -5,8 +5,7 @@ const BASE = 'https://api.historischekringheemskerk.nl';
 const SITE = 'https://www.historischekringheemskerk.nl';
 
 // ---------- voorbeelden die op meer plekken terugkomen
-const user = { id: 'usr_12', name: 'M. Jansen', email: 'm.jansen@example.nl', role: 'technical',
-  permissions: ['pages', 'news', 'activities', 'registrations', 'messages', 'publish', 'editors'] };
+const user = { id: 'usr_12', name: 'M. Jansen', email: 'm.jansen@example.nl', permissions: ['admin'] };
 const itemSummary = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht met kerk', date: 'ca. 1930',
   snippet: '… gezien vanaf de <em>Kerkweg</em>, met links de pastorie …',
   thumbnailUrl: SITE + '/beeldbank/small/10432.jpg' };
@@ -53,8 +52,8 @@ const application = { name: 'J. Nieuw', address: 'Voorbeeldstraat 2', postalCode
 const message = { id: 'msg_204', kind: 'contact', status: 'new', receivedAt: '2027-03-12T09:12:00+01:00',
   from: { name: 'H. Vraag', email: 'h.vraag@example.nl' }, subject: 'Foto van mijn grootvader in de beeldbank', text: 'Op foto 10432 staat …',
   application: null, handledBy: null, handledAt: null };
-const editor = { id: 'usr_14', name: 'P. de Boer', email: 'p.deboer@example.nl', role: 'editor',
-  permissions: ['news', 'activities'], notifyByEmail: true, lastLoginAt: '2027-03-11T16:02:00+01:00' };
+const editor = { id: 'usr_14', name: 'P. de Boer', email: 'p.deboer@example.nl',
+  permissions: ['news', 'activities', 'staff'], notifyByEmail: true, lastLoginAt: '2027-03-11T16:02:00+01:00' };
 const publication = { id: 'pub_120', status: 'done', startedAt: '2027-03-12T10:42:00+01:00', finishedAt: '2027-03-12T10:42:04+01:00',
   by: 'M. Jansen', trigger: 'editor', items: [{ type: 'activity', id: 'act_44', title: 'Excursie naar het streekarchief', change: 'new' }],
   upload: { id: 'upl_310', files: 3, seconds: 4 }, error: null };
@@ -110,8 +109,7 @@ const PP = {
   media: ['het nummer van de foto of het document', 'med_88', 'Uit `GET /v1/editorial/media`, of uit het antwoord op het uploaden.'],
   message: ['het nummer van het bericht', 'msg_204', 'Uit `GET /v1/editorial/messages`.'],
   publication: ['het nummer van de publicatie', 'pub_120', 'Uit het antwoord op `POST /v1/editorial/publications`, of uit de lijst.'],
-  editor: ['het nummer van de persoon', 'usr_14', 'Uit `GET /v1/editorial/editors`.'],
-  staff: ['het nummer van de medewerker', 'usr_21', 'Uit `GET /v1/editorial/staff`.'],
+  editor: ['het nummer van de persoon', 'usr_14', 'Uit `GET /v1/editorial/users`.'],
   questionTech: ['het nummer van de vraag', 'qst_2', 'Uit `GET /v1/technical/assistant/questions`.'],
   container: ['de naam van de container', 'hkh-server-production', 'Uit `GET /v1/technical/containers`. Er zijn er zeven, met vaste namen.'],
   update: ['het nummer van de update', 'upd_55', 'Uit het antwoord op het starten van de update, of uit `GET /v1/technical/updates`.'],
@@ -150,9 +148,8 @@ const G = {
 };
 const T = {
   user: {
-    id: 'het nummer van het account', name: 'de naam, zoals Google die geeft; voor redacteuren zoals ingevuld in Redacteuren', email: 'het Google-adres waarmee wordt ingelogd',
-    role: '`visitor` (bezoeker), `staff` (medewerker van de HKH), `editor` (redacteur) of `technical` (technisch beheerder)',
-    permissions: 'de rechten in het beheer: `news`, `activities`, `messages`, `monitor`. Leeg bij een bezoeker; een technisch beheerder heeft ze altijd alle zeven',
+    id: 'het nummer van het account', name: 'de naam, zoals Google die geeft; voor wie rechten heeft zoals de beheerder die invulde', email: 'het Google-adres waarmee wordt ingelogd',
+    permissions: 'de rechten: `news`, `activities`, `messages`, `staff`, `statistics`, `admin`. Leeg bij een gewone bezoeker. Wie `admin` heeft, mag alles; de andere hoeven er dan niet bij te staan',
     notifyByEmail: 'of deze persoon een e-mail krijgt bij een nieuw bericht of een nieuwe aanmelding als lid; werkt alleen met het recht `messages`',
     lastLoginAt: 'de laatste keer inloggen; `null` als de persoon nog nooit heeft ingelogd'
   },

@@ -1,6 +1,6 @@
 APIS.push({ id: 'account', name: 'Account', base: '/v1/account', color: 'g',
   who: 'De site, voor een bezoeker die is ingelogd.',
-  access: 'Inlog nodig; elke rol is goed. Elk adres werkt alleen op wat van de ingelogde persoon zelf is.',
+  access: 'Inlog nodig; rechten zijn niet nodig. Elk adres werkt alleen op wat van de ingelogde persoon zelf is.',
   does: 'Vragen stellen aan de AI als ingelogde persoon, de eigen gesprekken terugvinden, verwijderen en delen, en het eigen account verwijderen. Voor een medewerker ook: een nummer van Heemskring openen dat nog niet vrij is.',
   doesnt: 'Iets van een ander tonen. Inschrijvingen tonen: die hangen niet aan een account.',
   how: [
@@ -64,17 +64,17 @@ APIS.push({ id: 'account', name: 'Account', base: '/v1/account', color: 'g',
           'Nog een keer aanroepen geeft dezelfde link. Een link verloopt niet vanzelf.'],
       tech: ['Controleert dat het antwoord bij een gesprek van de ingelogde persoon hoort.', 'Maakt een willekeurige code van acht tekens en schrijft een rij in `answer_shares`. Bestaat die rij al, dan komt de bestaande terug.',
              'De pagina achter de link is een vast bestand op de hosting, dat het antwoord ophaalt via `GET /v1/public/shared-answers/{code}`.'],
-      res: { code: 'k3x9p2w8', url: SITE + '/gedeeld/?c=k3x9p2w8', sharedAt: '2027-03-12T12:00:00+01:00' },
+      res: { code: 'k3x9p2w8', url: SITE + '/gedeeld/#c=k3x9p2w8', sharedAt: '2027-03-12T12:00:00+01:00' },
       resF: { code: 'de code van de gedeelde link', url: 'de link om door te geven', sharedAt: 'wanneer het antwoord is gedeeld' }, codes: [C.ok, C.unauth, [404, 'bestaat niet, of is niet van mij']] },
     { m: 'DELETE', p: '/answers/{id}/share', t: 'Het delen stoppen', pp: { id: 'answer' }, status: 204,
       f: ['De link werkt daarna niet meer. Wie hem opent, krijgt te zien dat het antwoord niet meer gedeeld wordt. Opnieuw delen geeft een nieuwe link; de oude komt niet terug.'],
       tech: ['Verwijdert de rij uit `answer_shares`.'], codes: [C.none, C.unauth, [404, 'bestaat niet, is niet van mij, of werd niet gedeeld']] }
-  ] }, { title: 'Voor medewerkers', intro: 'Alleen voor wie de rol medewerker, redacteur of technisch beheerder heeft. Een gewone bezoeker krijgt 403.', eps: [
+  ] }, { title: 'Voor medewerkers', intro: 'Alleen voor wie het recht Medewerker (`staff`) heeft, of beheerder is. Ieder ander krijgt 403.', eps: [
     { m: 'GET', p: '/archive/items/{collection}/{number}', t: 'Een nummer van Heemskring openen dat nog niet vrij is', pp: { collection: 'collection', number: 'number' }, types: ['archiveItem'],
       f: ['Geeft een stuk terug zoals `GET /v1/public/archive/items/{collection}/{number}` dat doet, ook als het een nummer van Heemskring is dat nog niet vrij is. In het antwoord staat dan `public` = `false`; de site toont daarbij de melding dat het stuk nog niet openbaar is.',
           'Voor de bronnen onder een antwoord van de AI. Zoeken in deze nummers kan niet: het adres werkt alleen voor wie het nummer van het stuk al heeft.',
           'Elk ander niet-gepubliceerd stuk geeft ook hier 404.'],
-      tech: ['Controleert de rol in `users`: `staff`, `editor` of `technical`.', 'Leest één rij uit `archive_items`. De voorwaarde is: gepubliceerd, of Heemskring.',
+      tech: ['Controleert in `users` het recht `staff` of `admin`.', 'Leest één rij uit `archive_items`. De voorwaarde is: gepubliceerd, of Heemskring.',
              'De pdf van zo\'n nummer staat niet op de hosting. Het veld `pdfUrl` wijst dan naar een adres van de server dat de pdf alleen met een geldige inlog van een medewerker doorgeeft.', 'Schrijft een regel in `action_log`: wie welk afgeschermd stuk opende.'],
       res: Object.assign({}, itemFull, { public: false }),
       codes: [C.ok, C.unauth, [403, 'geen medewerker (code `staff_only`)'], [404, 'bestaat niet, of is een ander niet-gepubliceerd stuk']] }
@@ -87,5 +87,5 @@ APIS.push({ id: 'account', name: 'Account', base: '/v1/account', color: 'g',
           'Wat blijft: back-ups van vóór het verwijderen, tot ze na een maand vanzelf verdwijnen. Dat is gebruikelijk en toegestaan, zolang een teruggezette back-up niet wordt gebruikt om de gegevens weer in gebruik te nemen.',
           'Opnieuw inloggen met hetzelfde Google-account maakt een nieuw, leeg account. Een medewerker, redacteur of technisch beheerder kan dit niet zelf: die wordt eerst van de lijst gehaald.'],
       tech: ['Verwijdert de rij uit `users`; de inlogs en de gesprekken gaan mee.', 'In `action_log` blijft staan dát er een account is verwijderd, zonder naam of adres.', 'Inschrijvingen en berichten hangen niet aan een account en blijven dus staan; die volgen hun eigen bewaartermijn.'],
-      codes: [C.none, C.unauth, [409, 'dit account is medewerker, redacteur of technisch beheerder (code `is_staff`)']] }
+      codes: [C.none, C.unauth, [409, 'dit account heeft nog rechten; de beheerder haalt die eerst weg (code `has_permissions`)']] }
   ] }] });

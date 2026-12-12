@@ -1,22 +1,23 @@
 (() => {
 const CONTENT = 'inhoud';   // elk van de rechten pages, news of activities
 const saveCodes = [C.ok, C.conflict, C.invalid, C.unauth, C.forbidden, C.notfound];
-const mdRule = 'Controleert de Markdown: alleen koppen, vet, cursief, lijsten, citaten, links en foto\'s zijn toegestaan; HTML in de tekst wordt als gewone tekst behandeld. Elke `media:`-verwijzing moet naar een bestaande foto wijzen, anders volgt 422.';
+const mdRule = 'Controleert de Markdown: alleen koppen, vet, cursief, lijsten, citaten, links en foto\'s zijn toegestaan; HTML in de tekst wordt als gewone tekst behandeld. Een link mag alleen met `https:`, `http:` of `mailto:` beginnen; al het andere, zoals `javascript:`, wordt geweigerd. Elke `media:`-verwijzing moet naar een bestaande foto wijzen, anders volgt 422.';
 const usageRule = 'Werkt `media_usages` bij: welke foto\'s en documenten deze versie gebruikt, in de velden en in de tekst. Daarop steunt “waar wordt het gebruikt” en het weigeren van verwijderen.';
 const logRule = 'Schrijft een regel in `action_log`: wie, wat en wanneer.';
 const regLock = 'Eén transactie, met een slot op de rij van de activiteit, zodat tellen en plaatsen niet door elkaar lopen met een inschrijving vanaf de site.';
 const promote = 'Komt er plaats vrij, dan schuift er niemand vanzelf door. De server zet voor iedereen op de wachtlijst een e-mail klaar dat er plaats is; wie het eerst opnieuw inschrijft, heeft de plaats.';
 
 APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a',
-  who: 'Het functionele beheer, voor een ingelogde redacteur.',
-  access: 'Inlog als redacteur of beheerder. Per onderdeel is een recht nodig; zonder dat recht geeft het onderdeel 403. Een bezoeker of medewerker die inlogt, krijgt op alles 403.',
-  does: 'Nieuws en nieuwsbrieven, agenda en exposities, de foto\'s, de inschrijvingen, de berichten, het publiceren, en wie redacteur of medewerker is.',
+  who: 'Het functionele beheer, voor wie een recht in het beheer heeft.',
+  access: 'Inlog nodig. Per onderdeel is een recht nodig; zonder dat recht geeft het onderdeel 403. Wie geen enkel recht in het beheer heeft, krijgt op alles 403. De beheerder mag alles.',
+  does: 'Nieuws en nieuwsbrieven, agenda en exposities, de foto\'s, de inschrijvingen, de berichten, het publiceren, en wie welke rechten heeft.',
   doesnt: 'De vaste teksten van de site wijzigen: die staan in de sjablonen in de code. Iets technisch: geen containers, hosting, logboek of back-up. Het archief wijzigen: dat komt uit ZCBS.',
   rights: [['news', 'Nieuws en nieuwsbrieven', 'nieuwsberichten en nieuwsbrieven maken, wijzigen, verwijderen en publiceren'],
            ['activities', 'Agenda en exposities', 'activiteiten en exposities maken, wijzigen, afgelasten, verwijderen en publiceren; instellen hoe inschrijven werkt; en de deelnemerslijsten en wachtlijsten zien en bewerken'],
            ['messages', 'Berichten', 'contactberichten en aanmeldingen als lid lezen en afhandelen'],
-           ['monitor', 'Meekijken', 'het technische beheer bekijken zonder iets te kunnen wijzigen: de status, de statistieken, de logboeken en de back-ups. Dit recht werkt in de Techniek-API, niet hier'],
-           ['(de rol `technical`)', 'Beheerder', 'alles: de vier rechten hierboven, het hele technische beheer bedienen, en redacteuren en medewerkers toevoegen en rechten toekennen. Dit is geen recht maar een rol']],
+           ['staff', 'Medewerker', 'de AI gebruikt voor deze persoon ook nummers van Heemskring die nog niet vrij zijn, en hij kan die nummers openen. Dit recht werkt op de site, niet in het beheer'],
+           ['statistics', 'Statistieken', 'de statistieken zien: het bezoek aan de site, het gebruik van de AI en de gestelde vragen. Niets anders van het technische beheer. Dit recht werkt in de Techniek-API, niet hier'],
+           ['admin', 'Beheerder', 'alles: de rechten hierboven, het hele technische beheer, en personen toevoegen en rechten toekennen']],
   how: [
     { h: 'Wat in het beheer staat en wat in de sjablonen', p: [
       'In het beheer staat alleen wat de redactie zelf bijhoudt: nieuws, nieuwsbrieven, agenda en exposities. Elk van de vier heeft op de site een eigen pagina in het menu, en de nieuwste staan op de homepage.',
@@ -26,10 +27,11 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
       'Bij elke publicatie maakt de server ook een zoeklijst voor “Zoek op de site”: van elke pagina, elk bericht, elke activiteit en elk verhaal de titel, het adres en de tekst. De lijst gaat als bestand mee naar de hosting; de pagina zoekt er zelf in, zonder de server.'
     ] },
     { h: 'Wie wat mag', p: [
-      'Er zijn twee niveaus. De beheerder mag alles. Ieder ander krijgt een of meer van vier rechten: Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, en Meekijken.',
+      'Er zijn geen rollen, alleen rechten. Een account zonder rechten is een gewone bezoeker. De beheerder kent elk recht los toe: Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, Medewerker, Statistieken en Beheerder.',
       'Een recht is het hele onderdeel. Wie Agenda en exposities heeft, mag activiteiten maken en wijzigen, ze zelf publiceren, en de deelnemerslijsten en wachtlijsten zien. Er is geen apart recht om te publiceren of om inschrijvingen te zien.',
-      'Meekijken is voor iemand die het technische beheer mag zien, maar er niets in mag veranderen: de status van de server, de statistieken van bezoek en van de AI, de logboeken en de back-ups. Alle knoppen die iets doen, zijn voor hem uitgeschakeld.',
-      'De beheerder (de rol `technical`) mag alles. Alleen de beheerder voegt redacteuren en medewerkers toe en kent rechten toe. Er kunnen meer beheerders zijn.'
+      'Statistieken is voor iemand die alleen de cijfers mag zien: het bezoek aan de site, het gebruik van de AI en welke vragen er zijn gesteld. De rest van het technische beheer ziet hij niet.',
+      'Medewerker geeft niets in het beheer. Het is voor mensen van de HKH die via de AI ook de nummers van Heemskring mogen gebruiken die nog niet vrij zijn. Wie in het beheer werkt, is niet vanzelf medewerker: dat recht wordt erbij gegeven.',
+      'De beheerder (het recht `admin`) mag alles. Alleen de beheerder voegt personen toe en kent rechten toe. Er kunnen meer beheerders zijn.'
     ] },
     { h: 'Opslaan is niet publiceren', pFirst: true, p: [
       'Van elk bericht en elke activiteit bestaan twee versies. De werkversie is wat de redactie in het beheer ziet en bewerkt. De gepubliceerde versie is wat op de site staat. Opslaan verandert alleen de werkversie; een bezoeker merkt er niets van.',
@@ -275,48 +277,31 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
       f: ['Het beheer vraagt dit elke seconde op tot de status `done` of `failed` is, en toont dan de afloop.'], tech: ['Leest één rij uit `publications` met `publication_items`.'],
       res: publication, codes: [C.ok, C.unauth, C.forbidden, C.notfound] }
   ] },
-  { title: 'Medewerkers', intro: 'De lijst van medewerkers van de HKH. Alleen de beheerder houdt haar bij. Een medewerker heeft geen toegang tot het beheer. Het enige verschil met een bezoeker is nu dat de AI voor hem ook nummers van Heemskring gebruikt die nog niet vrij zijn, en dat hij die nummers kan openen. De lijst is zo opgezet dat medewerkers later meer kunnen krijgen, bijvoorbeeld uitgebreider zoeken.', eps: [
-    { m: 'GET', p: '/staff', t: 'De medewerkers', right: 'beheerder', types: ['user'],
-      f: ['Iedereen op de lijst van medewerkers, op naam. Redacteuren en technisch beheerders staan er niet in: die zijn vanzelf medewerker en staan onder Redacteuren.'], tech: ['Leest `users` waar de rol `staff` is.'],
-      res: { items: [{ id: 'usr_21', name: 'T. Bakker', email: 't.bakker@example.nl', role: 'staff', addedAt: '2027-02-01T10:00:00+01:00', addedBy: 'M. Jansen', lastLoginAt: null }] },
-      resF: { 'items[].addedAt': 'wanneer de persoon op de lijst is gezet', 'items[].addedBy': 'de naam van wie dat deed', 'items[].lastLoginAt': 'wanneer de persoon voor het laatst inlogde; `null` als dat nog nooit is gebeurd' },
-      codes: [C.ok, C.unauth, C.forbidden] },
-    { m: 'POST', p: '/staff', t: 'Een medewerker toevoegen', right: 'beheerder', types: ['user'], status: 201,
-      f: ['Zet een Google-adres op de lijst. De persoon hoeft nog nooit te hebben ingelogd en krijgt geen e-mail. Vanaf de volgende keer dat hij inlogt op de site, is hij medewerker.', 'Is de persoon al ingelogd, dan geldt het vanaf zijn volgende vraag.'],
-      tech: ['Bestaat er al een account met dit adres, dan krijgt dat de rol `staff` en houdt het zijn gesprekken. Anders komt er een rij in `users` zonder het nummer van Google; dat wordt bij de eerste keer inloggen gezet.', 'Het adres wordt in kleine letters bewaard en vergeleken.', logRule],
-      body: { name: 'T. Bakker', email: 't.bakker@example.nl' }, bodyF: { name: 'de naam, voor de lijst', email: 'het Google-adres waarmee de persoon inlogt' },
-      res: { id: 'usr_21', name: 'T. Bakker', email: 't.bakker@example.nl', role: 'staff', addedAt: '2027-02-01T10:00:00+01:00', addedBy: 'M. Jansen', lastLoginAt: null },
-      resF: { addedAt: 'wanneer de persoon op de lijst is gezet', addedBy: 'de naam van wie dat deed', lastLoginAt: 'wanneer de persoon voor het laatst inlogde; `null` als dat nog nooit is gebeurd' },
-      codes: [C.created, [409, 'dit adres is al medewerker of redacteur (code `already_staff`)'], C.invalid, C.unauth, C.forbidden] },
-    { m: 'DELETE', p: '/staff/{id}', t: 'Een medewerker van de lijst halen', right: 'beheerder', pp: { id: 'staff' }, status: 204,
-      f: ['De persoon is daarna een gewone bezoeker. Het account en de gesprekken blijven bestaan. Antwoorden die hij als medewerker kreeg, blijven te lezen, met de passages; de bronnen uit Heemskring kan hij niet meer openen.'],
-      tech: ['Zet in `users` de rol op `visitor`. Heeft de persoon nog nooit ingelogd, dan gaat de rij weg.', 'De inlogs blijven geldig: de rol wordt bij elke aanroep opnieuw gelezen.', logRule],
-      codes: [C.none, C.unauth, C.forbidden, C.notfound] }
-  ] },
-  { title: 'Redacteuren', intro: 'Wie in het beheer mag en met welke rechten. Alleen de beheerder kan hierbij. Een redacteur wordt toegevoegd met het Google-adres waarmee die persoon inlogt.', eps: [
-    { m: 'GET', p: '/editors', t: 'Wie in het beheer mag', right: 'beheerder', types: ['user'],
-      f: ['Alle redacteuren en technisch beheerders, op naam. Bezoekers met een account staan er niet in.'], tech: ['Leest `users` waar de rol `editor` of `technical` is.'],
+  { title: 'Personen en rechten', intro: 'Wie welke rechten heeft. Alleen de beheerder kan hierbij. Iemand wordt toegevoegd met het Google-adres waarmee die persoon inlogt. Gewone bezoekers met een account staan hier niet: die hebben geen rechten en worden niet beheerd.', eps: [
+    { m: 'GET', p: '/users', t: 'Iedereen met een recht', right: 'beheerder', types: ['user'],
+      f: ['Alle personen met ten minste één recht, op naam. Bezoekers zonder rechten staan er niet in.'], tech: ['Leest `users` waar de rechten niet leeg zijn.'],
+      q: [{ name: 'permission', desc: 'alleen wie dit recht heeft, bijvoorbeeld `staff`' }],
       res: { items: [editor] }, codes: [C.ok, C.unauth, C.forbidden] },
-    { m: 'POST', p: '/editors', t: 'Iemand toevoegen', right: 'beheerder', types: ['user'],
-      f: ['Geeft het Google-adres van iemand toegang tot het beheer. De persoon hoeft daarvoor nog nooit te hebben ingelogd, en krijgt geen e-mail: de redacteur die hem toevoegt, zegt het zelf.',
-          'Alleen een beheerder kan dit. Met de rol `technical` wordt de nieuwe persoon zelf ook beheerder.'],
-      tech: ['Bestaat er al een account met dit adres (een bezoeker), dan wordt dat account redacteur en houdt het zijn gesprekken. Anders komt er een rij in `users` zonder het nummer van Google; dat wordt bij de eerste keer inloggen gezet.',
+    { m: 'POST', p: '/users', t: 'Iemand toevoegen, met rechten', right: 'beheerder', types: ['user'],
+      f: ['Geeft het Google-adres van iemand een of meer rechten. De persoon hoeft daarvoor nog nooit te hebben ingelogd, en krijgt geen e-mail: de beheerder zegt het zelf.',
+          'Met het recht `admin` wordt de nieuwe persoon zelf ook beheerder.'],
+      tech: ['Bestaat er al een account met dit adres (een bezoeker), dan krijgt dat account de rechten en houdt het zijn gesprekken. Anders komt er een rij in `users` zonder het nummer van Google; dat wordt bij de eerste keer inloggen gezet.',
              'Het adres wordt in kleine letters bewaard en vergeleken.', logRule],
-      body: { name: 'R. Smit', email: 'r.smit@example.nl', role: 'editor', permissions: ['activities'], notifyByEmail: false }, opt: ['notifyByEmail'],
-      bodyF: { role: '`editor` of `technical`', permissions: 'de rechten; bij `technical` wordt dit genegeerd, want die heeft ze alle vier' },
+      body: { name: 'R. Smit', email: 'r.smit@example.nl', permissions: ['activities'], notifyByEmail: false }, opt: ['notifyByEmail'],
+      bodyF: { name: 'de naam, voor de lijst', email: 'het Google-adres waarmee de persoon inlogt', permissions: 'de rechten; ten minste één' },
       status: 201, res: Object.assign({}, editor, { id: 'usr_19', name: 'R. Smit', email: 'r.smit@example.nl', permissions: ['activities'], notifyByEmail: false, lastLoginAt: null }),
-      codes: [C.created, [409, 'dit adres is al redacteur (code `already_editor`)'], C.invalid, C.unauth, [403, 'geen beheerder']] },
-    { m: 'PUT', p: '/editors/{id}', t: 'De naam, rol of rechten van iemand wijzigen', right: 'beheerder', pp: { id: 'editor' }, types: ['user'],
-      f: ['Vervangt de naam, de rol en de rechten. Het e-mailadres is niet te wijzigen: bij een ander adres wordt de persoon opnieuw toegevoegd.', 'De wijziging geldt vanaf de volgende aanroep van die persoon; opnieuw inloggen is niet nodig.',
-          'De laatste beheerder kan zijn rol niet kwijtraken.'],
+      codes: [C.created, [409, 'dit adres heeft al rechten (code `already_added`)'], C.invalid, C.unauth, C.forbidden] },
+    { m: 'PUT', p: '/users/{id}', t: 'De naam of de rechten van iemand wijzigen', right: 'beheerder', pp: { id: 'editor' }, types: ['user'],
+      f: ['Vervangt de naam en de rechten. Het e-mailadres is niet te wijzigen: bij een ander adres wordt de persoon opnieuw toegevoegd.', 'De wijziging geldt vanaf de volgende aanroep van die persoon; opnieuw inloggen is niet nodig.',
+          'De laatste beheerder kan het recht `admin` niet kwijtraken.'],
       tech: ['Werkt de rij in `users` bij.', 'Omdat de rechten bij elke aanroep uit `users` worden gelezen, hoeft er niets aan de inlogs te gebeuren.', logRule],
-      body: { name: 'P. de Boer', role: 'editor', permissions: ['news', 'activities'], notifyByEmail: false }, opt: ['notifyByEmail'],
-      bodyF: { role: '`editor` of `technical`', permissions: 'de rechten; vervangt de hele lijst' },
+      body: { name: 'P. de Boer', permissions: ['news', 'activities'], notifyByEmail: false }, opt: ['notifyByEmail'],
+      bodyF: { permissions: 'de rechten; vervangt de hele lijst' },
       res: Object.assign({}, editor, { permissions: ['news', 'activities'], notifyByEmail: false }),
-      codes: [C.ok, C.invalid, [409, 'dit is de laatste beheerder (code `last_technical`)'], C.unauth, C.forbidden, C.notfound] },
-    { m: 'DELETE', p: '/editors/{id}', t: 'Iemand uit het beheer halen', right: 'beheerder', pp: { id: 'editor' }, status: 204,
-      f: ['De persoon kan niet meer in het beheer. Het account blijft bestaan als dat van een bezoeker, met de eigen gesprekken; de persoon kan dat zelf verwijderen.', 'De laatste beheerder kan niet worden weggehaald.'],
-      tech: ['Zet in `users` de rol op `visitor` en maakt de rechten leeg.', 'Verwijdert de inlogs van de persoon uit `sessions`, zodat een open beheerscherm bij de volgende aanroep 401 krijgt.', logRule],
-      codes: [C.none, [409, 'dit is de laatste beheerder (code `last_technical`)'], C.unauth, C.forbidden, C.notfound] }
+      codes: [C.ok, C.invalid, [409, 'dit is de laatste beheerder (code `last_admin`)'], C.unauth, C.forbidden, C.notfound] },
+    { m: 'DELETE', p: '/users/{id}', t: 'Alle rechten van iemand weghalen', right: 'beheerder', pp: { id: 'editor' }, status: 204,
+      f: ['De persoon is daarna een gewone bezoeker. Het account blijft bestaan, met de eigen gesprekken; de persoon kan dat zelf verwijderen.', 'Antwoorden die hij als medewerker kreeg, blijven te lezen, met de passages; de bronnen uit Heemskring kan hij niet meer openen.', 'De laatste beheerder kan niet worden weggehaald.'],
+      tech: ['Maakt in `users` de rechten leeg. Heeft de persoon nog nooit ingelogd, dan gaat de rij weg.', 'Verwijdert de inlogs van de persoon uit `sessions`, zodat een open beheerscherm bij de volgende aanroep 401 krijgt.', logRule],
+      codes: [C.none, [409, 'dit is de laatste beheerder (code `last_admin`)'], C.unauth, C.forbidden, C.notfound] }
   ] }] });
 })();

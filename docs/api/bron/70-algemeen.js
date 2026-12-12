@@ -13,7 +13,7 @@ const CONVENTIONS = [
   ['Vanuit welke pagina', 'De browser mag de Publieke API en de Account-API alleen aanroepen vanaf de site, en de Redactie-API en de Techniek-API alleen vanaf het beheer. De Workflow-API en de Interne API zijn vanuit geen enkele browser aan te roepen.'],
   ['Grens', 'Op Inloggen en Publiek geldt een grens aan het aantal aanroepen per bezoeker. Te veel geeft 429, met in de kopregel `Retry-After` na hoeveel seconden het weer kan.'],
   ['Onbekende velden', 'Een veld in de payload dat de server niet kent, geeft 422. Zo valt een tikfout in een veldnaam meteen op, in plaats van stil te worden genegeerd.'],
-  ['Tekst met opmaak', 'Waar een veld Markdown is, staat dat erbij. Toegestaan: koppen, vet, cursief, lijsten, citaten, links, en foto\'s als `![beschrijving](media:med_92)`. HTML in de tekst wordt als gewone tekst getoond.']
+  ['Tekst met opmaak', 'Waar een veld Markdown is, staat dat erbij. Toegestaan: koppen, vet, cursief, lijsten, citaten, links, en foto\'s als `![beschrijving](media:med_92)`. HTML in de tekst wordt als gewone tekst getoond. Een link mag alleen met `https:`, `http:` of `mailto:` beginnen.']
 ];
 const ERROR_EXAMPLE = { code: 'activity_full', message: 'Deze activiteit is vol. U kunt zich op de wachtlijst zetten.', fields: { persons: 'Er zijn nog 2 plaatsen vrij.' } };
 const ERROR_FIELDS = [['code', 'een vaste code, voor het programma dat aanroept; verandert niet'], ['message', 'de uitleg voor een mens, in het Nederlands; de site kan hem zo tonen'], ['fields', 'per veld van de payload wat er mis is; `null` als de fout niet over een veld gaat']];
@@ -47,7 +47,7 @@ const GLOSSARY = [
 
 // Wat de server bewaart. De namen komen terug in “Wat er in de server gebeurt” bij de adressen.
 const TABLES = [
-  { title: 'Accounts', rows: [['users', 'elk account: het nummer van Google, het e-mailadres, de naam, de rol en de rechten'], ['sessions', 'de inlogs: de vingerafdruk van de code, van wie, en tot wanneer']] },
+  { title: 'Accounts', rows: [['users', 'elk account: het nummer van Google, het e-mailadres, de naam en de rechten; een account zonder rechten is een gewone bezoeker'], ['sessions', 'de inlogs: de vingerafdruk van de code, van wie, en tot wanneer']] },
   { title: 'Inhoud van de site', rows: [['news_items', 'de werkversie van elk bericht en elke nieuwsbrief'], ['activities', 'de werkversie van elke activiteit en elke expositie, en de instellingen voor inschrijven'],
     ['published_versions', 'per pagina, bericht en activiteit de versie die op de site staat'], ['media', 'de geüploade foto\'s en documenten; de bestanden zelf staan in een map op de server'], ['media_usages', 'welke foto in welke werkversie en welke gepubliceerde versie wordt gebruikt'],
     ['publications, publication_items', 'elke publicatie, en wat erin zat'], ['previews', 'per redacteur het laatste voorbeeld van de site']] },
@@ -71,7 +71,7 @@ const JOBS = [
   ['op het ingeplande tijdstip', 'een ingeplande keer sturen naar de hosting uitvoeren'],
   ['01:00', 'het archief inlezen uit de bestanden van ZCBS (alleen wat is gewijzigd); alleen op productie'],
   ['01:30', 'van alle nieuwe lange stukken een samenvatting laten maken door de AI'],
-  ['02:00', 'de back-up maken en naar de netwerkschijf van de andere server sturen; in de nacht van zondag op maandag ook versleuteld naar de hosting'],
+  ['02:00', 'de back-up maken, versleutelen en naar de netwerkschijf van de andere server sturen; in de nacht van zondag op maandag ook versleuteld naar de hosting'],
   ['02:30', 'de agenda opnieuw opbouwen en publiceren: voorbije activiteiten naar “Eerdere activiteiten”, afgelopen exposities naar “Eerdere exposities”, activiteiten met een ingangsdatum erop'],
   ['02:45', 'opruimen volgens de bewaartermijnen hieronder'],
   ['03:00', 'niets van de server: dit is het tijdstip waarop Windows zichzelf bijwerkt en soms herstart']

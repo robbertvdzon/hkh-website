@@ -32,8 +32,8 @@ toestaan dat pagina's van de site hem aanroepen (CORS). Dat is één instelling,
 op gebouwd: `assets/api-config.js` zegt waar de API staat, en de server heeft een instelling voor
 de adressen die hem mogen aanroepen. Inloggen gaat met een code die bij elke aanroep meegaat.
 
-Omdat beide adressen onder hetzelfde domein vallen, stuurt de browser ook cookies mee. Het herkennen
-van een bezoeker die niet is ingelogd, blijft daardoor werken.
+Er worden geen cookies gebruikt. Een bezoeker die niet is ingelogd, wordt alleen herkend aan de
+code van zijn eigen vraag, die de pagina bewaart.
 
 ---
 

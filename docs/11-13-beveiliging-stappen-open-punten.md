@@ -14,6 +14,13 @@
 - **Back-up.** De opslag op de Windows-server is de bron van alles ([hoofdstuk 4](04-windows-server.md)). Elke nacht een export van
   beide databases en de uploads naar een schijf van de HKH, en versleuteld naar een plek buiten het
   gebouw. Terugzetten wordt één keer echt geoefend.
+- **Versleuteling.** De back-up wordt versleuteld voordat hij de server verlaat, ook naar de
+  netwerkschijf. De schijf van de Windows-server zelf is versleuteld met BitLocker, voor als de
+  machine wordt gestolen. Sturen naar de hosting gaat met FTPS, niet met gewone ftp.
+- **GitHub.** De server haalt zijn programma's uit de eigen opslag bij GitHub. Het account daar
+  heeft tweestapsinlog, en de hoofdtak is beschermd.
+- **Test is even streng als productie.** Test krijgt bij het vullen echte gegevens en kan productie
+  terugzetten. Alles wordt daarom eerst lokaal getest.
 - **Bewaking.** Een eenvoudige controle van buiten die meldt als de site of de server niet
   bereikbaar is.
 - **Herstarten.** De containers starten vanzelf na een herstart van Windows en na een crash.

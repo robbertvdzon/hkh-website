@@ -23,6 +23,27 @@ van het ontwerp, is dit besloten.
 | M7 | Het Geheugen van Heemskerk is een afgesloten verzameling en staat als vaste inhoud in de sjablonen. |
 | M8 | Het beheer staat niet op de site en er wordt niet naar gelinkt; het heeft een eigen adres. |
 
+## 0b. Besloten na het nalopen van de beveiliging
+
+| Nr | Besluit |
+|---|---|
+| S1 | **Geen rollen, alleen rechten.** Een account zonder rechten is een gewone bezoeker. Zes rechten, los toe te kennen: Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, Medewerker, Statistieken en Beheerder. De beheerder mag alles. Dit vervangt R1, R2 en R5. |
+| S2 | **Statistieken in plaats van Meekijken.** Wie dit recht heeft, ziet alleen de cijfers: bezoek, gebruik van de AI en de gestelde vragen. |
+| S3 | **Test wordt even streng beveiligd als productie.** Alles wordt eerst lokaal getest. Test krijgt dus echte gegevens bij het vullen. |
+| S4 | **Een inlog blijft drie maanden geldig, ook voor de beheerder.** Het risico van een gestolen inlog is aanvaard. |
+| S5 | Een link in een tekst mag alleen met `https:`, `http:` of `mailto:` beginnen. |
+| S6 | Inschrijven kent een grens per e-mailadres en per activiteit, tegen robots. |
+| S7 | De back-up wordt versleuteld voordat hij de server verlaat, ook naar de netwerkschijf. |
+| S8 | De schijf van de Windows-server wordt versleuteld (BitLocker). |
+| S9 | Codes in links staan achter een `#`, zodat ze niet in het logboek van de hosting komen. |
+| S10 | Op een gedeeld antwoord staat dat het door AI is gemaakt; de beheerder kan het intrekken. |
+| S11 | Sturen naar de hosting gaat versleuteld (FTPS). Het account bij GitHub krijgt tweestapsinlog en een beschermde hoofdtak. |
+| S12 | Geen cookies: de inlog gaat alleen als kopregel mee. |
+
+Nog open: het beheerscherm staat op de hosting, naast het oude WordPress. Wie daar een bestand kan
+wijzigen, kan de inlog van de beheerder opvangen. En: de AI kan zijn eigen inlog van het abonnement
+lezen.
+
 ## 1. Besloten in de tweede ronde
 
 | Nr | Besluit |
@@ -92,5 +113,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 143 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 42, Techniek 51,
+Het ontwerp heeft 141 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 39, Techniek 52,
 Workflow 9, Intern 8.
