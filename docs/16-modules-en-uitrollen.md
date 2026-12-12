@@ -113,7 +113,7 @@ bouwen.
   twee samen naar de nieuwe versie. Het beheer laat bij een versie zien of dat zo is, net als bij
   een versie die de database aanpast.
 
-## HTML, sjablonen en JavaScript: zonder npm
+## HTML, sjablonen en JavaScript: zonder npm en zonder bibliotheken
 
 Er komt geen npm en geen aparte bouwstap voor de HTML en het JavaScript. Alles zijn gewone
 bestanden in de map `resources` van `hkh-server`, en Maven neemt ze mee in de image.
@@ -132,6 +132,18 @@ opnieuw, dus een wijziging is meteen te zien.
 omzetten, samenvoegen of verkleinen. Zo is het in het proefmodel ook: het beheerscherm daar is drie
 bestanden van samen ruim 2.600 regels, zonder npm.
 
+**Geen bibliotheken.** Er wordt geen jQuery en geen andere JavaScript-bibliotheek gebruikt. Wat daar
+vroeger voor nodig was, zit nu in elke browser: gegevens ophalen (`fetch`), elementen zoeken en
+aanpassen (`querySelector`), code verdelen over bestanden (`import`) en datums en getallen op zijn
+Nederlands (`Intl`). Het proefmodel laadt ook geen enkel bestand van buiten.
+
+Daarmee is er aan de kant van het JavaScript niets te beheren. Het beheer van bibliotheken zit aan
+de kant van Kotlin, en dat doet Maven: de versies staan in de `pom.xml`.
+
+**Een bestand per scherm.** Het beheerscherm wordt opgedeeld in een bestand per scherm, plus een
+paar gedeelde bestanden (aanroepen van de API, inloggen, meldingen). Dat kan zonder bouwstap, en
+het voorkomt één bestand van duizenden regels.
+
 Waarom zonder npm:
 
 - **Er is niets om te bouwen.** De browser leest de bestanden zoals ze zijn. Een bouwstap zou alleen
@@ -147,9 +159,12 @@ Wat we daarmee laten liggen:
   Dat vangen de tests in de browser op.
 - **Geen verkleinde bestanden.** De bestanden zijn klein; het verschil is voor een bezoeker
   niet te merken.
-- **Bibliotheken van anderen komen als bestand in de repository.** Is er een bibliotheek nodig,
-  bijvoorbeeld voor de teksteditor, dan staat die als één bestand in een map `vendor`, met het
-  versienummer erbij. Bijwerken is dan het bestand vervangen.
+- **Wat een bibliotheek zou doen, schrijven we zelf.** Dat geldt vooral voor de teksteditor in het
+  beheer. Die blijft daarom eenvoudig: koppen, vet, cursief, lijsten, links en afbeeldingen.
+
+Blijkt er later toch een bibliotheek nodig, dan komt die via Maven binnen, als WebJar. De versie
+staat dan in de `pom.xml`, net als bij de Kotlin-bibliotheken. Ook dan wordt er niets van een
+andere site geladen: alles staat in de eigen image of op de eigen hosting.
 
 **Versies in de adressen.** Omdat er niets wordt gebouwd, krijgen de bestanden geen andere naam bij
 een wijziging. Om te voorkomen dat een browser een oude versie bewaart, zet `hkh-server` bij het
