@@ -21,7 +21,9 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
     { h: 'Wat in het beheer staat en wat in de sjablonen', p: [
       'In het beheer staat alleen wat de redactie zelf bijhoudt: nieuws, nieuwsbrieven, agenda en exposities. Elk van de vier heeft op de site een eigen pagina in het menu, en de nieuwste staan op de homepage.',
       'Al het andere staat in de sjablonen van de site, in de code: de homepage, de vaste pagina\'s, het menu, de openingstijden en het adres. Een wijziging daarin doet de ontwikkelaar, met een nieuwe versie van de server. Er is dus geen onderdeel “Pagina\'s” in het beheer.',
-      'Een nieuwsbrief is een bericht van de soort `newsletter`, met een pdf erbij. Een expositie is een activiteit van de soort `exhibition`, meestal met een begin- en einddatum en zonder inschrijven.'
+      'Een nieuwsbrief is een bericht van de soort `newsletter`, met een pdf erbij. Een expositie is een activiteit van de soort `exhibition`, meestal met een begin- en einddatum en zonder inschrijven.',
+      'Niets verdwijnt vanzelf van de site. Een activiteit waarvan de datum voorbij is, staat in de agenda onder “Eerdere activiteiten” en houdt haar eigen pagina. Een expositie die is afgelopen, staat op de pagina Exposities onder “Eerdere exposities”. Van de site halen kan alleen de redactie, door te verwijderen en te publiceren.',
+      'Bij elke publicatie maakt de server ook een zoeklijst voor “Zoek op de site”: van elke pagina, elk bericht, elke activiteit en elk verhaal de titel, het adres en de tekst. De lijst gaat als bestand mee naar de hosting; de pagina zoekt er zelf in, zonder de server.'
     ] },
     { h: 'Wie wat mag', p: [
       'Er zijn twee niveaus. De beheerder mag alles. Ieder ander krijgt een of meer van vier rechten: Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, en Meekijken.',
@@ -136,7 +138,7 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
       res: Object.assign({}, activity, { version: 7 }), codes: [C.ok, [409, 'de activiteit is nog nooit gepubliceerd; verwijder hem dan'], C.unauth, C.forbidden, C.notfound] },
     { m: 'PUT', p: '/activities/{id}/cancellation', t: 'Een activiteit afgelasten', right: 'activities', pp: { id: 'activity' }, types: ['activity'],
       f: ['Voor als een activiteit niet doorgaat. Er gebeuren drie dingen:',
-          ['Inschrijven stopt meteen.', 'Met `notify` krijgt iedereen met een plaats of op de wachtlijst een e-mail met de mededeling.', 'De activiteit komt in het scherm Publiceren te staan. Na publiceren blijft ze op de site staan, in de agenda en op haar eigen pagina, met een balk “Afgelast” eroverheen en de mededeling erbij. Ze verdwijnt pas als de datum voorbij is, zoals elke activiteit.'],
+          ['Inschrijven stopt meteen.', 'Met `notify` krijgt iedereen met een plaats of op de wachtlijst een e-mail met de mededeling.', 'De activiteit komt in het scherm Publiceren te staan. Na publiceren blijft ze op de site staan, in de agenda en op haar eigen pagina, met een balk “Afgelast” eroverheen en de mededeling erbij. Is de datum voorbij, dan verhuist ze net als elke activiteit naar “Eerdere activiteiten”, nog steeds met de balk.'],
           'De inschrijvingen blijven staan, zodat te zien is wie bericht heeft gehad. Nog een keer aanroepen wijzigt de mededeling, maar stuurt niet opnieuw e-mail.'],
       tech: [regLock, 'Zet in `activities` wanneer, door wie en met welke mededeling is afgelast, en zet `readyToPublish` op `true`.', 'Zet per inschrijving een e-mail klaar in `outbox_mails`, alleen de eerste keer.', logRule],
       body: { message: 'De lezing gaat niet door wegens ziekte van de spreker. Er komt een nieuwe datum.', notify: true },
@@ -259,7 +261,7 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
           'Alleen wat is klaargezet, kan worden gepubliceerd, en alleen uit de onderdelen waar de redacteur recht op heeft. Er loopt altijd maar één publicatie tegelijk.',
           'Mislukt het, dan staat er in de werkversies niets anders dan ervoor; de publicatie kan opnieuw worden gestart.'],
       tech: ['Schrijft een rij in `publications` en legt per gekozen onderdeel de werkversie van dat moment vast in `publication_items`. Wat iemand daarna nog opslaat, gaat niet meer mee.',
-             'Bouwt in een nieuwe editie de pagina\'s op die veranderen: de pagina van het onderdeel zelf, en de lijsten waar het in staat, zoals het nieuwsoverzicht, de agenda en de homepage.',
+             'Bouwt in een nieuwe editie de pagina\'s op die veranderen: de pagina van het onderdeel zelf, en de lijsten waar het in staat, zoals het nieuwsoverzicht, de agenda en de homepage.', 'Maakt de zoeklijst voor “Zoek op de site” opnieuw (`zoeklijst.json`): per pagina de titel, het adres, de soort en de tekst zonder opmaak. Ook de vaste pagina\'s uit de sjablonen staan erin.',
              'Stuurt de editie naar de hosting: alleen wat verschilt van de vorige keer, eerst foto\'s en documenten, dan de pagina\'s. Dit is dezelfde stap als in de Techniek-API onder “Naar de hosting”.',
              'Pas als het sturen is gelukt, worden in één transactie de vastgelegde versies overgezet naar `published_versions`, verdwijnen verwijderde onderdelen echt, en krijgt de publicatie de status `done`.',
              'Mislukt het opbouwen of het sturen, dan krijgt de publicatie `failed` met de reden. Op de hosting kan dan een deel al zijn bijgewerkt; de volgende publicatie maakt dat af.', logRule],
@@ -267,7 +269,7 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
       status: 202, res: Object.assign({}, publication, { status: 'running', finishedAt: null, upload: null }),
       codes: [C.accepted, [409, 'er loopt al een publicatie (code `publication_running`), of de site staat in onderhoud (code `maintenance`)'], [422, 'een onderdeel is niet klaargezet (code `not_ready`) of heeft geen wijziging'], C.unauth, [403, 'geen recht op een van de gekozen onderdelen']] },
     { m: 'GET', p: '/publications', t: 'Wat eerder is gepubliceerd', right: 'inhoud', types: ['publication'],
-      f: ['Het nieuwste eerst, twintig per bladzijde. Ook de publicaties die vanzelf gaan staan erin: elke nacht bouwt de server de agenda opnieuw op, zodat voorbije activiteiten verdwijnen en activiteiten met een ingangsdatum verschijnen.'],
+      f: ['Het nieuwste eerst, twintig per bladzijde. Ook de publicaties die vanzelf gaan staan erin: elke nacht bouwt de server de agenda opnieuw op, zodat voorbije activiteiten naar “Eerdere activiteiten” gaan en activiteiten met een ingangsdatum verschijnen.'],
       tech: ['Leest `publications` met `publication_items`.'], q: [page2], res: list(publication), codes: [C.ok, C.unauth, C.forbidden] },
     { m: 'GET', p: '/publications/{id}', t: 'Eén publicatie, met de afloop', right: 'inhoud', pp: { id: 'publication' }, types: ['publication'],
       f: ['Het beheer vraagt dit elke seconde op tot de status `done` of `failed` is, en toont dan de afloop.'], tech: ['Leest één rij uit `publications` met `publication_items`.'],

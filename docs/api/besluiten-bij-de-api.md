@@ -4,8 +4,24 @@ Het ontwerp in [index.html](index.html) is volledig uitgeschreven. Om dat te kun
 aantal punten een keuze gemaakt. Dit document houdt bij welke daarvan zijn bevestigd en welke nog
 niet.
 
-**Stand: 12 december 2026, na de tweede ronde antwoorden. Alle punten zijn besloten; er staat niets
+**Stand: 12 december 2026, na de tweede ronde antwoorden en de vergelijking met de mockup. Alle punten zijn besloten; er staat niets
 meer open.**
+
+## 0. Besloten na vergelijking met de mockup
+
+De mockup van de site staat in [../mockup-website](../mockup-website/index.html). Waar die afweek
+van het ontwerp, is dit besloten.
+
+| Nr | Besluit |
+|---|---|
+| M1 | Een voorbije activiteit blijft op de site staan, onder "Eerdere activiteiten". Dit vervangt B10. |
+| M2 | Een afgelopen expositie blijft staan, onder "Eerdere exposities". |
+| M3 | Handmatig zoeken in het archief krijgt "titel bevat", "beschrijving bevat", vier zoekwijzen en sorteren op titel, nieuwste of oudste eerst, of inventarisnummer. |
+| M4 | "Zoek op de site" werkt zonder de server: bij elke publicatie gaat een zoeklijst mee naar de hosting. |
+| M5 | De link om af te melden staat na het inschrijven ook op het scherm, niet alleen in de e-mail. |
+| M6 | Verdiepend archiefonderzoek voor medewerkers komt er niet; het is uit de mockup gehaald. |
+| M7 | Het Geheugen van Heemskerk is een afgesloten verzameling en staat als vaste inhoud in de sjablonen. |
+| M8 | Het beheer staat niet op de site en er wordt niet naar gelinkt; het heeft een eigen adres. |
 
 ## 1. Besloten in de tweede ronde
 

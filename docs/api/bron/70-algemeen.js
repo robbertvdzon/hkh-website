@@ -72,7 +72,7 @@ const JOBS = [
   ['01:00', 'het archief inlezen uit de bestanden van ZCBS (alleen wat is gewijzigd); alleen op productie'],
   ['01:30', 'van alle nieuwe lange stukken een samenvatting laten maken door de AI'],
   ['02:00', 'de back-up maken en naar de netwerkschijf van de andere server sturen; in de nacht van zondag op maandag ook versleuteld naar de hosting'],
-  ['02:30', 'de agenda opnieuw opbouwen en publiceren: voorbije activiteiten eraf, activiteiten met een ingangsdatum erop'],
+  ['02:30', 'de agenda opnieuw opbouwen en publiceren: voorbije activiteiten naar “Eerdere activiteiten”, afgelopen exposities naar “Eerdere exposities”, activiteiten met een ingangsdatum erop'],
   ['02:45', 'opruimen volgens de bewaartermijnen hieronder'],
   ['03:00', 'niets van de server: dit is het tijdstip waarop Windows zichzelf bijwerkt en soms herstart']
 ];
