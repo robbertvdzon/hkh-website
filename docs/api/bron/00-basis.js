@@ -112,7 +112,7 @@ const PP = {
   editor: ['het nummer van de persoon', 'usr_14', 'Uit `GET /v1/editorial/users`.'],
   questionTech: ['het nummer van de vraag', 'qst_2', 'Uit `GET /v1/technical/assistant/questions`.'],
   versionNo: ['het volgnummer van de eerdere versie', '3', 'Uit de lijst met eerdere versies van het bericht of de activiteit.'],
-  container: ['de naam van de container', 'hkh-server-production', 'Uit `GET /v1/technical/containers`. Er zijn er zeven, met vaste namen.'],
+  container: ['de naam van de container', 'hkh-server-production', 'Uit `GET /v1/technical/containers`. Er zijn er acht, met vaste namen.'],
   update: ['het nummer van de update', 'upd_55', 'Uit het antwoord op het starten van de update, of uit `GET /v1/technical/updates`.'],
   upload: ['het nummer van de keer sturen', 'upl_310', 'Uit het antwoord op `POST /v1/technical/hosting/uploads`, of uit de lijst.'],
   imp: ['het nummer van de keer inlezen', 'imp_88', 'Uit het antwoord op `POST /v1/technical/archive/imports`, of uit de lijst.'],
@@ -247,7 +247,7 @@ const T = {
     upload: 'het sturen naar de hosting dat bij deze publicatie hoorde; `null` zolang het niet is begonnen', 'upload.id': 'het nummer, voor het technische beheer', 'upload.files': 'hoeveel bestanden er zijn gestuurd', 'upload.seconds': 'hoe lang het sturen duurde'
   },
   container: {
-    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `tunnel`, `assistant` of `updater`', label: 'de naam in gewone woorden',
+    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `assistant-production`, `assistant-test`, `tunnel` of `updater`', label: 'de naam in gewone woorden',
     running: 'of de container nu draait', version: 'de versie die nu draait', since: 'sinds wanneer deze versie draait', availableVersion: 'de nieuwste versie die klaarstaat, of `null` als de container bij is',
     lastUpdate: 'de laatste keer bijwerken, of `null`', 'lastUpdate.id': 'het nummer van die update', 'lastUpdate.status': '`running`, `succeeded`, `rolled_back` of `failed`'
   },

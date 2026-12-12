@@ -11,11 +11,11 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
   doesnt: 'De inhoud van de site wijzigen. Persoonsgegevens van bezoekers tonen: geen namen bij vragen aan de AI, geen inschrijvingen, e-mailadressen alleen afgekort.',
   how: [
     { h: 'Wat hier bediend wordt', p: [
-      'Op de Windows-server draaien zeven containers: `hkh-server` voor productie en voor test, bij elk een database, de tunnel naar buiten, de AI en de bijwerker. Daarbuiten staan de hosting, waar de site als bestanden staat, en de bestaande server van de HKH, waar hkh-workflow draait.',
+      'Op de Windows-server draaien acht containers: `hkh-server` voor productie en voor test, bij elk een database en een container van de AI, de tunnel naar buiten en de bijwerker. Daarbuiten staan de hosting, waar de site als bestanden staat, en de bestaande server van de HKH, waar hkh-workflow draait.',
       '`hkh-server` voert zelf uit wat binnen zijn eigen gebied valt: de site opbouwen en naar de hosting sturen, het archief inlezen, de vragen aan de AI verdelen. Wat buiten zijn gebied valt, geeft hij door: containers starten en stoppen doet de bijwerker, en hkh-workflow haalt zijn opdrachten zelf op.'
     ] },
     { h: 'Productie en test', p: [
-      'Productie en test zijn twee losse servers, elk met een eigen adres, een eigen database en een eigen beheer. Deze API bestaat dus twee keer. Een aanroep op test bedient test, met drie uitzonderingen die voor de hele machine gelden: de containers, de AI en de back-up.',
+      'Productie en test zijn twee losse servers, elk met een eigen adres, een eigen database en een eigen beheer. Deze API bestaat dus twee keer. Een aanroep op test bedient test, met twee uitzonderingen die voor de hele machine gelden: de containers en de back-up. De AI heeft per omgeving een eigen container; alleen de limiet van het abonnement is gezamenlijk.',
       'Dat is bewust: als `hkh-server` van productie niet meer start, kan de beheerder hem via het beheer van test terugzetten naar de vorige versie, en omgekeerd.'
     ] },
     { h: 'Iets dat even duurt', p: [
@@ -36,7 +36,7 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
       tech: ['Verzamelt de stand uit wat de server al weet: de laatste update, de laatste keer sturen, de laatste back-up, de laatste melding van hkh-workflow, de wachtrij van de e-mail.',
              'Vraagt de bijwerker naar de containers en de machine (schijf en geheugen), en de container van de AI naar de inlog van het abonnement. Geeft een van beide binnen drie seconden geen antwoord, dan staat dat onderdeel op `error`.',
              'De waarschuwingen worden hier berekend en niet bewaard, bijvoorbeeld: de inlog van het abonnement verloopt binnen dertig dagen, de laatste back-up is ouder dan anderhalve dag, hkh-workflow heeft zich een kwartier niet gemeld.'],
-      res: { components: [{ key: 'containers', status: 'ok', summary: '7 van 7 draaien · 1 nieuwe versie klaar' }, { key: 'assistant', status: 'warning', summary: 'werkt · 82% van de weeklimiet gebruikt' }],
+      res: { components: [{ key: 'containers', status: 'ok', summary: '8 van 8 draaien · 1 nieuwe versie klaar' }, { key: 'assistant', status: 'warning', summary: 'werkt · 82% van de weeklimiet gebruikt' }],
              machine: { diskUsedPercent: 31, memoryUsedGb: 9, memoryTotalGb: 16, startedAt: '2027-03-12T03:04:00+01:00' },
              attention: [{ level: 'warning', component: 'tunnel', text: 'Het domein voor de tunnel verloopt over 41 dagen' }] },
       resF: { components: 'één regel per onderdeel, altijd alle acht', 'components[].key': '`containers`, `hosting`, `tunnel`, `backup`, `assistant`, `workflow`, `archive` of `mail`', 'components[].status': '`ok`, `warning` of `error`', 'components[].summary': 'de stand in één regel, in gewone woorden',
@@ -45,7 +45,7 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
   ] },
   { title: 'Bijwerken', intro: 'Een container naar een andere versie brengen. De server geeft de opdracht door aan de bijwerker; die voert hem uit. Tijdens het bijwerken van `hkh-server` zelf is dit adres ongeveer twintig seconden weg.', eps: [
     { m: 'GET', p: '/containers', t: 'Per container: draait hij, welke versie, welke staat klaar', types: ['container'],
-      f: ['Alle zeven containers. Op test en op productie geeft dit hetzelfde antwoord, want de containers zijn van de hele machine.'],
+      f: ['Alle acht containers. Op test en op productie geeft dit hetzelfde antwoord, want de containers zijn van de hele machine.'],
       tech: ['Vraagt de bijwerker wat er draait. De bijwerker is de enige container die Podman mag aanspreken.', 'Welke versie klaarstaat, zoekt de bijwerker elk kwartier op in de opslag van images en onthoudt hij.', 'De laatste update komt uit `container_updates`.'],
       res: { items: [containerItem] }, codes: [C.ok, C.unauth, C.forbidden, [503, 'de bijwerker geeft geen antwoord']] },
     { m: 'GET', p: '/containers/{name}/versions', t: 'De versies die gekozen kunnen worden', pp: { name: 'container' },
@@ -160,10 +160,10 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
               'other.count': 'het aantal stukken van deze soort', 'other.publicSearch': 'altijd `hidden`: bezoekers vinden het niet', 'other.assistant': 'altijd `hidden`: de AI krijgt het niet te zien',
               'items[].collection': 'de collectie', 'items[].number': 'het nummer', 'items[].title': 'de titel', 'items[].kind': '`heemskring` of `other`', 'items[].publicFrom': 'wanneer het stuk vrijkomt, als dat in ZCBS staat; anders `null`' }, codes: std }
   ] },
-  { title: 'Zoeken met AI', intro: 'De AI draait in een eigen container, op het abonnement van de HKH. Test en productie delen die container en dat abonnement; de instellingen en de vragen zijn per omgeving.', eps: [
+  { title: 'Zoeken met AI', intro: 'De AI draait in een eigen container, op het abonnement van de HKH. Test en productie hebben elk hun eigen container van de AI, met een eigen versie, eigen instellingen en eigen vragen. Ze delen het abonnement: het gebruik van de limiet telt voor beide samen.', eps: [
     { m: 'GET', p: '/assistant', stats: true, t: 'De inlog van het abonnement, het gebruik, wat er nu loopt',
       f: ['Voor het scherm Zoeken met AI: werkt het, hoeveel van de limiet is gebruikt, en wat er nu loopt.', 'Is de inlog van het abonnement verlopen, dan moet iemand op de server opnieuw inloggen. Dat kan niet via de API: de inlog is een geheim.'],
-      tech: ['Vraagt de container van de AI of de inlog werkt en hoeveel van de limiet is gebruikt.', 'De tellingen van vandaag komen uit `questions`.'],
+      tech: ['Vraagt de container van de AI van deze omgeving of de inlog werkt en hoeveel van de limiet is gebruikt.', 'De tellingen van vandaag komen uit `questions`.'],
       res: { login: { valid: true, expiresAt: '2027-10-10T00:00:00+02:00' }, usage: { weekPercent: 82, resetsAt: '2027-03-15T00:00:00+01:00' }, running: 1, queued: 0, today: { questions: 17, failed: 1, averageSeconds: 48 }, enabledForVisitors: true },
       resF: { login: 'de inlog van het abonnement in de container van de AI', 'login.valid': '`false` als de inlog niet meer werkt', 'login.expiresAt': 'tot wanneer de inlog geldig is',
               usage: 'het gebruik van het abonnement, over alles wat de HKH ermee doet', 'usage.weekPercent': 'hoeveel procent van de weeklimiet is gebruikt', 'usage.resetsAt': 'wanneer de teller weer op nul gaat',

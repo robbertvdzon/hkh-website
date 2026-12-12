@@ -11,12 +11,17 @@ database en de AI zitten in containers.
 | database (productie) | PostgreSQL voor productie | een vaste map op de schijf van de server |
 | database (test) | PostgreSQL voor test, eventueel een nieuwere versie | een eigen vaste map op de schijf van de server |
 | tunnel | de verbinding naar buiten ([hoofdstuk 9](09-verbinding-naar-buiten.md)); een kant-en-klare image van Cloudflare | geen |
-| AI | het AI-programma dat vragen uitvoert ([hoofdstuk 10](10-zoeken-met-ai.md)) | alleen de inlog van het abonnement |
+| AI (productie) | het AI-programma dat vragen uitvoert ([hoofdstuk 10](10-zoeken-met-ai.md)) | alleen de inlog van het abonnement |
+| AI (test) | hetzelfde AI-programma, eventueel een nieuwere versie | alleen de inlog van het abonnement |
 | bijwerker | start en vervangt de andere containers, in opdracht van het beheer (zie hieronder) | geen |
 
-![De containers op de Windows-server en wie wie aanroept: de tunnel geeft aanroepen door aan hkh-server productie en test; die gebruiken elk hun eigen database, en samen de AI en de bijwerker; daarbuiten staan Cloudflare, hkh-workflow op de bestaande server, de webhosting, de images op GitHub en Claude](afbeeldingen/containers.svg)
+![De containers op de Windows-server en wie wie aanroept: de tunnel geeft aanroepen door aan hkh-server productie en test; die gebruiken elk hun eigen database en hun eigen AI, en samen de bijwerker; daarbuiten staan Cloudflare, hkh-workflow op de bestaande server, de webhosting, de images op GitHub en Claude](afbeeldingen/containers.svg)
 
-Alle zeven zijn losse containers; ze worden elk apart gestart en bijgewerkt.
+Alle acht zijn losse containers; ze worden elk apart gestart en bijgewerkt.
+
+Test en productie hebben ook elk een eigen container voor de AI. Zo kan een nieuwe versie van het
+AI-programma, of een andere opdracht aan de AI, eerst op test worden geprobeerd. Loopt de AI van
+test vast, dan merkt productie daar niets van.
 
 Test en productie hebben elk een eigen container voor de database. Zo kan een nieuwe versie van
 PostgreSQL eerst op test worden geprobeerd, en kan test productie ook via de database niet raken.

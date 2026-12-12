@@ -52,8 +52,10 @@ Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](0
   vragen die te tonen. De server kijkt elk antwoord ook nog na op iets dat op een sleutel lijkt.
 - **De AI mag alleen zoeken in het archief via `hkh-server`** ([bijlage A2](bijlage-a-adressen.md)). De container van de AI
   kan verder alleen bij de aanbieder van de AI.
-- **Test en productie delen het abonnement** en dezelfde container van de AI. Test krijgt een lagere
-  grens, zodat proberen op test het zoeken op productie niet stillegt.
+- **Test en productie hebben elk een eigen container van de AI**, en delen het abonnement. Een
+  nieuwe versie van het AI-programma wordt zo eerst op test geprobeerd. De limiet van het
+  abonnement is wel gezamenlijk: test krijgt daarom een lagere grens voor het aantal vragen
+  tegelijk, zodat proberen op test het zoeken op productie niet stillegt.
 
 ## Hoeveel vragen tegelijk
 

@@ -104,7 +104,7 @@ APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
     ] },
     { h: 'Sleutels', p: [
       'De AI en de bijwerker hebben elk een eigen sleutel. Met de sleutel van de AI zijn alleen de adressen voor het archief, de vragen en de logregels te gebruiken; met die van de bijwerker alleen de logregels.',
-      'Test en productie delen de container van de AI. In de opdracht staat bij welke omgeving de vraag hoort; de AI roept daarna de Interne API van die omgeving aan.'
+      'Test en productie hebben elk een eigen container van de AI, met een eigen sleutel. De AI van test kan alleen de Interne API van test aanroepen, en die van productie alleen die van productie.'
     ] }
   ],
   sections: [{ title: 'Het archief, voor de AI', eps: [
