@@ -136,6 +136,16 @@ het web.
 bestanden met ftp op en leest ze rechtstreeks in. Dat is sneller, vollediger en belast de site van
 ZCBS niet. Het inlezen blijft alleen-lezen: er wordt niets aan de bestanden van ZCBS veranderd.
 
+**Test neemt het archief over van productie.** Van elk nieuw lang stuk maakt de AI een samenvatting
+en trefwoorden. Dat kost vragen van het abonnement, en het is zonde om het voor test nog een keer
+te doen. Daarom leest alleen productie in. Test neemt elke nacht het archief van productie over:
+de stukken, de teksten, de samenvattingen en de trefwoorden.
+
+Om het inlezen of het samenvatten zelf te proberen, bijvoorbeeld met een nieuwe versie van het
+AI-programma, zet de beheerder test om naar zelf inlezen. De AI van test maakt dan de
+samenvattingen, tot een aantal per nacht dat erbij wordt opgegeven. Wordt test weer teruggezet, dan
+neemt het de volgende nacht alles weer over van productie.
+
 Uit te zoeken: in welke mappen de gegevensbestanden staan, hoe ze zijn opgebouwd, en hoe
 `hkh-server` merkt dat er iets is gewijzigd, zodat niet elke keer alles opnieuw hoeft.
 

@@ -56,6 +56,9 @@ Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](0
   nieuwe versie van het AI-programma wordt zo eerst op test geprobeerd. De limiet van het
   abonnement is wel gezamenlijk: test krijgt daarom een lagere grens voor het aantal vragen
   tegelijk, zodat proberen op test het zoeken op productie niet stillegt.
+- **Samenvattingen worden één keer gemaakt.** De AI van productie maakt 's nachts de samenvattingen
+  en trefwoorden van nieuwe lange stukken. Test neemt ze over en maakt ze niet opnieuw, tenzij de
+  beheerder test omzet om juist dat te proberen ([hoofdstuk 5](05-hkh-server.md)).
 
 ## Hoeveel vragen tegelijk
 

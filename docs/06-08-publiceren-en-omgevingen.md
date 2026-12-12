@@ -82,13 +82,21 @@ map van `test`.
 **Productie naar test kopiëren.** Een knop in het technische deel van het beheer van de
 testomgeving, alleen voor de hoofdbeheerder:
 
-- kopieert de inhoud (pagina's, nieuws, agenda, foto-instellingen) en de map met uploads;
-- kopieert geen inschrijvingen, accounts, sessies of persoonlijke AI-vragen;
-- laat de rechten op test staan, zodat de ontwikkelaar daar beheerder blijft;
+- kopieert alles: de inhoud, de map met uploads, het archief, de inschrijvingen, de berichten,
+  de accounts met hun rechten en de gesprekken met de AI;
+- kopieert de inlogs niet, en ook niet de e-mails die nog verstuurd moeten worden;
+- test bevat daarna echte persoonsgegevens en is daarom even streng beveiligd als productie;
+  e-mail van test gaat altijd naar één vast testadres;
 - bouwt de testsite daarna opnieuw op en publiceert hem naar `test`.
 
 De richting ligt vast in de code: de testomgeving leest productie, nooit andersom. Er is geen
 automatische nachtelijke verversing; die zou testwerk weggooien.
+
+Eén uitzondering: **het archief**. Dat neemt test elke nacht vanzelf over van productie, met de
+samenvattingen en trefwoorden van de AI ([hoofdstuk 5](05-hkh-server.md)). In het archief voert op
+test niemand iets in, dus er gaat geen testwerk verloren, en de AI hoeft het werk niet twee keer te
+doen. Op de eigen computer wordt het archief niet elke nacht overgenomen, maar met de hand als het
+nodig is.
 
 Een testbericht kan niet op productie komen: inhoud staat in de database, en naar productie gaat
 alleen code (sjablonen, opmaak, programma).

@@ -54,7 +54,7 @@ const TABLES = [
   { title: 'Formulieren', rows: [['registrations', 'de inschrijvingen, met de vingerafdruk van de code om af te melden'], ['messages', 'contactberichten en aanmeldingen als lid'], ['idempotency_keys', 'de eenmalige sleutels van de afgelopen dag, met het antwoord dat erbij hoorde'],
     ['outbox_mails', 'de e-mails die verstuurd moeten worden of zijn']] },
   { title: 'Archief', rows: [['archive_items', 'elk stuk uit ZCBS: de gegevens, de tekst, de zoekindex, en de kenmerken gepubliceerd en Heemskring (in ZCBS: Medium: Heemskring Magazine)'], ['archive_text_parts', 'de tekst van lange stukken, in delen voor de AI'], ['archive_files', 'van elk gegevensbestand van ZCBS de grootte en de datum, om te zien wat is gewijzigd'],
-    ['archive_imports', 'elke keer inlezen, met de voortgang en de uitkomst']] },
+    ['archive_imports', 'elke keer inlezen, met de voortgang en de uitkomst'], ['archive_settings', 'één rij; op test: of het archief wordt overgenomen van productie of zelf wordt ingelezen, en de grens aan samenvattingen']] },
   { title: 'Zoeken met AI', rows: [['conversations', 'de gesprekken, met de eigenaar als die er is'], ['questions', 'de vragen, met de status en de voortgang; dit is ook de wachtrij'], ['answers, answer_sources', 'de antwoorden en hun bronnen'], ['answer_shares', 'de gedeelde antwoorden, met hun code'],
     ['assistant_settings', 'de instellingen van de vraagbaak'], ['benchmark_runs', 'de reeksen proefvragen, met de uitkomst per vraag']] },
   { title: 'hkh-workflow', rows: [['workflow_installation', 'wat hkh-workflow het laatst over zichzelf meldde'], ['workflow_runs', 'de doorlopen, met hun stappen'], ['workflow_logins', 'de inlogpogingen'], ['workflow_log_lines', 'de logregels'],
@@ -69,12 +69,13 @@ const JOBS = [
   ['doorlopend', 'de oudste wachtende vraag aan de AI starten zodra er plaats is; een vraag afbreken die te lang duurt'],
   ['elk kwartier', 'opdrachten voor hkh-workflow die een uur niet zijn opgehaald op mislukt zetten'],
   ['op het ingeplande tijdstip', 'een ingeplande keer sturen naar de hosting uitvoeren'],
-  ['01:00', 'het archief inlezen uit de bestanden van ZCBS (alleen wat is gewijzigd); alleen op productie'],
-  ['01:30', 'van alle nieuwe lange stukken een samenvatting laten maken door de AI'],
+  ['01:00', 'het archief inlezen uit de bestanden van ZCBS (alleen wat is gewijzigd); op productie, en op test alleen als test zelf inleest'],
+  ['01:30', 'van alle nieuwe lange stukken een samenvatting laten maken door de AI; op productie, en op test alleen als test zelf inleest'],
   ['02:00', 'de back-up maken, versleutelen en naar de netwerkschijf van de andere server sturen; in de nacht van zondag op maandag ook versleuteld naar de hosting'],
   ['02:30', 'de agenda opnieuw opbouwen en publiceren: voorbije activiteiten naar “Eerdere activiteiten”, afgelopen exposities naar “Eerdere exposities”, activiteiten met een ingangsdatum erop'],
   ['02:45', 'opruimen volgens de bewaartermijnen hieronder'],
-  ['03:00', 'niets van de server: dit is het tijdstip waarop Windows zichzelf bijwerkt en soms herstart']
+  ['03:00', 'niets van de server: dit is het tijdstip waarop Windows zichzelf bijwerkt en soms herstart'],
+  ['04:00', 'alleen op test: het archief overnemen van productie, met de samenvattingen en trefwoorden; niet als test zelf inleest']
 ];
 const RETENTION = [
   ['Inlogs', 'drie maanden na het laatste gebruik'], ['Eenmalige sleutels van formulieren', 'één dag'], ['Voorbeelden van de site', 'tot dezelfde redacteur een nieuw voorbeeld maakt'],

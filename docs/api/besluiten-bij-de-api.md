@@ -49,6 +49,8 @@ van het ontwerp, is dit besloten.
 | S21 | **Tien vragen tegelijk, in te stellen tot dertig.** Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken. |
 | S22 | **De server krijgt ten minste 32 GB geheugen.** Wat een vraag aan de AI kost, wordt gemeten voordat de server wordt gekocht; de uitkomst bepaalt de standaard voor het aantal vragen tegelijk. |
 | S23 | **De server:** 32 GB (uit te breiden tot 64), ten minste zes kernen, één SSD van 1 TB zonder spiegeling, een noodvoeding met usb, en Windows 11 Pro. |
+| S24 | Test en productie hebben elk een eigen container van de AI; het abonnement is gezamenlijk. |
+| S25 | Test neemt elke nacht het archief van productie over, met de samenvattingen van de AI. Alleen om het inlezen of samenvatten te proberen, wordt test omgezet naar zelf inlezen. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
@@ -123,5 +125,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 147 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 53,
+Het ontwerp heeft 148 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 54,
 Workflow 9, Intern 8.
