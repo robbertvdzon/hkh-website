@@ -25,6 +25,7 @@ Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunt
 | [11 tot en met 13. Beveiliging, stappen en open punten](11-13-beveiliging-stappen-open-punten.md) | beveiliging en beheer, de volgorde van het werk, wat nog te beslissen is |
 | [14. Ontwerp van het beheer](14-ontwerp-van-het-beheer.md) | de schermen van het functionele en het technische beheer, met een klikbaar voorbeeld |
 | [15. Ontwerp van de API](15-ontwerp-van-de-api.md) | de zeven API's van `hkh-server`, elk met een eigen aanroeper en eigen regels; volledig uitgewerkt in [api/index.html](api/index.html), met de nog te nemen besluiten in [api/besluiten-bij-de-api.md](api/besluiten-bij-de-api.md) |
+| [16. De modules en wat er apart wordt uitgerold](16-modules-en-uitrollen.md) | de Maven-modules, de drie images, versies; HTML, sjablonen en JavaScript zonder npm |
 | [Bijlage A. Wat de server moet kunnen](bijlage-a-adressen.md) | inventaris van de REST-adressen van het proefmodel, per groep; geen ontwerp |
 | [Bijlage B. Welke gegevens er zijn](bijlage-b-tabellen.md) | inventaris van de tabellen van het proefmodel; geen ontwerp |
 | [Bijlage C. De keuze voor de machine](bijlage-c-machine.md) | twee uitvoeringen, welke Windows, geschatte kosten, het lijstje voor de winkel |

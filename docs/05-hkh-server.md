@@ -52,7 +52,8 @@ gebruikt: alles wordt Kotlin.
 De sjablonen zijn nu Jinja. Voor Kotlin bestaat Pebble, met bijna dezelfde schrijfwijze; de
 sjablonen in `website/templates` van het proefmodel kunnen dan grotendeels worden overgenomen. Het
 JavaScript en de CSS van de site (`website/assets`) en het beheerscherm (`website/admin`) gaan als
-uitgangspunt mee naar de nieuwe repository.
+uitgangspunt mee naar de nieuwe repository. Hoe de code is ingedeeld en wat er apart wordt uitgerold,
+staat in [hoofdstuk 16](16-modules-en-uitrollen.md).
 
 De tests van de redactie uit het proefmodel (`website/test_editorial.py`: rollen, versieconflicten, publiceren,
 wachtlijsten, afmelden) worden eerst als tests in Kotlin overgezet. Zij leggen vast wat het nieuwe
