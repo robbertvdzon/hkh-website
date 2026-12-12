@@ -39,6 +39,8 @@ van het ontwerp, is dit besloten.
 | S10 | Op een gedeeld antwoord staat dat het door AI is gemaakt; de beheerder kan het intrekken. |
 | S11 | Sturen naar de hosting gaat versleuteld (FTPS). Het account bij GitHub krijgt tweestapsinlog en een beschermde hoofdtak. |
 | S12 | Geen cookies: de inlog gaat alleen als kopregel mee. |
+| S14 | **Een voorbeeld is alleen de pagina van het bericht of de activiteit zelf**, niet de hele site. Er wordt niets voor bewaard. Dit vervangt B16. |
+| S15 | Geen aparte tabel voor waar een foto wordt gebruikt; de server zoekt dat op het moment zelf op. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Nog open: de AI kan zijn eigen inlog van het abonnement lezen.
@@ -112,5 +114,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 141 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 39, Techniek 52,
+Het ontwerp heeft 142 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 40, Techniek 52,
 Workflow 9, Intern 8.

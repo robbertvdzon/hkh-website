@@ -49,8 +49,8 @@ const GLOSSARY = [
 const TABLES = [
   { title: 'Accounts', rows: [['users', 'elk account: het nummer van Google, het e-mailadres, de naam en de rechten; een account zonder rechten is een gewone bezoeker'], ['sessions', 'de inlogs: de vingerafdruk van de code, van wie, en tot wanneer']] },
   { title: 'Inhoud van de site', rows: [['news_items', 'de werkversie van elk bericht en elke nieuwsbrief'], ['activities', 'de werkversie van elke activiteit en elke expositie, en de instellingen voor inschrijven'],
-    ['published_versions', 'per pagina, bericht en activiteit de versie die op de site staat'], ['media', 'de geüploade foto\'s en documenten; de bestanden zelf staan in een map op de server'], ['media_usages', 'welke foto in welke werkversie en welke gepubliceerde versie wordt gebruikt'],
-    ['publications, publication_items', 'elke publicatie, en wat erin zat'], ['previews', 'per redacteur het laatste voorbeeld van de site']] },
+    ['published_versions', 'per pagina, bericht en activiteit de versie die op de site staat'], ['media', 'de geüploade foto\'s en documenten; de bestanden zelf staan in een map op de server'],
+    ['publications, publication_items', 'elke publicatie, en wat erin zat']] },
   { title: 'Formulieren', rows: [['registrations', 'de inschrijvingen, met de vingerafdruk van de code om af te melden'], ['messages', 'contactberichten en aanmeldingen als lid'], ['idempotency_keys', 'de eenmalige sleutels van de afgelopen dag, met het antwoord dat erbij hoorde'],
     ['outbox_mails', 'de e-mails die verstuurd moeten worden of zijn']] },
   { title: 'Archief', rows: [['archive_items', 'elk stuk uit ZCBS: de gegevens, de tekst, de zoekindex, en de kenmerken gepubliceerd en Heemskring (in ZCBS: Medium: Heemskring Magazine)'], ['archive_text_parts', 'de tekst van lange stukken, in delen voor de AI'], ['archive_files', 'van elk gegevensbestand van ZCBS de grootte en de datum, om te zien wat is gewijzigd'],
