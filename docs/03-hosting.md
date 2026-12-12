@@ -96,6 +96,15 @@ met een regel in de serverinstelling van de hoofdmap (`.htaccess`):
 - oude adressen van WordPress worden doorgestuurd naar de nieuwe pagina (de tabel oud → nieuw
   staat al in `docs/website-vernieuwing/03-voorstel-nieuwe-structuur.md`).
 
+**Adressen die in drukwerk staan, moeten blijven werken.** Een verwijzing op de site is aan te
+passen, een affiche niet. Deze adressen worden bij de wissel doorgestuurd en na de wissel getest:
+
+| Oud adres | Waar het staat | Gaat naar |
+|---|---|---|
+| `/contact-en-links/lid-worden/` | de QR-code "Meteen lid worden" op affiches en in vitrines | de pagina Lid worden, met het formulier |
+
+Komt er nog drukwerk met een adres of QR-code boven water, dan komt het in deze tabel.
+
 Terugdraaien is de oude `.htaccess` terugzetten. WordPress en zijn database blijven onaangeroerd
 staan.
 
