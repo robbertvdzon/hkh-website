@@ -17,8 +17,8 @@ const itemFull = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht 
 const answer = { id: 'ans_77', text: 'De veiling werd opgericht in **1911** …',
   sources: [{ collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
 const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
-  status: 'answered', progress: null, error: null, answer };
-const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', progress: null, error: null, answer: null });
+  status: 'answered', queuePosition: null, progress: null, error: null, answer };
+const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, answer: null });
 const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', revision: 14, questions: [question] };
 const pageContent = { intro: 'De geschiedenis van Heemskerk …', openingHours: 'Dinsdag 10.00 – 12.00 uur', address: 'Voorbeeldstraat 1, Heemskerk',
   phone: '0251 000 000', heroMediaId: 'med_88' };
@@ -79,7 +79,7 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const assistantSettings = { model: 'large', concurrent: 2, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
+const assistantSettings = { model: 'large', concurrent: 10, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
 const C = {
@@ -168,6 +168,7 @@ const T = {
   question: {
     id: 'het nummer van de vraag', text: 'de vraag, zoals gesteld', askedAt: 'wanneer de vraag is gesteld',
     status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig), `answered`, `cancelled` (afgebroken) of `failed` (mislukt)',
+    queuePosition: 'alleen bij `queued`: de plaats in de wachtrij, vanaf 1; anders `null`. De site toont daarmee “Het is druk. Er zijn nog 3 vragen voor u.”',
     progress: 'alleen bij `running`: in gewone woorden wat de AI nu doet, bijvoorbeeld “Zoekt in de beeldbank…”; anders `null`',
     error: 'alleen bij `failed`: wat er misging, in gewone woorden; anders `null`',
     answer: 'het antwoord; `null` zolang de vraag niet is beantwoord',
@@ -300,7 +301,7 @@ const T = {
     
   },
   assistantSettings: {
-    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
+    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht. Standaard 10; in te stellen van 1 tot 30. Elke lopende vraag is een eigen programma in de container van de AI en gebruikt geheugen, en alle vragen delen de limiet van het abonnement', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     shortAnswerFirst: 'of de AI eerst een kort antwoord geeft en daarna de toelichting',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',

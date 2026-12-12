@@ -6,7 +6,7 @@ const period = [{ name: 'from', desc: 'vanaf dit tijdstip' }, { name: 'to', desc
 
 APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a',
   who: 'Het technische beheer, voor de beheerder. Wie het recht Statistieken heeft, kan alleen bij de statistieken.',
-  access: 'Alleen de beheerder (het recht `admin`). Eén uitzondering: wie het recht Statistieken (`statistics`) heeft, mag de drie adressen met cijfers opvragen: het bezoek aan de site, het gebruik van de AI en de gestelde vragen. Ieder ander krijgt op alles 403. Elke aanroep die iets verandert, komt in het logboek met wie hem deed.',
+  access: 'Alleen de beheerder (het recht `admin`). Eén uitzondering: wie het recht Statistieken (`statistics`) heeft, mag de vier adressen met cijfers opvragen: het bezoek aan de site, het gebruik van de AI, de gestelde vragen en de wachtrij. Ieder ander krijgt op alles 403. Elke aanroep die iets verandert, komt in het logboek met wie hem deed.',
   does: 'De server en alles eromheen volgen en bedienen: containers, hosting, archief, AI, hkh-workflow, e-mail, logboek, back-up.',
   doesnt: 'De inhoud van de site wijzigen. Persoonsgegevens van bezoekers tonen: geen namen bij vragen aan de AI, geen inschrijvingen, e-mailadressen alleen afgekort.',
   how: [
@@ -169,6 +169,13 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
               usage: 'het gebruik van het abonnement, over alles wat de HKH ermee doet', 'usage.weekPercent': 'hoeveel procent van de weeklimiet is gebruikt', 'usage.resetsAt': 'wanneer de teller weer op nul gaat',
               running: 'het aantal vragen dat nu loopt, in deze omgeving', queued: 'het aantal vragen dat wacht', today: 'de tellingen van vandaag', 'today.questions': 'het aantal gestelde vragen', 'today.failed': 'hoeveel daarvan mislukten', 'today.averageSeconds': 'hoe lang een vraag gemiddeld duurde',
               enabledForVisitors: 'of de vraagbaak aan staat voor bezoekers' }, codes: std },
+    { m: 'GET', p: '/assistant/queue-history', stats: true, t: 'Hoe druk het was: de wachtrij over een periode',
+      f: ['Laat per uur of per dag zien hoeveel vragen er waren, hoeveel er tegelijk liepen, hoe lang de wachtrij was en hoe lang mensen moesten wachten. Om te beslissen of er meer vragen tegelijk moeten mogen.', 'Zonder periode: de afgelopen zeven dagen, per uur.'],
+      tech: ['Berekent het uit `questions`: van elke vraag staat erin wanneer ze is gesteld, wanneer ze begon en wanneer ze klaar was. Er is geen aparte tabel voor.', 'Omdat de vragen zonder einddatum worden bewaard, kan dit over elke periode.'],
+      q: [...period, { name: 'per', desc: '`hour` (standaard) of `day`' }],
+      res: { concurrentNow: 10, items: [{ from: '2027-03-12T11:00:00+01:00', questions: 14, maxRunning: 10, maxQueued: 3, averageWaitSeconds: 12, maxWaitSeconds: 95 }] },
+      resF: { concurrentNow: 'hoeveel vragen er nu tegelijk mogen lopen', 'items[].from': 'het begin van het uur of de dag', 'items[].questions': 'het aantal gestelde vragen', 'items[].maxRunning': 'het grootste aantal dat tegelijk liep', 'items[].maxQueued': 'de langste wachtrij',
+              'items[].averageWaitSeconds': 'hoe lang een vraag gemiddeld wachtte voordat ze begon', 'items[].maxWaitSeconds': 'de langste wachttijd' }, codes: std },
     { m: 'GET', p: '/assistant/settings', t: 'De instellingen', types: ['assistantSettings'],
       f: ['De instellingen zoals ze nu gelden in deze omgeving.'], tech: ['Leest de ene rij uit `assistant_settings`.'], res: assistantSettings, codes: std },
     { m: 'PUT', p: '/assistant/settings', t: 'De instellingen wijzigen', types: ['assistantSettings'],

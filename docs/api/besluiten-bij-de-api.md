@@ -46,6 +46,7 @@ van het ontwerp, is dit besloten.
 | S18 | **Een vervolgvraag blijft mogelijk.** Het begrip gesprek blijft dus. |
 | S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
 | S20 | **De stand van een vraag komt met een wachtende aanroep.** De server antwoordt pas als er iets verandert, of na 25 seconden. Gewoon herhaald opvragen blijft ook werken. In het beheer blijft het herhaald opvragen. |
+| S21 | **Tien vragen tegelijk, in te stellen tot dertig.** Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
@@ -120,5 +121,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 146 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 52,
+Het ontwerp heeft 147 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 53,
 Workflow 9, Intern 8.

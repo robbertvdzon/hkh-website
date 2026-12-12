@@ -15,7 +15,7 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
            ['activities', 'Agenda en exposities', 'activiteiten en exposities maken, wijzigen, afgelasten, verwijderen en publiceren; instellen hoe inschrijven werkt; en de deelnemerslijsten en wachtlijsten zien en bewerken'],
            ['messages', 'Berichten', 'contactberichten en aanmeldingen als lid lezen en afhandelen'],
            ['staff', 'Medewerker', 'de AI gebruikt voor deze persoon ook nummers van Heemskring die nog niet vrij zijn, en hij kan die nummers openen. Dit recht werkt op de site, niet in het beheer'],
-           ['statistics', 'Statistieken', 'de statistieken zien: het bezoek aan de site, het gebruik van de AI en de gestelde vragen. Niets anders van het technische beheer. Dit recht werkt in de Techniek-API, niet hier'],
+           ['statistics', 'Statistieken', 'de statistieken zien: het bezoek aan de site, het gebruik van de AI, de gestelde vragen en hoe druk het was. Niets anders van het technische beheer. Dit recht werkt in de Techniek-API, niet hier'],
            ['admin', 'Beheerder', 'alles: de rechten hierboven, het hele technische beheer, en personen toevoegen en rechten toekennen']],
   how: [
     { h: 'Wat in het beheer staat en wat in de sjablonen', p: [

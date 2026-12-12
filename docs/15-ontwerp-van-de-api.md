@@ -45,11 +45,11 @@ precies één soort aanroeper met één regel voor toegang.
 | Publiek | `/v1/public` | de site, voor elke bezoeker | geen inlog | 20 |
 | Account | `/v1/account` | de site, voor een ingelogde bezoeker | inlog; alleen eigen gegevens | 9 |
 | Redactie | `/v1/editorial` | het functionele beheer | inlog als redacteur, met rechten per onderdeel | 44 |
-| Techniek | `/v1/technical` | het technische beheer | inlog als technisch beheerder | 52 |
+| Techniek | `/v1/technical` | het technische beheer | inlog als beheerder | 53 |
 | Workflow | `/v1/workflow` | het programma hkh-workflow | eigen sleutel van het programma | 9 |
 | Intern | `/v1/internal` | de AI en de bijwerker, binnen de server | alleen binnen de server; van buiten niet bereikbaar | 8 |
 
-Samen 146 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
+Samen 147 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
 de andere gebruiken.
 
 Wat dit oplevert:

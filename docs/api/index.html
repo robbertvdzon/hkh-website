@@ -143,8 +143,8 @@ const itemFull = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht 
 const answer = { id: 'ans_77', text: 'De veiling werd opgericht in **1911** …',
   sources: [{ collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
 const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
-  status: 'answered', progress: null, error: null, answer };
-const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', progress: null, error: null, answer: null });
+  status: 'answered', queuePosition: null, progress: null, error: null, answer };
+const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, answer: null });
 const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', revision: 14, questions: [question] };
 const pageContent = { intro: 'De geschiedenis van Heemskerk …', openingHours: 'Dinsdag 10.00 – 12.00 uur', address: 'Voorbeeldstraat 1, Heemskerk',
   phone: '0251 000 000', heroMediaId: 'med_88' };
@@ -205,7 +205,7 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const assistantSettings = { model: 'large', concurrent: 2, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
+const assistantSettings = { model: 'large', concurrent: 10, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
 const C = {
@@ -294,6 +294,7 @@ const T = {
   question: {
     id: 'het nummer van de vraag', text: 'de vraag, zoals gesteld', askedAt: 'wanneer de vraag is gesteld',
     status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig), `answered`, `cancelled` (afgebroken) of `failed` (mislukt)',
+    queuePosition: 'alleen bij `queued`: de plaats in de wachtrij, vanaf 1; anders `null`. De site toont daarmee “Het is druk. Er zijn nog 3 vragen voor u.”',
     progress: 'alleen bij `running`: in gewone woorden wat de AI nu doet, bijvoorbeeld “Zoekt in de beeldbank…”; anders `null`',
     error: 'alleen bij `failed`: wat er misging, in gewone woorden; anders `null`',
     answer: 'het antwoord; `null` zolang de vraag niet is beantwoord',
@@ -426,7 +427,7 @@ const T = {
     
   },
   assistantSettings: {
-    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
+    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht. Standaard 10; in te stellen van 1 tot 30. Elke lopende vraag is een eigen programma in de container van de AI en gebruikt geheugen, en alle vragen delen de limiet van het abonnement', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     shortAnswerFirst: 'of de AI eerst een kort antwoord geeft en daarna de toelichting',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',
@@ -655,7 +656,7 @@ APIS.push({ id: 'public', name: 'Publiek', base: '/v1/public', color: 'g',
               maxQuestionLength: 'het grootste aantal tekens van een vraag' }, codes: [C.ok, C.many] },
     { m: 'POST', p: '/assistant/conversations', t: 'Een gesprek beginnen met een eerste vraag', types: ['conversation', 'question'],
       f: ['Maakt een gesprek en zet de eerste vraag in de wachtrij. Het antwoord komt meteen en bevat het nummer van het gesprek. De browser bewaart dat nummer: het is de enige manier om het gesprek terug te lezen.',
-          'Er is geen grens aan het aantal vragen per dag. Alleen wie in korte tijd erg veel vragen stuurt, zoals een robot, krijgt 429.'],
+          'Lopen er al zoveel vragen als tegelijk mag, dan wacht de vraag op haar beurt. Het antwoord zegt dat met de status `queued` en de plaats in de wachtrij; de site meldt dan dat het druk is en hoeveel vragen er nog voor zijn. De plaats telt af bij elke stand die de site opvraagt.', 'Er is geen grens aan het aantal vragen per dag. Alleen wie in korte tijd erg veel vragen stuurt, zoals een robot, krijgt 429.'],
       tech: ['Controleert de lengte van de vraag, en telt in `questions` de vragen van het afgelopen kwartier met dezelfde vingerafdruk van het internetadres.', 'Schrijft een rij in `conversations` (zonder eigenaar) en een rij in `questions` met de status `queued` en de vingerafdruk van het internetadres.',
              'De wachtrij is die tabel zelf. Een taak in de server pakt de oudste wachtende vraag zodra er minder vragen lopen dan het ingestelde aantal tegelijk, zet haar op `running` en geeft de opdracht aan de container van de AI.',
              'In de opdracht zitten: het nummer van de vraag, de vraag, de eerdere vragen en antwoorden van het gesprek, en de regel voor Heemskring. De AI zoekt daarna zelf in het archief via de Interne API.',
@@ -824,7 +825,7 @@ APIS.push({ id: 'editorial', name: 'Redactie', base: '/v1/editorial', color: 'a'
            ['activities', 'Agenda en exposities', 'activiteiten en exposities maken, wijzigen, afgelasten, verwijderen en publiceren; instellen hoe inschrijven werkt; en de deelnemerslijsten en wachtlijsten zien en bewerken'],
            ['messages', 'Berichten', 'contactberichten en aanmeldingen als lid lezen en afhandelen'],
            ['staff', 'Medewerker', 'de AI gebruikt voor deze persoon ook nummers van Heemskring die nog niet vrij zijn, en hij kan die nummers openen. Dit recht werkt op de site, niet in het beheer'],
-           ['statistics', 'Statistieken', 'de statistieken zien: het bezoek aan de site, het gebruik van de AI en de gestelde vragen. Niets anders van het technische beheer. Dit recht werkt in de Techniek-API, niet hier'],
+           ['statistics', 'Statistieken', 'de statistieken zien: het bezoek aan de site, het gebruik van de AI, de gestelde vragen en hoe druk het was. Niets anders van het technische beheer. Dit recht werkt in de Techniek-API, niet hier'],
            ['admin', 'Beheerder', 'alles: de rechten hierboven, het hele technische beheer, en personen toevoegen en rechten toekennen']],
   how: [
     { h: 'Wat in het beheer staat en wat in de sjablonen', p: [
@@ -1139,7 +1140,7 @@ const period = [{ name: 'from', desc: 'vanaf dit tijdstip' }, { name: 'to', desc
 
 APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a',
   who: 'Het technische beheer, voor de beheerder. Wie het recht Statistieken heeft, kan alleen bij de statistieken.',
-  access: 'Alleen de beheerder (het recht `admin`). Eén uitzondering: wie het recht Statistieken (`statistics`) heeft, mag de drie adressen met cijfers opvragen: het bezoek aan de site, het gebruik van de AI en de gestelde vragen. Ieder ander krijgt op alles 403. Elke aanroep die iets verandert, komt in het logboek met wie hem deed.',
+  access: 'Alleen de beheerder (het recht `admin`). Eén uitzondering: wie het recht Statistieken (`statistics`) heeft, mag de vier adressen met cijfers opvragen: het bezoek aan de site, het gebruik van de AI, de gestelde vragen en de wachtrij. Ieder ander krijgt op alles 403. Elke aanroep die iets verandert, komt in het logboek met wie hem deed.',
   does: 'De server en alles eromheen volgen en bedienen: containers, hosting, archief, AI, hkh-workflow, e-mail, logboek, back-up.',
   doesnt: 'De inhoud van de site wijzigen. Persoonsgegevens van bezoekers tonen: geen namen bij vragen aan de AI, geen inschrijvingen, e-mailadressen alleen afgekort.',
   how: [
@@ -1302,6 +1303,13 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
               usage: 'het gebruik van het abonnement, over alles wat de HKH ermee doet', 'usage.weekPercent': 'hoeveel procent van de weeklimiet is gebruikt', 'usage.resetsAt': 'wanneer de teller weer op nul gaat',
               running: 'het aantal vragen dat nu loopt, in deze omgeving', queued: 'het aantal vragen dat wacht', today: 'de tellingen van vandaag', 'today.questions': 'het aantal gestelde vragen', 'today.failed': 'hoeveel daarvan mislukten', 'today.averageSeconds': 'hoe lang een vraag gemiddeld duurde',
               enabledForVisitors: 'of de vraagbaak aan staat voor bezoekers' }, codes: std },
+    { m: 'GET', p: '/assistant/queue-history', stats: true, t: 'Hoe druk het was: de wachtrij over een periode',
+      f: ['Laat per uur of per dag zien hoeveel vragen er waren, hoeveel er tegelijk liepen, hoe lang de wachtrij was en hoe lang mensen moesten wachten. Om te beslissen of er meer vragen tegelijk moeten mogen.', 'Zonder periode: de afgelopen zeven dagen, per uur.'],
+      tech: ['Berekent het uit `questions`: van elke vraag staat erin wanneer ze is gesteld, wanneer ze begon en wanneer ze klaar was. Er is geen aparte tabel voor.', 'Omdat de vragen zonder einddatum worden bewaard, kan dit over elke periode.'],
+      q: [...period, { name: 'per', desc: '`hour` (standaard) of `day`' }],
+      res: { concurrentNow: 10, items: [{ from: '2027-03-12T11:00:00+01:00', questions: 14, maxRunning: 10, maxQueued: 3, averageWaitSeconds: 12, maxWaitSeconds: 95 }] },
+      resF: { concurrentNow: 'hoeveel vragen er nu tegelijk mogen lopen', 'items[].from': 'het begin van het uur of de dag', 'items[].questions': 'het aantal gestelde vragen', 'items[].maxRunning': 'het grootste aantal dat tegelijk liep', 'items[].maxQueued': 'de langste wachtrij',
+              'items[].averageWaitSeconds': 'hoe lang een vraag gemiddeld wachtte voordat ze begon', 'items[].maxWaitSeconds': 'de langste wachttijd' }, codes: std },
     { m: 'GET', p: '/assistant/settings', t: 'De instellingen', types: ['assistantSettings'],
       f: ['De instellingen zoals ze nu gelden in deze omgeving.'], tech: ['Leest de ene rij uit `assistant_settings`.'], res: assistantSettings, codes: std },
     { m: 'PUT', p: '/assistant/settings', t: 'De instellingen wijzigen', types: ['assistantSettings'],
