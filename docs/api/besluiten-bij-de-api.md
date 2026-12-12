@@ -45,6 +45,7 @@ van het ontwerp, is dit besloten.
 | S17 | **Eerdere versies blijven bewaard.** Elke gepubliceerde versie van een bericht of activiteit is terug te kijken en terug te halen. |
 | S18 | **Een vervolgvraag blijft mogelijk.** Het begrip gesprek blijft dus. |
 | S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
+| S20 | **De stand van een vraag komt met een wachtende aanroep.** De server antwoordt pas als er iets verandert, of na 25 seconden. Gewoon herhaald opvragen blijft ook werken. In het beheer blijft het herhaald opvragen. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom

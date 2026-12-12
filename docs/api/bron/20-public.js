@@ -25,7 +25,7 @@ APIS.push({ id: 'public', name: 'Publiek', base: '/v1/public', color: 'g',
     { h: 'Een vraag aan de AI', steps: [
       'De site vraagt `GET /assistant` op: is de vraagbaak beschikbaar, en hoeveel vragen heeft deze bezoeker nog.',
       '`POST /assistant/conversations` begint een gesprek. Het antwoord komt meteen (202), met de vraag in de wachtrij.',
-      'De site vraagt om de twee seconden `GET /assistant/conversations/{id}` op en toont de voortgang, tot de vraag de status `answered`, `failed` of `cancelled` heeft.',
+      'De site vraagt `GET /assistant/conversations/{id}` op met `wait` en `since`. De server antwoordt dan pas als er iets is veranderd, of na 25 seconden. De site toont de voortgang en vraagt meteen opnieuw, tot de vraag de status `answered`, `failed` of `cancelled` heeft.',
       'Een vervolgvraag gaat met `POST …/questions`. De AI kent dan de eerdere vragen en antwoorden.'
     ], p: [
       'Een gesprek dat hier begint, heeft geen eigenaar. Wie het nummer kent, kan het lezen; het nummer is daarom lang en niet te raden, en de browser bewaart het. Wie is ingelogd, stelt zijn vragen via de Account-API: het gesprek is dan meteen van hem, en voor een medewerker geldt daar de ruimere regel voor Heemskring.',
@@ -150,7 +150,7 @@ APIS.push({ id: 'public', name: 'Publiek', base: '/v1/public', color: 'g',
       body: Object.assign({}, application, { website: '' }), opt: ['phone', 'remark'], bodyF: { website: 'het onzichtbare veld tegen spam; moet leeg zijn' },
       status: 204, codes: [C.none, C.invalid, C.many] }
   ] },
-  { title: 'Vragen aan de AI', intro: 'Een vraag duurt een halve tot enkele minuten. Daarom komt het antwoord niet in dezelfde aanroep: de site begint een gesprek en vraagt het daarna om de twee seconden op.', eps: [
+  { title: 'Vragen aan de AI', intro: 'Een vraag duurt een halve tot enkele minuten. Daarom komt het antwoord niet in dezelfde aanroep: de site begint een gesprek en vraagt daarna steeds de stand op, met een aanroep die wacht tot er iets verandert.', eps: [
     { m: 'GET', p: '/assistant', t: 'Of de vraagbaak beschikbaar is',
       f: ['De site vraagt dit op voordat het vraagveld wordt getoond. Is de vraagbaak niet beschikbaar, dan toont de site waarom en verwijst naar het gewone zoeken.'],
       tech: ['Leest de instellingen uit `assistant_settings`.',
@@ -170,10 +170,13 @@ APIS.push({ id: 'public', name: 'Publiek', base: '/v1/public', color: 'g',
       status: 202, res: { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', questions: [queued('qst_1', 'Wanneer is de veiling opgericht?', '2027-03-12T11:02:10+01:00')] },
       codes: [C.accepted, C.invalid, [429, 'te veel vragen in korte tijd vanaf dit internetadres'], [503, 'de vraagbaak is niet beschikbaar; `GET /assistant` zegt waarom']] },
     { m: 'GET', p: '/assistant/conversations/{id}', t: 'Het gesprek lezen, met de stand van een lopende vraag', pp: { id: 'conversation' }, types: ['conversation', 'question'],
-      f: ['Geeft het hele gesprek: alle vragen, met het antwoord of de stand. De site vraagt dit om de twee seconden op zolang er een vraag loopt, en toont wat er in `progress` staat.',
+      f: ['Geeft het hele gesprek: alle vragen, met het antwoord of de stand. Zolang er een vraag loopt, vraagt de site dit op met `wait` en `since`: de server houdt de aanroep dan vast tot er iets verandert, en de site toont wat er in `progress` staat. Elke stap van de AI is zo meteen te zien, met twee of drie aanroepen per vraag in plaats van vijftien.', 'Zonder `wait` komt het antwoord meteen. Een pagina mag dus ook gewoon om de paar seconden opvragen.',
           'Ook te gebruiken om een eerder gesprek terug te lezen. Wie het nummer kent, kan het gesprek lezen; er is geen inlog.'],
       tech: ['Leest `conversations`, `questions`, `answers` en `answer_sources`.', 'Een bron die niet openbaar is en geen Heemskring is, komt niet voor: die heeft de AI nooit gezien. Een bron van Heemskring die nog niet vrij is, staat erbij met `public` = `false`.',
-             'Deze aanroep telt niet mee voor de grens van 120 per minuut, omdat hij vaak wordt herhaald.'],
+             'Deze aanroep telt niet mee voor de grens van 120 per minuut, omdat hij vaak wordt herhaald.',
+             'Wachten: is `revision` van het gesprek hoger dan `since`, dan komt het antwoord meteen. Anders wacht de aanroep op een seintje dat de server zichzelf geeft zodra de AI voortgang meldt of het antwoord inlevert. Na 25 seconden komt het antwoord hoe dan ook, ongewijzigd. Dat blijft ruim onder de honderd seconden waarna de tunnel een stille verbinding afbreekt.',
+             'Een wachtende aanroep houdt geen verbinding met de database vast. Per internetadres mogen er ten hoogste vier tegelijk wachten; een vijfde krijgt meteen antwoord.'],
+      q: [{ name: 'wait', desc: 'hoeveel seconden de server ten hoogste wacht op een verandering; ten hoogste 25. Weglaten: meteen antwoord' }, { name: 'since', desc: 'de `revision` uit het vorige antwoord; verplicht bij `wait`' }],
       res: conversation, codes: [C.ok, C.notfound, C.many] },
     { m: 'POST', p: '/assistant/conversations/{id}/questions', t: 'Een vervolgvraag stellen', pp: { id: 'conversation' }, types: ['question'],
       f: ['Voegt een vraag toe aan het gesprek. De AI kent de eerdere vragen en antwoorden, zodat “en wie was de eerste voorzitter?” begrepen wordt.',

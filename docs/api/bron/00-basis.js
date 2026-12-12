@@ -19,7 +19,7 @@ const answer = { id: 'ans_77', text: 'De veiling werd opgericht in **1911** …'
 const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
   status: 'answered', progress: null, error: null, answer };
 const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', progress: null, error: null, answer: null });
-const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', questions: [question] };
+const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', revision: 14, questions: [question] };
 const pageContent = { intro: 'De geschiedenis van Heemskerk …', openingHours: 'Dinsdag 10.00 – 12.00 uur', address: 'Voorbeeldstraat 1, Heemskerk',
   phone: '0251 000 000', heroMediaId: 'med_88' };
 const page = { id: 'home', title: 'Welkom bij de Historische Kring Heemskerk', path: '/', status: 'changed', readyToPublish: false, version: 7,
@@ -177,7 +177,7 @@ const T = {
     'sources[].public': '`true` als iedereen het stuk kan openen; `false` bij een nummer van Heemskring dat nog niet vrij is: openen kan dan alleen een medewerker',
     'answer.notPublicSources': 'het aantal gebruikte bronnen dat niet getoond wordt'
   },
-  conversation: { id: 'het nummer van het gesprek; lang en niet te raden, want wie het kent kan het gesprek lezen', createdAt: 'wanneer het gesprek begon', questions: 'de vragen van het gesprek, oudste eerst' },
+  conversation: { revision: 'een teller die met één omhoog gaat bij elke verandering in het gesprek: nieuwe voortgang, een antwoord, een nieuwe vraag. Meesturen als `since` om te wachten op de volgende verandering', id: 'het nummer van het gesprek; lang en niet te raden, want wie het kent kan het gesprek lezen', createdAt: 'wanneer het gesprek begon', questions: 'de vragen van het gesprek, oudste eerst' },
   page: {
     id: 'de vaste naam van de pagina', title: 'de titel van de pagina', path: 'het adres van de pagina op de site',
     status: '`published` (gelijk aan de site), `changed` (opgeslagen, maar nog niet op de site) of `draft` (nog nooit gepubliceerd)',
