@@ -64,7 +64,6 @@ dan bij de HKH en niet meer thuis.
 | Verbinding naar buiten | het domein `historischekringheemskerk-api.nl` aanvragen op naam van de HKH; een account bij Cloudflare op naam van de HKH; de verwijzing voor `api` in het beheer van de domeinnaam ([hoofdstuk 9](09-verbinding-naar-buiten.md)) | HKH en de beheerder van de hosting |
 | Zoeken met AI | welke vorm van het Claude-abonnement; staan de voorwaarden gebruik via de website toe | HKH |
 | Onderzoeksapp | mee naar de hosting of vervallen | HKH |
-| Namen op de hosting | `/archief/` bestaat al op de hosting (het adres geeft nu 403: een map zonder startpagina). Het onderdeel van de nieuwe site krijgt een andere naam, of de bestaande map wordt verplaatst. De andere namen van de nieuwe site zijn vrij | HKH en de beheerder van ZCBS |
 | Subdomeinen en ftp-accounts | drie subdomeinen aanmaken (`new`, `test`, `dev`), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |
 | De nieuwe server | Windows Server of Windows 11 Pro; de minimale of de aangeraden uitvoering; aanmelden bij TechSoup; offerte bij een computerwinkel ([bijlage C](bijlage-c-machine.md)) | HKH |
 | Beheer op afstand van de server | hoe wordt er ingelogd als de bijwerker niet werkt | HKH |

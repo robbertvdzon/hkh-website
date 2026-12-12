@@ -47,8 +47,8 @@ van het ontwerp, is dit besloten.
 | S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
-Nog open: het adres `/archief/` bestaat al op de hosting; het onderdeel van de nieuwe site krijgt een
-andere naam, of de bestaande map wordt verplaatst.
+Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
+het adres `/collectie/`; in het menu heet het Archief.
 
 ## 1. Besloten in de tweede ronde
 

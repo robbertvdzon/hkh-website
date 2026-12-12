@@ -99,11 +99,11 @@ met een regel in de serverinstelling van de hoofdmap (`.htaccess`):
 Terugdraaien is de oude `.htaccess` terugzetten. WordPress en zijn database blijven onaangeroerd
 staan.
 
-**Eén naam botst.** De nieuwe site heeft een onderdeel `/archief/`, en op de hosting bestaat al een
+**Eén naam botste.** Het onderdeel Archief zou het adres `/archief/` krijgen, maar op de hosting bestaat al een
 map met die naam (het adres geeft nu 403). De andere namen van de nieuwe site zijn vrij: `agenda`,
 `assets`, `educatie`, `geheugen`, `media`, `ontdek` en `vereniging` bestaan niet; `nieuws` en
-`exposities` zijn nu alleen doorverwijzingen van WordPress. Het onderdeel krijgt dus een andere
-naam, of de bestaande map wordt verplaatst. Wat er in die map staat, is nog na te gaan.
+`exposities` zijn nu alleen doorverwijzingen van WordPress. Het onderdeel heeft daarom het
+adres `/collectie/`. In het menu heet het gewoon Archief.
 
 ---
 
