@@ -14,26 +14,29 @@ const itemFull = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht 
   fields: [{ label: 'Vervaardiger', value: 'onbekend' }, { label: 'Trefwoorden', value: 'kerk; dorpskern' }],
   images: [{ small: SITE + '/beeldbank/small/10432.jpg', large: SITE + '/beeldbank/large/10432.jpg' }],
   pdfUrl: null };
-const answer = { id: 'ans_77', quick: 'De veiling werd opgericht in **1911**, door een groep tuinders uit Heemskerk.', document: '## De oprichting in 1911\n\nIn het voorjaar van 1911 …', documentStatus: 'ready',
-  sources: [{ collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
+const answer = { id: 'ans_77', quick: 'De veiling werd in **1911** opgericht door een groep tuinders uit Heemskerk [1].', article: '## De oprichting in 1911\n\nIn het voorjaar van 1911 … [1]\n\n[foto 10432]\n\n…', articleStatus: 'ready',
+  photos: [{ number: 10432, caption: 'De veilinghal aan de Tolweg', date: 'omstreeks 1925', small: SITE + '/beeldbank/small/10432.jpg', url: SITE + '/archief/#c=beeldbank&n=10432' }],
+  openPoints: [{ passage: 'De eerste voorzitter was …', text: 'Twee stukken noemen een andere naam.' }],
+  sources: [{ ref: 1, collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
 const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
-  status: 'answered', queuePosition: null, progress: null, error: null, reducedModel: false, fullModelFrom: null, answer };
-const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, reducedModel: false, fullModelFrom: null, answer: null });
-const aiProgress = { phase: 'chapters', text: 'Schrijft hoofdstuk 2 van 3', parts: [{ title: 'De oprichting in 1911', status: 'done' }, { title: 'De eerste jaren', status: 'running' }, { title: 'De veiling na de oorlog', status: 'waiting' }] };
-// het verbruik van de AI: het totaal van een opdracht, en één stap daaruit
+  status: 'answered', queuePosition: null, progress: null, error: null, profile: 'visitors', profileReason: 'normal', answer, deepening: null };
+const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, profile: 'visitors', profileReason: 'normal', answer: null, deepening: null });
+const aiProgress = { phase: 'reading', text: 'Leest stukken over de veiling', researchers: { done: 3, total: 5 }, findings: [{ ref: 1, text: 'De veiling is in 1911 opgericht door tuinders uit het dorp.' }] };
+// het verbruik van de AI: het totaal van een vraag, en één stap daaruit
 const pre = (p, d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [p + k, v]));
-const aiModels = { search: 'google/gemini-3.8-flash', quick: 'anthropic/claude-haiku-5.5', document: 'anthropic/claude-sonnet-5.5', chapter: 'anthropic/claude-haiku-5.5', merge: 'anthropic/claude-sonnet-5.5' };
-const aiTotal = { inputTokens: 21400, cacheReadTokens: 96000, cacheWriteTokens: 7200, outputTokens: 9100, reasoningTokens: 2300, modelCalls: 9, searches: 3, costUsd: 0.06 };
-const aiStep = { step: 'chapter', part: 'De oprichting in 1911', model: 'anthropic/claude-haiku-5.5', upstreamProvider: 'anthropic', status: 'done', waitSeconds: 2, seconds: 11, firstTextSeconds: 1.4,
-  inputTokens: 15500, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 1450, reasoningTokens: 0, modelCalls: 1, searches: 0, stopReason: 'end', costUsd: 0.012 };
+const aiProfile = (quick, research, writer, check, verify, extra) => ({ quick, research, writer, check, verify, extraResearchers: extra });
+const EMBER = 'meta/muse-ember-1.1', HAIKU = 'anthropic/claude-haiku-5.5', SONNET = 'anthropic/claude-sonnet-5.5', OPUS = 'anthropic/claude-opus-5.5', FLASH = 'google/gemini-3.8-flash';
+const aiTotal = { inputTokens: 118400, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 6100, reasoningTokens: 0, modelCalls: 9, searches: 3, costUsd: 0.0745 };
+const aiStep = { step: 'research', model: EMBER, upstreamProvider: 'meta', status: 'done', waitSeconds: 0, seconds: 6, firstTextSeconds: 1.1,
+  inputTokens: 15500, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 620, reasoningTokens: 0, modelCalls: 1, searches: 0, stopReason: 'end', costUsd: 0.004 };
 const aiTokensF = {
   inputTokens: 'het aantal tokens naar het model dat niet uit de tussenopslag kwam', cacheReadTokens: 'het aantal tokens naar het model dat uit de tussenopslag van de aanbieder kwam; die zijn veel goedkoper. `null` als de aanbieder dat niet meldt',
   cacheWriteTokens: 'het aantal tokens dat in de tussenopslag is gezet; `null` als de aanbieder dat niet meldt', outputTokens: 'het aantal tokens dat het model schreef, met het nadenken erbij', reasoningTokens: 'hoeveel daarvan nadenken was; `null` als de aanbieder dat niet meldt',
-  modelCalls: 'hoe vaak een model is aangeroepen', searches: 'hoe vaak de server in het archief heeft gezocht', costUsd: 'het bedrag in dollars dat de aanbieder in rekening brengt; `null` als de aanbieder het niet heeft gemeld' };
+  modelCalls: 'hoe vaak een model is aangeroepen', searches: 'hoe vaak de server in het archief heeft gezocht', costUsd: 'het bedrag in dollars dat de aanbieder meldt, zonder toeslag; `null` als de aanbieder het niet heeft gemeld' };
 const aiTotalF = aiTokensF;
 const aiStepF = Object.assign({
-  step: 'de soort stap: `search` (het zoekplan: het model bepaalt de zoektermen, de server zoekt), `quick` (het korte antwoord), `document` (de opzet van het uitgebreide antwoord, of het hele document als er niet in hoofdstukken wordt gewerkt), `chapter` (één hoofdstuk), `merge` (van de hoofdstukken één geheel maken) of `summary` (een samenvatting van een stuk)',
-  part: 'bij `chapter`: de titel van het hoofdstuk; anders `null`', model: 'de precieze naam van het model voor deze stap, zoals de aanbieder hem teruggeeft', upstreamProvider: 'het bedrijf dat het model werkelijk heeft gedraaid, zoals OpenRouter het meldt; `null` als dat niet bekend is',
+  step: 'de soort stap: `plan` (het zoekplan: een model stelt zoektermen voor), `quick` (het korte antwoord), `research` (een onderzoeker leest passages en levert vondsten), `write` (de schrijver maakt het artikel), `check` (de broncontrole), `verify` (de toets van voorgestelde correcties) of `summary` (een samenvatting van een stuk)',
+  model: 'de precieze naam van het model voor deze stap, zoals de aanbieder hem teruggeeft', upstreamProvider: 'het bedrijf dat het model werkelijk heeft gedraaid, zoals OpenRouter het meldt; `null` als dat niet bekend is',
   status: '`waiting` (wacht op een vrije plek), `running`, `done`, `stopped` of `failed`', waitSeconds: 'hoe lang de stap op een vrije plek heeft gewacht', seconds: 'hoe lang de stap liep', firstTextSeconds: 'na hoeveel seconden de eerste tekst van het model binnenkwam; `null` als er niets kwam',
   stopReason: 'waarom de stap eindigde: `end` (klaar), `stopped` (afgebroken), `timeout`, `limit` (het tegoed of de limiet bij de aanbieder is op) of `error`; `null` zolang hij loopt' }, aiTokensF);
 const aiUsageHeadF = { provider: 'bij wie de modellen zijn afgenomen: `openrouter`' };
@@ -97,8 +100,10 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const aiSettings = { profiles: { staff: Object.assign({}, aiModels, { quick: 'claude-opus-5-5', chapter: 'claude-opus-5-5' }), visitors: aiModels, budget: { search: 'claude-haiku-5-5', quick: 'claude-haiku-5-5', document: 'claude-sonnet-5-5', chapter: 'claude-haiku-5-5', merge: 'claude-sonnet-5-5' } },
-  limits: { visitorsPerPersonPerDay: 15, staffPerPersonPerDay: null, totalPerDay: 200, totalPerWeek: 1000, closeAtPerDay: 400, closeAtCostPerDayUsd: 5.00 }, document: { mode: 'chapters', maxChapters: 6 },
+const aiSettings = { profiles: { visitors: aiProfile(EMBER, EMBER, HAIKU, FLASH, HAIKU, 8), budget: aiProfile(EMBER, EMBER, EMBER, HAIKU, EMBER, 3), free: aiProfile(EMBER + ':free', EMBER + ':free', EMBER + ':free', EMBER + ':free', EMBER + ':free', 1),
+    staff: aiProfile(SONNET, HAIKU, OPUS, 'google/gemini-4-neon', SONNET, 8), deepening: aiProfile(EMBER, EMBER, OPUS, FLASH, HAIKU, 8) }, staffProfileEnabled: false,
+  limits: { perPersonPerDay: { visitors: 3, budget: 5, free: 10, deepening: 3 }, visitorsPerDay: 70, perWeek: { visitors: 175, budget: 350, deepening: 10, total: 1000 }, freePerUtcDay: 125 },
+  budget: { weekUsd: 25, monthEur: 100, surchargePercent: 5.5, eurPerUsd: 1.00 }, researchersAtOnce: 4,
   concurrent: 10, parallelSteps: 10, maxSeconds: 600, perAddressPerQuarter: 10, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
@@ -119,6 +124,7 @@ const PP = {
   regCode: ['de geheime code van één inschrijving', 'r7Kq2mZx9LpA4vTn', 'Uit de link in de bevestigingsmail. Alleen de inschrijver heeft hem.'],
   registration: ['het nummer van de inschrijving', 'reg_501', 'Uit de deelnemerslijst, `GET /v1/editorial/activities/{id}/registrations`.'],
   conversation: ['het nummer van het gesprek', 'cnv_9f3k2b7d1m4x8q0z', 'Uit het antwoord op het beginnen van het gesprek. De browser onthoudt het.'],
+  questionTech: ['het nummer van de vraag', 'qst_2', 'Uit de lijst van gestelde vragen.'],
   questionPub: ['het nummer van de vraag binnen het gesprek', 'qst_2', 'Uit het gesprek: `questions[].id`.'],
   answer: ['het nummer van het antwoord', 'ans_77', 'Uit het gesprek: `questions[].answer.id`.'],
   shareCode: ['de code van een gedeeld antwoord', 'k3x9p2w8', 'Uit de gedeelde link: het deel na `?c=`.'],
@@ -188,17 +194,25 @@ const T = {
     id: 'het nummer van de vraag', text: 'de vraag, zoals gesteld', askedAt: 'wanneer de vraag is gesteld',
     status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig; het korte antwoord kan er al zijn), `answered` (klaar), `cancelled` (afgebroken voordat er een antwoord was) of `failed` (mislukt)',
     queuePosition: 'alleen bij `queued`: de plaats in de wachtrij, vanaf 1; anders `null`. De site toont daarmee “Het is druk. Er zijn nog 3 vragen voor u.”',
-    progress: 'alleen bij `running`: wat de AI nu doet; anders `null`', 'progress.phase': 'de fase: `searching` (zoeken en lezen in het archief), `quick` (het korte antwoord schrijven), `document` (de opzet van het uitgebreide antwoord maken, of het in één keer schrijven), `chapters` (de hoofdstukken schrijven) of `merging` (van de hoofdstukken één geheel maken)',
-    'progress.text': 'in gewone woorden wat de AI nu doet, bijvoorbeeld “Leest drie artikelen over de veiling”', 'progress.parts': 'bij `chapters`: de hoofdstukken, met hoe ver elk is; anders leeg', 'parts[].title': 'de titel van het hoofdstuk', 'parts[].status': '`waiting`, `running` of `done`',
-    reducedModel: '`true` als deze vraag met de zuinige set modellen is beantwoord, omdat een grens was bereikt. De site zet dat bij het antwoord', fullModelFrom: 'bij `reducedModel`: vanaf wanneer deze bezoeker weer de gewone modellen krijgt; anders `null`',
+    progress: 'alleen bij `running`: wat de AI nu doet; anders `null`', 'progress.phase': 'de fase: `searching` (het archief doorzoeken), `reading` (de onderzoekers lezen de stukken), `writing` (het artikel schrijven) of `checking` (de bronnen controleren)',
+    'progress.text': 'in gewone woorden wat de AI nu doet, bijvoorbeeld “Leest stukken over de veiling”', 'progress.researchers': 'bij `reading`: hoeveel onderzoekers er zijn en hoeveel er klaar zijn', 'researchers.done': 'het aantal onderzoekers dat klaar is', 'researchers.total': 'het aantal onderzoekers voor deze vraag',
+    'progress.findings': 'de vondsten sinds de vorige stand: korte zinnen met een bron. De site wisselt ze af tijdens het wachten en toont ze als voorlopig. Leeg als er geen nieuwe zijn', 'findings[].ref': 'het bronnummer van de vondst; verwijst naar `answer.sources`', 'findings[].text': 'de vondst, in één zin',
     error: 'alleen bij `failed`: wat er misging, in gewone woorden; anders `null`',
+    profile: 'het profiel waarmee de vraag wordt beantwoord: `visitors` (het gewone), `budget` (zuiniger modellen, minder onderzoek), `free` (gratis modellen, het minste onderzoek) of `staff` (voor medewerkers, als dat aan staat). De server kiest; de bezoeker niet',
+    profileReason: 'waarom dat profiel: `normal`, `person_limit` (de eigen vragen met het betere profiel zijn op voor vandaag), `day_limit` of `week_limit` (de gezamenlijke grens is bereikt) of `budget` (het geld voor de week of de maand is op). De site zet de reden bij het antwoord',
     answer: 'het antwoord; `null` zolang er nog niets is. Zodra het korte antwoord er is, staat het hier, ook als de vraag nog loopt',
-    'answer.id': 'het nummer van het antwoord; nodig om de bronnen op te vragen of het antwoord te delen', 'answer.quick': 'het korte antwoord, als Markdown. Komt als eerste',
-    'answer.document': 'het uitgebreide antwoord, als Markdown met koppen; `null` zolang het wordt geschreven, en als de vraag daarvoor is gestopt', 'answer.documentStatus': '`writing` (wordt geschreven), `ready`, `stopped` (de bezoeker heeft de vraag gestopt na het korte antwoord) of `failed`',
-    'answer.sources': 'de stukken waarop het antwoord steunt, voor zover ze openbaar zijn of genoemd mogen worden. Eerst die van het korte antwoord; de lijst groeit als het uitgebreide antwoord klaar is',
+    'answer.id': 'het nummer van het antwoord; nodig om de bronnen op te vragen of het antwoord te delen', 'answer.quick': 'het korte antwoord: één zin met een bronnummer, als Markdown. Komt als eerste',
+    'answer.article': 'het uitgebreide artikel, als Markdown met koppen en bronnummers. Groeit terwijl het wordt geschreven; `null` zolang er nog geen tekst is. Op de plaats van een foto staat `[foto 10432]`, met het nummer uit `photos`',
+    'answer.articleStatus': '`writing` (wordt geschreven), `checking` (de tekst is er; de bronnen worden gecontroleerd en de tekst kan nog op een enkele plek veranderen), `ready`, `stopped` (de bezoeker heeft de vraag gestopt; wat er stond, blijft staan en is onvolledig) of `failed`',
+    'answer.photos': 'de foto\'s bij het artikel. Elke foto komt één keer voor. De server neemt alleen foto\'s op die bij de bronnen van deze vraag horen en getoond mogen worden', 'photos[].number': 'het nummer in de beeldbank', 'photos[].caption': 'het bijschrift: de titel uit de catalogus', 'photos[].date': 'de datering, als die bekend is; anders `null`',
+    'photos[].small': 'het adres van de kleine afbeelding; `null` als de foto niet getoond kan worden. Het bijschrift en de link blijven dan staan', 'photos[].url': 'de link naar het stuk in het archief',
+    'answer.openPoints': 'wat na de controle onzeker bleef, per passage. Leeg als er niets is. De site toont het bij de passage', 'openPoints[].passage': 'het begin van de zin waar het om gaat', 'openPoints[].text': 'wat er onzeker is, in gewone woorden',
+    'answer.sources': 'de stukken waarop het antwoord steunt, voor zover ze openbaar zijn of genoemd mogen worden. Eerst die van het korte antwoord; de lijst groeit tijdens het onderzoek', 'sources[].ref': 'het bronnummer: het getal tussen haken in de tekst. De server deelt het uit; het geldt alleen binnen dit antwoord',
     'sources[].collection': 'de collectie van het stuk', 'sources[].number': 'het nummer van het stuk', 'sources[].title': 'de titel van het stuk', 'sources[].date': 'de datering van het stuk',
     'sources[].public': '`true` als iedereen het stuk kan openen; `false` bij een nummer van Heemskring dat nog niet vrij is: openen kan dan alleen een medewerker',
-    'answer.notPublicSources': 'het aantal gebruikte bronnen dat niet getoond wordt'
+    'answer.notPublicSources': 'het aantal gebruikte bronnen dat niet getoond wordt',
+    ...pre('deepening.', { id: 'het nummer van de verdieping', article: 'het artikel van de verdieping; zoals `answer.article`', articleStatus: 'zoals `answer.articleStatus`', photos: 'zoals `answer.photos`', openPoints: 'zoals `answer.openPoints`', sources: 'de bronnen van de verdieping, met eigen bronnummers', notPublicSources: 'het aantal gebruikte bronnen dat niet getoond wordt' }),
+    deepening: 'de verdieping van dit antwoord: een tweede, zelfstandig artikel met meer context, gemaakt op verzoek van de lezer. Dezelfde velden als `answer`, zonder `quick`; `null` als er niet om is gevraagd. Het eerste antwoord blijft staan'
   },
   conversation: { revision: 'een teller die met één omhoog gaat bij elke verandering in het gesprek: nieuwe voortgang, een antwoord, een nieuwe vraag. Meesturen als `since` om te wachten op de volgende verandering', id: 'het nummer van het gesprek; lang en niet te raden, want wie het kent kan het gesprek lezen', createdAt: 'wanneer het gesprek begon', questions: 'de vragen van het gesprek, oudste eerst' },
   page: {
@@ -323,15 +337,22 @@ const T = {
     
   },
   aiSettings: {
-    profiles: 'de sets van modellen. Elke set kiest per soort stap een model', 'profiles.staff': 'de set voor medewerkers', 'profiles.visitors': 'de set voor bezoekers', 'profiles.budget': 'de zuinige set: voor wie over een grens is',
-    ...(() => { const M = { search: 'het model dat bepaalt wat er in het archief wordt opgezocht, en de stukken uitkiest', quick: 'het model voor het korte antwoord', document: 'het model dat de opzet van het uitgebreide antwoord maakt; schrijft het hele document als er niet in hoofdstukken wordt gewerkt', chapter: 'het model dat een hoofdstuk schrijft', merge: 'het model dat van de losse hoofdstukken één geheel maakt' }; return Object.assign({}, pre('staff.', M), pre('visitors.', M), pre('budget.', M), pre('models.', M)); })(),
-    limits: 'de grenzen. Er wordt per vraag geteld. `null` is: geen grens', 'limits.visitorsPerPersonPerDay': 'zoveel vragen per bezoeker met de gewone set; daarna de zuinige. De 24 uur beginnen bij de eerste vraag. Wie is ingelogd, wordt geteld per account; anders per internetadres',
-    'limits.staffPerPersonPerDay': 'hetzelfde voor een medewerker; `null` is: een medewerker wordt nooit afgeschaald', 'limits.totalPerDay': 'alle vragen samen op een kalenderdag; daarboven krijgen bezoekers de zuinige set. Vragen van medewerkers tellen mee, maar medewerkers worden hierdoor niet afgeschaald',
-    'limits.totalPerWeek': 'hetzelfde per week, van maandag tot maandag', 'limits.closeAtPerDay': 'de harde bodem: boven dit aantal vragen op een dag gaat de vraagbaak voor bezoekers dicht tot middernacht, met een uitleg',
-    'limits.closeAtCostPerDayUsd': 'de harde bodem in geld: is er op een dag meer dan dit bedrag verbruikt, dan gaat de vraagbaak voor bezoekers dicht tot middernacht. Daarnaast staat er bij de aanbieder een limiet op de sleutel zelf',
-    'document': 'hoe het uitgebreide antwoord wordt gemaakt', 'document.mode': '`single` (één model schrijft het hele document) of `chapters` (eerst de opzet, dan elk hoofdstuk apart en tegelijk, en daarna maakt een model er één geheel van)', 'document.maxChapters': 'bij `chapters`: het grootste aantal hoofdstukken; 2 tot 10',
-    concurrent: 'hoeveel vragen er tegelijk in behandeling mogen zijn; de rest wacht in de wachtrij van de server. Standaard 10; in te stellen van 1 tot 30', parallelSteps: 'hoeveel aanroepen van een model er tegelijk mogen lopen, over alle vragen samen. Wat er meer is, wacht in een wachtrij in de server, waarin het zoekplan en het korte antwoord voorgaan. Een aanroep kost weinig geheugen; de grens is er voor het geld en voor de limieten van de aanbieder. De waarde wordt bepaald na de meting; in te stellen van 1 tot 50',
-    maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Is het korte antwoord er dan al, dan blijft dat staan',
+    profiles: 'de profielen. Elk profiel kiest per soort stap een model, en bepaalt hoeveel onderzoek er wordt gedaan', 'profiles.visitors': 'het gewone profiel voor bezoekers', 'profiles.budget': 'het zuinige profiel: goedkopere modellen en minder onderzoekers', 'profiles.free': 'het gratis profiel: alleen modellen die niets kosten, en het minste onderzoek',
+    'profiles.staff': 'het profiel voor medewerkers; alleen in gebruik als `staffProfileEnabled` aan staat', 'profiles.deepening': 'de modellen voor een verdieping',
+    ...(() => { const M = { quick: 'het model voor het korte antwoord en het zoekplan', research: 'het model van de onderzoekers, die passages lezen en vondsten leveren', writer: 'het model dat het artikel schrijft', check: 'het model dat het artikel met de bronnen vergelijkt', verify: 'het model dat voorgestelde correcties toetst',
+        extraResearchers: 'hoeveel onderzoekers er na de eerste ten hoogste bij komen; meer onderzoekers is meer gelezen stukken en hogere kosten. 0 tot 12' };
+      return Object.assign({}, pre('visitors.', M), pre('budget.', M), pre('free.', M), pre('staff.', M), pre('deepening.', M)); })(),
+    staffProfileEnabled: '`false`: een medewerker krijgt dezelfde profielen als een bezoeker. `true`: een medewerker krijgt het profiel `staff`, zonder persoonlijke grens. Staat bij de start uit, omdat dit profiel veel duurder is. De ruimere regel voor Heemskring geldt voor een medewerker altijd',
+    limits: 'de grenzen in aantallen. Er wordt per vraag geteld', 'limits.perPersonPerDay': 'per bezoeker per dag, per profiel: eerst de vragen met `visitors`, daarna die met `budget`, daarna die met `free`; daarna is het op voor die dag. Wie is ingelogd, wordt geteld per account; anders per internetadres. De dag is de kalenderdag in Nederland',
+    'perPersonPerDay.visitors': 'vragen met het gewone profiel', 'perPersonPerDay.budget': 'vragen met het zuinige profiel', 'perPersonPerDay.free': 'vragen met het gratis profiel', 'perPersonPerDay.deepening': 'verdiepingen; die tellen apart',
+    'limits.visitorsPerDay': 'van iedereen samen: na zoveel vragen op een dag vervalt het gewone profiel voor de rest van de dag', 'limits.perWeek': 'van iedereen samen, per week van maandag 00.00 uur tot maandag: is een aantal bereikt, dan wordt dat profiel overgeslagen',
+    'perWeek.visitors': 'vragen met het gewone profiel', 'perWeek.budget': 'vragen met het zuinige profiel', 'perWeek.deepening': 'verdiepingen', 'perWeek.total': 'alle vragen en verdiepingen samen; daarboven gaat de vraagbaak dicht tot maandag',
+    'limits.freePerUtcDay': 'hoeveel gratis vragen er per dag mogen, gerekend in de dag van de aanbieder (UTC). De aanbieder begrenst gratis modellen zelf ook',
+    budget: 'de grenzen in geld. Is er één bereikt, dan is alleen het gratis profiel nog mogelijk', 'budget.weekUsd': 'het bedrag per week in dollars, met de toeslag erbij', 'budget.monthEur': 'het bedrag per kalendermaand in euro',
+    'budget.surchargePercent': 'de toeslag bij het kopen van tegoed; wordt bij elk gemeld bedrag opgeteld', 'budget.eurPerUsd': 'hoeveel euro een dollar tegoed kost, zoals het werkelijk is betaald; de beheerder stelt dit bij aan de hand van de afrekening',
+    researchersAtOnce: 'hoeveel onderzoekers van één vraag tegelijk mogen werken; 1 tot 8',
+    concurrent: 'hoeveel vragen er tegelijk in behandeling mogen zijn; de rest wacht in de wachtrij van de server. Standaard 10; in te stellen van 1 tot 30', parallelSteps: 'hoeveel aanroepen van een model er tegelijk mogen lopen, over alle vragen samen. Wat er meer is, wacht in een tweede wachtrij, waarin het korte antwoord voorgaat. De waarde wordt bepaald na de meting; in te stellen van 1 tot 50',
+    maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Wat er dan al staat, blijft staan',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',
     enabledForVisitors: '`false` zet de vraagbaak uit voor bezoekers'

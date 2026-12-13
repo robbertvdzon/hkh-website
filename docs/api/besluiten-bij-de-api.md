@@ -63,6 +63,12 @@ van het ontwerp, is dit besloten.
 | S35 | Het zoeken met AI is een onderdeel van `hkh-server` (de module `aisearch`), geen eigen container. De modellen worden afgenomen bij OpenRouter en per aanroep betaald; er is geen abonnement. Dit vervangt S24, S26 en het deel van S28 en S32 over `hkh-ai`: de API van `hkh-ai` vervalt, er zijn zes containers. |
 | S36 | Een model heeft geen gereedschappen: de server zoekt zelf in het archief en geeft alleen tekst mee. De regel voor niet-openbare stukken staat op één plek in de code, waar de fragmenten worden gekozen. De Interne API is alleen nog voor de logregels van de bijwerker. |
 | S37 | Het geld heeft drie remmen: de grenzen in vragen, een harde bodem per dag in dollars (`closeAtCostPerDayUsd`), en een limiet op de sleutel bij de aanbieder zelf. Test en productie hebben elk een eigen sleutel. |
+| S38 | Uit de proeven van 13 december 2026: één schrijver in plaats van losse hoofdstukken, en één kort antwoord van één zin. De stappen zijn zoekplan, kort antwoord, onderzoekers (parallel), schrijver, broncontrole en toets van correcties. Dit vervangt de stappen uit S29 en de instelling uit S33. |
+| S39 | De server kiest het profiel: gewoon, zuinig of gratis, in die volgorde, met grenzen per bezoeker per dag en gezamenlijk per dag en per week. Het profiel voor medewerkers staat bij de start uit. Dit vervangt de drie sets uit S31. |
+| S40 | Grenzen in geld: een bedrag per week in dollars (met de toeslag) en per maand in euro. Het geraamde bedrag wordt vooraf gereserveerd, in één transactie met de controle van de grenzen. Is een grens bereikt, dan is alleen het gratis profiel nog mogelijk. Dit vervangt de harde bodem per dag uit S37. |
+| S41 | Verdieping: op verzoek een tweede, zelfstandig artikel bij een afgerond antwoord, één keer, met een eigen grens (`POST …/deepening`). Het eerste antwoord blijft staan. |
+| S42 | Alleen aantoonbare fouten worden na een tweede toets automatisch verbeterd; oud, nieuw, reden en bewijs worden bewaard. Wat onzeker blijft, staat bij de passage. Lezers kunnen een fout melden (`POST …/reports`); het beheer toont correcties en meldingen (`GET /v1/technical/ai/questions/{id}/review`). |
+| S43 | Een vraag krijgt een aanvraagsleutel (`requestId`), zodat een dubbele klik geen tweede vraag begint. `GET /ai` geeft het volgende profiel, de reden en wat de bezoeker nog over heeft. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
@@ -137,5 +143,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 142 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 55,
+Het ontwerp heeft 146 adressen: Inloggen 4, Publiek 22, Account 10, Redactie 44, Techniek 56,
 Workflow 9, Intern 1.

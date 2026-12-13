@@ -39,7 +39,7 @@ function fieldDesc(e, side, path, root) {
 // de soort van een veld dat in dit voorbeeld leeg is, afgeleid uit andere voorbeelden waar het gevuld is
 const KINDS = {};
 ALL.forEach(e => [e.body, e.res].forEach(x => { if (x !== undefined) walk(x, '', []).forEach(([p, v]) => { const k = p.split('.').pop(); if (v !== null && !KINDS[k]) KINDS[k] = kindOf(p, v); }); }));
-Object.assign(KINDS, { remark: 'tekst', waitlistPosition: 'getal', cancelledBy: 'tekst', error: 'tekst', reason: 'tekst', progress: 'groep', document: 'tekst', part: 'tekst', stopReason: 'tekst', upstreamProvider: 'tekst', staffPerPersonPerDay: 'getal', phase: 'tekst', usage: 'groep', documentId: 'tekst', handledBy: 'tekst', redirectAllTo: 'tekst', message: 'tekst', listing: 'tekst', original: 'tekst', pdfUrl: 'tekst', summary: 'tekst', running: 'tekst', confirm: 'tekst', detail: 'tekst', application: 'groep', scheduled: 'groep' });
+Object.assign(KINDS, { remark: 'tekst', waitlistPosition: 'getal', cancelledBy: 'tekst', error: 'tekst', reason: 'tekst', progress: 'groep', article: 'tekst', quick: 'tekst', stopReason: 'tekst', upstreamProvider: 'tekst', phase: 'tekst', usage: 'groep', documentId: 'tekst', handledBy: 'tekst', redirectAllTo: 'tekst', message: 'tekst', listing: 'tekst', original: 'tekst', pdfUrl: 'tekst', summary: 'tekst', running: 'tekst', confirm: 'tekst', detail: 'tekst', application: 'groep', scheduled: 'groep' });
 function kindOf(path, v) {
   const k = path.split('.').pop();
   if (v === null && k === 'cancelled' && !path.includes('counts.')) return 'groep';
