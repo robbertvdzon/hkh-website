@@ -75,53 +75,53 @@ Waarom Cloudflare, waar rekening mee te houden is, en welke andere mogelijkheden
 
 ## Het voorstel aan de beheerder
 
-Deze tekst staat klaar om naar de beheerder van de HKH te sturen.
+Deze tekst staat klaar om naar de beheerder van de HKH te sturen. Hij loopt tot aan de volgende kop.
 
-> **Onderwerp: Voorstel: de DNS van de HKH naar Cloudflare**
->
-> Voor de nieuwe site moet de server bij de HKH van buiten bereikbaar zijn, zonder dat we bij de
-> HKH een poort openzetten. Dat wil ik doen met een tunnel van Cloudflare. Het eenvoudigst werkt
-> dat als de DNS van `historischekringheemskerk.nl` bij Cloudflare staat. Ik wil daarom voorstellen
-> de DNS daarheen te verhuizen.
->
-> **Wat er verandert**
->
-> Alleen de plek waar de regels van de domeinnaam worden beheerd. De domeinnaam zelf blijft bij
-> Vimexx geregistreerd, en de website, de mail en ftp blijven daar gewoon draaien. Bezoekers en
-> leden merken er niets van.
->
-> **Waarom ik dit wil**
->
-> - We kunnen `api.historischekringheemskerk.nl` dan rechtstreeks via de tunnel naar onze server
->   laten lopen. Zonder de verhuizing is er een tweede domein nodig en een omweg die nog niet is
->   uitgeprobeerd.
-> - Een paar regels voor de mail staan nu niet goed. Dat trekken we bij de verhuizing meteen recht.
-> - Cloudflare heeft gratis diensten om een website te beschermen tegen overbelasting en misbruik.
->   Die kunnen we later aanzetten als we dat willen; het hoeft niet meteen.
-> - Cloudflare is een van de grootste DNS-aanbieders ter wereld, en het is gratis.
->
-> **Wat de keerzijde is**
->
-> - Cloudflare is een Amerikaans bedrijf. Ik had liever een Europese partij gehad, maar die biedt
->   deze combinatie van DNS en tunnel nu nog niet. Cloudflare ziet de naamvragen voor ons domein en
->   het verkeer naar de nieuwe server, niet het bezoek aan de huidige site en niet de mail.
-> - Een nieuw subdomein of een nieuwe mailinstelling moet daarna bij Cloudflare worden ingevoerd,
->   niet meer in DirectAdmin.
->
-> **Hoe het gaat**
->
-> Vimexx heeft er zelf een handleiding voor:
-> https://www.vimexx.nl/help/hoe-kan-ik-mijn-domein-aan-cloudflare-koppelen
->
-> In het kort: een account bij Cloudflare op naam van de HKH (met twee beheerders), alle bestaande
-> regels overnemen en controleren, en dan de nameservers wisselen. Eén ding staat niet in de
-> handleiding: de ondertekening van het domein (DNSSEC) staat bij ons aan en moet eerst uit, anders
-> zijn de site en de mail tijdelijk onbereikbaar. Dat nemen we mee in de volgorde.
->
-> Het is ongeveer een middag werk. De oude regels blijven bij Vimexx staan, dus teruggaan kan
-> altijd door de nameservers terug te zetten.
->
-> Wat vind je ervan? Ik licht het graag toe.
+**Onderwerp: Voorstel: de DNS van de HKH naar Cloudflare**
+
+Voor de nieuwe site moet de server bij de HKH van buiten bereikbaar zijn, zonder dat we bij de
+HKH een poort openzetten. Dat wil ik doen met een tunnel van Cloudflare. Het eenvoudigst werkt
+dat als de DNS van `historischekringheemskerk.nl` bij Cloudflare staat. Ik wil daarom voorstellen
+de DNS daarheen te verhuizen.
+
+**Wat er verandert**
+
+Alleen de plek waar de regels van de domeinnaam worden beheerd. De domeinnaam zelf blijft bij
+Vimexx geregistreerd, en de website, de mail en ftp blijven daar gewoon draaien. Bezoekers en
+leden merken er niets van.
+
+**Waarom ik dit wil**
+
+- We kunnen `api.historischekringheemskerk.nl` dan rechtstreeks via de tunnel naar onze server
+  laten lopen. Zonder de verhuizing is er een tweede domein nodig en een omweg die nog niet is
+  uitgeprobeerd.
+- Een paar regels voor de mail staan nu niet goed. Dat trekken we bij de verhuizing meteen recht.
+- Cloudflare heeft gratis diensten om een website te beschermen tegen overbelasting en misbruik.
+  Die kunnen we later aanzetten als we dat willen; het hoeft niet meteen.
+- Cloudflare is een van de grootste DNS-aanbieders ter wereld, en het is gratis.
+
+**Wat de keerzijde is**
+
+- Cloudflare is een Amerikaans bedrijf. Ik had liever een Europese partij gehad, maar die biedt
+  deze combinatie van DNS en tunnel nu nog niet. Cloudflare ziet de naamvragen voor ons domein en
+  het verkeer naar de nieuwe server, niet het bezoek aan de huidige site en niet de mail.
+- Een nieuw subdomein of een nieuwe mailinstelling moet daarna bij Cloudflare worden ingevoerd,
+  niet meer in DirectAdmin.
+
+**Hoe het gaat**
+
+Vimexx heeft er zelf een handleiding voor:
+[Hoe kan ik mijn domein aan Cloudflare koppelen?](https://www.vimexx.nl/help/hoe-kan-ik-mijn-domein-aan-cloudflare-koppelen)
+
+In het kort: een account bij Cloudflare op naam van de HKH (met twee beheerders), alle bestaande
+regels overnemen en controleren, en dan de nameservers wisselen. Eén ding staat niet in de
+handleiding: de ondertekening van het domein (DNSSEC) staat bij ons aan en moet eerst uit, anders
+zijn de site en de mail tijdelijk onbereikbaar. Dat nemen we mee in de volgorde.
+
+Het is ongeveer een middag werk. De oude regels blijven bij Vimexx staan, dus teruggaan kan
+altijd door de nameservers terug te zetten.
+
+Wat vind je ervan? Ik licht het graag toe.
 
 ## Wat dit voor de site betekent
 
