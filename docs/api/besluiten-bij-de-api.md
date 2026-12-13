@@ -51,8 +51,9 @@ van het ontwerp, is dit besloten.
 | S23 | **De server:** 32 GB (uit te breiden tot 64), ten minste zes kernen, één SSD van 1 TB zonder spiegeling, een noodvoeding met usb, en Windows 11 Pro. |
 | S24 | Test en productie hebben elk een eigen container van de AI; het abonnement is gezamenlijk. |
 | S25 | Test neemt elke nacht het archief van productie over, met de samenvattingen van de AI. Alleen om het inlezen of samenvatten te proberen, wordt test omgezet naar zelf inlezen. |
-| S27 | Het verbruik van de AI is te zien: `hkh-ai` meldt na elke opdracht de tokens en het bedrag tegen de losse prijs; het beheer toont het per vraag, per dag en per soort werk (`GET /v1/technical/ai/costs`). |
 | S26 | De container van de AI heet `hkh-ai`; de adressen en tabellen gebruiken `ai` in plaats van `assistant`. Het programma heeft een eigen API, die alleen `hkh-server` aanroept. |
+| S27 | Het verbruik van de AI is te zien: `hkh-ai` meldt na elke opdracht de tokens en het bedrag tegen de losse prijs; het beheer toont het per vraag, per dag en per soort werk (`GET /v1/technical/ai/costs`). |
+| S28 | Bij elke opdracht aan de AI wordt vastgelegd: het harnas, de aanbieder, het model, de tokens (nieuw, tussenopslag, nadenken), de aanroepen, de tijd, het geheugen en het bedrag. Het harnas en de aanbieder zijn te vervangen zonder dat `hkh-server` verandert. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom

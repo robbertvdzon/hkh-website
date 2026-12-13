@@ -76,6 +76,27 @@ wie alleen het recht Statistieken heeft:
   proefvragen;
 - het totaal van deze maand, om naast de prijs van het abonnement te leggen.
 
+Bij elke opdracht wordt ook vastgelegd waarmee ze is gedaan en wat ze technisch heeft gekost:
+
+| Wat | Voorbeeld |
+|---|---|
+| het harnas en de versie | `claude-code` 2.4.1 |
+| de aanbieder | `anthropic` (het abonnement), of bijvoorbeeld `openrouter` |
+| het model | de precieze naam, zoals de aanbieder hem teruggeeft |
+| tokens naar het model | apart: nieuw, uit de tussenopslag gelezen, en in de tussenopslag gezet |
+| tokens van het model | het totaal, en hoeveel daarvan nadenken was |
+| aanroepen | hoe vaak het model is aangeroepen, en hoe vaak een gereedschap is gebruikt |
+| tijd | de hele duur, en hoeveel daarvan wachten op het model was |
+| geheugen | het hoogste geheugen van het programma van die opdracht |
+| het bedrag | in dollars, met erbij of het is uitgerekend door het harnas of werkelijk in rekening gebracht |
+
+Het overzicht is ook te splitsen naar harnas, aanbieder en model. Draait op test een andere
+opstelling dan op productie, dan zijn de twee zo naast elkaar te leggen.
+
+**Het harnas en de aanbieder zijn te vervangen.** `hkh-server` weet niet welk harnas er draait: het
+geeft een opdracht en krijgt het verbruik terug in vaste velden. Een ander harnas, of een andere
+aanbieder zoals OpenRouter, is een andere versie van `hkh-ai`. Die kan eerst op test draaien.
+
 Het bedrag is een maat voor het verbruik, geen rekening. Het laat zien welke vragen duur zijn, wat
 de samenvattingen van een nacht kosten, en of het abonnement goedkoper is dan betalen per vraag.
 
