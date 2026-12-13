@@ -73,3 +73,12 @@ legend{font-size:16px;margin-bottom:9px}
 #deepen{background:var(--blue);color:white;border-radius:4px;padding:12px 20px;font-weight:600;text-decoration:none}
 #deepen:disabled{cursor:default}
 #allowance{display:block;color:var(--muted);margin-top:8px}
+#followUp{border-top:3px solid #df9c38;padding:24px 0 0;margin-top:30px}
+#followUp p,#context{font-size:17px;color:var(--muted);margin:8px 0 16px}
+#suggestions{display:grid;gap:8px}
+#suggestions button{text-align:left;padding:10px 16px;font-size:16px;background:white;border:1px solid var(--line);border-radius:5px;text-decoration:none}
+#suggestions button:hover,#suggestions button:focus-visible{background:#edf5f8;border-color:var(--blue)}
+#followUp small{display:block;color:var(--muted)}
+#followStatus:not(:empty){font-weight:600;margin-top:10px}
+#askMore{flex-wrap:wrap}
+#nextQuestion{flex:1 1 270px}

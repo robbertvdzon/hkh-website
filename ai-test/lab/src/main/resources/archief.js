@@ -181,7 +181,49 @@ async function depthOption(r){
     }
   }
 }
+function followUpOption(r){
+  const field=$('nextQuestion')
+  const form=$('askMore')
+  const button=form.querySelector('button')
+  const note=$('followStatus')
+  const suggestions=$('suggestions')
+  $('followUp').hidden=false
+  const headings=Array.from(r.article.matchAll(/^#{1,3} +(.+)$/gm),m=>m[1].replace(/[*#]|\[[0-9, ]+\]/g,'').trim())
+  const options=r.suggestions?.length?r.suggestions:
+    [...new Set(headings)].filter(t=>t.length>3&&t.length<100).slice(0,3).map(t=>'Kunt u meer vertellen over ‘'+t+'’?' )
+  if(!options.length)options.push('Welke andere bronnen vertellen iets over dit onderwerp?')
+  for(const question of options){
+    const suggestion=document.createElement('button')
+    suggestion.textContent=question
+    suggestion.onclick=()=>{field.value=question;field.focus()}
+    suggestions.append(suggestion)
+  }
+  form.onsubmit=async e=>{
+    e.preventDefault()
+    if(button.disabled)return
+    const question=field.value.trim()
+    if(question.length<2){note.textContent='Vul een vervolgvraag in.';return}
+    button.disabled=true
+    note.textContent='Uw vervolgvraag wordt gestart…'
+    try{
+      const result=await request('questions',{question,followUpTo:r.id})
+      location.assign(page(result.id))
+    }catch(err){
+      button.disabled=false
+      note.textContent=err.message
+    }
+  }
+}
 function show(r){
+  if(r.followUpTo){
+    $('return').hidden=false
+    $('original').href=page(r.followUpTo)
+    $('original').textContent='← Terug naar het vorige antwoord'
+  }
+  if(r.resolvedQuestion && r.question!==r.resolvedQuestion){
+    $('context').hidden=false
+    $('context').textContent='Onderzocht als: '+r.resolvedQuestion
+  }
   if(r.parentId){
     $('brief').hidden=true
     $('return').hidden=false
@@ -192,7 +234,7 @@ function show(r){
   const free=r.selection?.profile==='gratis'
   const partial=!free&&r.selection&&r.steps.some(s=>s.model?.endsWith(':free'))
   $('profileNotice').hidden=!budget&&!free&&!partial
-  if(r.selection)$('result').querySelector('.label').textContent='Uw vraag · '+r.modelSet.label
+  if(r.selection)$('result').querySelector('.label').textContent=(r.followUpTo?'Uw vervolgvraag · ':'Uw vraag · ')+r.modelSet.label
   $('profileNotice').textContent=partial?'Vanwege het beschikbare budget zijn enkele stappen gratis uitgevoerd.':
     notice(r.selection?.profile,r.selection?.reason)||(free?'Voor deze vraag gebruiken we een gratis AI-model met een kleinere selectie van bronnen.':'Voor dit onderzoek is het goedkopere budgetprofiel gekozen.')
   $('result').hidden=false
@@ -209,7 +251,7 @@ function show(r){
   Array.from($('track').children).forEach((el,i)=>el.className=i===phase?'active':i<phase?'done':'')
   const heading=Array.from(r.article.matchAll(/^#{1,3} (.+)\n/gm)).at(-1)?.[1]
   const status=[
-    r.workers>1?'We vergelijken de gevonden bronnen voor uw artikel.':'We zoeken in documenten, verhalen en foto’s.',
+    r.followUpTo&&!r.resolvedQuestion?'We lezen uw vraag in de context van het vorige antwoord.':r.workers>1?'We vergelijken de gevonden bronnen voor uw artikel.':'We zoeken in documenten, verhalen en foto’s.',
     !r.article?'We bereiden de eerste alinea voor. Het artikel verschijnt hier vanzelf.':
       heading?'Nu aan het schrijven · '+heading:'We schrijven het artikel. U kunt hieronder al meelezen.',
     reviewStatus(r,running&&phase===2)
@@ -232,7 +274,10 @@ async function follow(id){
     const r=await request('runs/'+id)
     $('error').hidden=true
     show(r)
-    if(r.status==='done'&&!r.parentId&&r.article)depthOption(r).catch(error)
+    if(r.status==='done'&&r.article){
+      followUpOption(r)
+      if(!r.parentId)depthOption(r).catch(error)
+    }
     if(r.status==='running')setTimeout(()=>follow(id),300)
   }catch(e){
     error(e)

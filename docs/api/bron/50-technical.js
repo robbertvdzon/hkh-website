@@ -31,6 +31,7 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
     ] },
     { h: 'Zoeken met AI: een vraag in stappen', steps: [
       '**Ontvangen.** De server controleert de invoer, kiest het profiel, reserveert het geraamde bedrag en zet de vraag in de wachtrij.',
+      '**Vervolgvraag.** Alleen bij doorvragen maakt het snelle model de vraag zelfstandig leesbaar met de vorige vraag, de eerdere herformulering en maximaal 24.000 tekens uit het gekozen artikel. Tijd en kosten horen bij deze nieuwe vraag. De broncontrole levert ook maximaal drie suggesties zonder extra aanroep.',
       '**Zoeken.** De server zoekt eerst zelf, op de woorden uit de vraag. Daarna starten drie dingen naast elkaar: het korte antwoord (`quick`), de eerste onderzoeker, en het zoekplan (`plan`), waarin een model extra zoektermen voorstelt. De server voert die zoekopdrachten uit; een model zoekt nooit zelf.',
       '**Verdelen.** Lange stukken worden in delen geknipt en de passages gerangschikt. Elke onderzoeker krijgt een stapel passages die past binnen wat het model aankan.',
       '**Lezen** (`research`). Meerdere onderzoekers lezen tegelijk. Elk levert vondsten: een korte bewering met een bronnummer en een citaat dat letterlijk in de passage staat. De server controleert dat, haalt dubbele weg en houdt bij wat door ruimtegebrek afviel.',

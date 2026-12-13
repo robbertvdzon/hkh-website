@@ -16,11 +16,12 @@ const itemFull = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht 
   pdfUrl: null };
 const answer = { id: 'ans_77', quick: 'De veiling werd in **1911** opgericht door een groep tuinders uit Heemskerk [1].', article: '## De oprichting in 1911\n\nIn het voorjaar van 1911 … [1]\n\n[foto 10432]\n\n…', articleStatus: 'ready',
   photos: [{ number: 10432, caption: 'De veilinghal aan de Tolweg', date: 'omstreeks 1925', small: SITE + '/beeldbank/small/10432.jpg', url: SITE + '/archief/#c=beeldbank&n=10432' }],
+  suggestions: ['Wie was de eerste voorzitter?', 'Welke producten werden er geveild?', 'Hoe veranderde de veilinghal door de jaren heen?'],
   openPoints: [{ passage: 'De eerste voorzitter was …', text: 'Twee stukken noemen een andere naam.' }],
   sources: [{ ref: 1, collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
-const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
+const question = { id: 'qst_2', followUpTo: null, resolvedQuestion: null, text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
   status: 'answered', queuePosition: null, progress: null, error: null, profile: 'visitors', profileReason: 'normal', answer, deepening: null };
-const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, profile: 'visitors', profileReason: 'normal', answer: null, deepening: null });
+const queued = (id, text, at, followUpTo = null) => ({ id, text, followUpTo, resolvedQuestion: null, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, profile: 'visitors', profileReason: 'normal', answer: null, deepening: null });
 const aiProgress = { phase: 'reading', text: 'Leest stukken over de veiling', researchers: { done: 3, total: 5 }, findings: [{ ref: 1, text: 'De veiling is in 1911 opgericht door tuinders uit het dorp.' }] };
 // het verbruik van de AI: het totaal van een vraag, en één stap daaruit
 const pre = (p, d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [p + k, v]));
@@ -192,6 +193,9 @@ const T = {
   },
   question: {
     id: 'het nummer van de vraag', text: 'de vraag, zoals gesteld', askedAt: 'wanneer de vraag is gesteld',
+    followUpTo: 'het nummer van het eerdere antwoord of de verdieping waarop de lezer verdergaat. Bij de eerste vraag is dit `null`',
+    resolvedQuestion: 'de zelfstandige formulering van de vervolgvraag. Tot die klaar is en bij de eerste vraag is dit `null`',
+    'answer.suggestions': 'maximaal drie aanpasbare vervolgvragen. Een lege lijst als er geen voorstellen zijn',
     status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig; het korte antwoord kan er al zijn), `answered` (klaar), `cancelled` (afgebroken voordat er een antwoord was) of `failed` (mislukt)',
     queuePosition: 'alleen bij `queued`: de plaats in de wachtrij, vanaf 1; anders `null`. De site toont daarmee “Het is druk. Er zijn nog 3 vragen voor u.”',
     progress: 'alleen bij `running`: wat de AI nu doet; anders `null`', 'progress.phase': 'de fase: `searching` (het archief doorzoeken), `reading` (de onderzoekers lezen de stukken), `writing` (het artikel schrijven) of `checking` (de bronnen controleren)',
@@ -211,7 +215,7 @@ const T = {
     'sources[].collection': 'de collectie van het stuk', 'sources[].number': 'het nummer van het stuk', 'sources[].title': 'de titel van het stuk', 'sources[].date': 'de datering van het stuk',
     'sources[].public': '`true` als iedereen het stuk kan openen; `false` bij een nummer van Heemskring dat nog niet vrij is: openen kan dan alleen een medewerker',
     'answer.notPublicSources': 'het aantal gebruikte bronnen dat niet getoond wordt',
-    ...pre('deepening.', { id: 'het nummer van de verdieping', article: 'het artikel van de verdieping; zoals `answer.article`', articleStatus: 'zoals `answer.articleStatus`', photos: 'zoals `answer.photos`', openPoints: 'zoals `answer.openPoints`', sources: 'de bronnen van de verdieping, met eigen bronnummers', notPublicSources: 'het aantal gebruikte bronnen dat niet getoond wordt' }),
+    ...pre('deepening.', { suggestions: 'zoals `answer.suggestions`, nu over de verdieping', id: 'het nummer van de verdieping', article: 'het artikel van de verdieping; zoals `answer.article`', articleStatus: 'zoals `answer.articleStatus`', photos: 'zoals `answer.photos`', openPoints: 'zoals `answer.openPoints`', sources: 'de bronnen van de verdieping, met eigen bronnummers', notPublicSources: 'het aantal gebruikte bronnen dat niet getoond wordt' }),
     deepening: 'de verdieping van dit antwoord: een tweede, zelfstandig artikel met meer context, gemaakt op verzoek van de lezer. Dezelfde velden als `answer`, zonder `quick`; `null` als er niet om is gevraagd. Het eerste antwoord blijft staan'
   },
   conversation: { revision: 'een teller die met één omhoog gaat bij elke verandering in het gesprek: nieuwe voortgang, een antwoord, een nieuwe vraag. Meesturen als `since` om te wachten op de volgende verandering', id: 'het nummer van het gesprek; lang en niet te raden, want wie het kent kan het gesprek lezen', createdAt: 'wanneer het gesprek begon', questions: 'de vragen van het gesprek, oudste eerst' },

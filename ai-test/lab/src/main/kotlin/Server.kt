@@ -57,7 +57,7 @@ fun main() {
                 completed[old["parentId"].asText()]=old["id"].asText()
         }
     }
-    fun start(run:Run,prior:EarlierArticle?=null){
+    fun start(run:Run,prior:EarlierArticle?=null,followUp:FollowUp?=null){
         current.set(mapper.valueToTree(run))
         worker.submit {
             try {
@@ -68,7 +68,7 @@ fun main() {
                         if(state.status=="done" && state.parentId!=null)completed[state.parentId]=state.id
                     }
                 }
-                if(prior!=null)Research(archive,run,publish,prior).execute()
+                if(prior!=null || followUp!=null)Research(archive,run,publish,prior,followUp).execute()
                 else Experiment(archive,run,publish).execute()
             } finally {current.set(null)}
         }
@@ -124,7 +124,7 @@ fun main() {
                                         if(choice==null)json("Daglimiet bereikt.",429)
                                         else {
                                             val run=Run(prior.question,"parallel",depthSet.quick,depthSet.writer,archive.date,
-                                                planner=depthSet.plan,visitor=true,selection=choice,modelSet=depthSet,parentId=id)
+                                                planner=depthSet.plan,visitor=true,selection=choice,modelSet=depthSet,parentId=id,resolvedQuestion=prior.resolvedQuestion)
                                             start(run,prior)
                                             json(mapOf("id" to run.id),202)
                                         }
@@ -143,7 +143,18 @@ fun main() {
                         val data=input()
                         val question=data.path("question").asText().trim()
                         val visitor=route=="/api/questions"
-                        val requested=data.get("profile")?.asText()
+                        val followUpTo=data.get("followUpTo")?.asText()
+                        val followUp=followUpTo?.let {
+                            require(visitor && !data.has("profile"))
+                            fun loadRun(key:String):ObjectNode {
+                                require(key.matches(Regex("[a-f0-9-]{36}")))
+                                return read(folder.resolve("$key.json"))
+                            }
+                            val previous=loadRun(it)
+                            val original=if(previous.hasNonNull("parentId"))loadRun(previous["parentId"].asText()) else previous
+                            FollowUp(previous,original)
+                        }
+                        val requested=followUp?.profile ?: data.get("profile")?.asText()
                         if(!available) json("OPENROUTER_TOKEN ontbreekt.",503)
                         else synchronized(current) {
                             require(question.length in 2..600)
@@ -159,7 +170,7 @@ fun main() {
                                     }
                                     val set=profiles.getValue(choice.profile)
                                     Run(question,"parallel",set.quick,set.writer,archive.date,planner=set.plan,
-                                        visitor=true,selection=choice,modelSet=set)
+                                        visitor=true,selection=choice,modelSet=set,followUpTo=followUpTo)
                                 } else {
                                     require(requested==null)
                                     Run(question,data.path("method").asText(),data.path("quickModel").asText(),
@@ -167,7 +178,7 @@ fun main() {
                                         require(it.method in methodNames && it.quickModel in models && it.writer in models)
                                     }
                                 }
-                                start(run)
+                                start(run,followUp=followUp)
                                 json(mapOf("id" to run.id),202)
                             }
                         }

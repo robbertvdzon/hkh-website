@@ -4,6 +4,7 @@ internal fun canDeepen(b:Balance)=!b.freeOnly && b.weekSpent+1.50<=b.weekLimit &
 
 internal class EarlierArticle(node:JsonNode) {
     val question=node.required("question").asText()
+    val resolvedQuestion=node.get("resolvedQuestion")?.textValue()
     val article=node.required("article").asText()
     val issues=node.path("findings").filter { !it.hasNonNull("correctie") }.map { it.path("reden").asText() }
     private val references=Regex("""\[([0-9, ]+)]""")

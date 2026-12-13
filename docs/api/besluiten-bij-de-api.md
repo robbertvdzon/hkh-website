@@ -43,7 +43,7 @@ van het ontwerp, is dit besloten.
 | S15 | Geen aparte tabel voor waar een foto wordt gebruikt; de server zoekt dat op het moment zelf op. |
 | S16 | **De AI kan geen opdrachten uitvoeren en geen bestanden lezen**, alleen zoeken in het archief. De server kijkt elk antwoord na op iets dat op een sleutel lijkt. |
 | S17 | **Eerdere versies blijven bewaard.** Elke gepubliceerde versie van een bericht of activiteit is terug te kijken en terug te halen. |
-| S18 | **Een vervolgvraag blijft mogelijk.** Het begrip gesprek blijft dus. |
+| S18 | **Een vervolgvraag blijft mogelijk.** De lezer kan op elk afgerond antwoord of op de verdieping doorvragen. Alleen verzenden telt als één extra vraag binnen het gesprek. Het aantal verdiepingen blijft gelijk. |
 | S19 | Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen. |
 | S20 | **De stand van een vraag komt met een wachtende aanroep.** De server antwoordt pas als er iets verandert, of na 25 seconden. Gewoon herhaald opvragen blijft ook werken. In het beheer blijft het herhaald opvragen. |
 | S21 | **Tien vragen tegelijk, in te stellen tot dertig.** Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken. |

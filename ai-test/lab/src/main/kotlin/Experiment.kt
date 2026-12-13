@@ -30,7 +30,9 @@ data class Run(val question: String, val method: String, val quickModel: String,
     var workers:Int=0, var workersDone:Int=0, val facts:MutableList<Fact> = mutableListOf(),
     var findings:List<Finding>?=null, var originalArticle:String?=null, val visitor:Boolean=false,
     val selection:Selection?=null, val modelSet:ModelSet=standard,
-    val parentId:String?=null, var reviewSources:Int=0, var proposalsToVerify:Int=0)
+    val parentId:String?=null, val followUpTo:String?=null,
+    var resolvedQuestion:String?=null, var suggestions:List<String> = emptyList(),
+    var reviewSources:Int=0, var proposalsToVerify:Int=0)
 
 class Experiment(private val archive: Archive, private val run: Run, private val publish: (Run)->Unit) {
     private val start = System.nanoTime()

@@ -245,6 +245,20 @@ buiten deze bewaking. Stel voor productie ook een afzonderlijke providerlimiet i
 
 Offline controle na compilatie
 
-    for test in ProfileChecks DepthChecks SpendingChecks CorrectionChecks; do
+    for test in ProfileChecks DepthChecks SpendingChecks CorrectionChecks FollowUpChecks; do
       java -ea -cp "target/classes:$(cat target/classpath)" src/test/java/$test.java || exit 1
     done
+
+### Vervolgvragen op /archief
+
+Na een afgerond artikel kan de bezoeker een eigen vervolgvraag typen of een voorstel aanpassen.
+De broncontrole levert maximaal drie suggesties. Voor oudere artikelen gebruikt de pagina
+tussenkoppen. Alleen versturen telt als nieuwe gewone vraag. Het profiel van de vorige
+vraag blijft gelden binnen de bestaande limieten. Na een verdieping geldt het profiel
+van de vraag waarop de verdieping was gebaseerd.
+
+POST /api/questions met question en followUpTo (de id van het vorige antwoord) laat
+het snelle model de vraag zelfstandig formuleren met maximaal 24.000 tekens uit het
+vorige artikel. Die extra modelaanroep staat in de meting. Het archief wordt opnieuw
+doorzocht en de broncontrole gebruikt de nieuwe bronnen. parentId blijft gereserveerd
+voor de afzonderlijke verdieping.

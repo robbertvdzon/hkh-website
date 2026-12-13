@@ -34,6 +34,7 @@
 <h1 id="title"></h1>
 <p class="notice" id="profileNotice" hidden></p>
 <p id="return" hidden><a id="original">← Terug naar het eerste artikel</a></p>
+<p id="context" hidden></p>
 <div id="brief"><strong>In het kort</strong><span id="quick"></span></div>
 <section id="story">
 <h2 id="storyTitle">Uitgebreid artikel</h2>
@@ -44,8 +45,19 @@
 <div id="article"></div>
 <p id="end" hidden></p>
 </section>
+<section id="followUp" hidden>
+<h3>Stel een vervolgvraag</h3>
+<p>Kies een suggestie of typ uw eigen vraag. U kunt de tekst nog aanpassen.</p>
+<div id="suggestions"></div>
+<form id="askMore">
+<input id="nextQuestion" aria-label="Uw vervolgvraag" placeholder="Waar wilt u meer over weten?" required minlength="2" maxlength="600">
+<button>Vraag verder →</button>
+</form>
+<small>Versturen telt als één gewone vraag. Uw verdiepingen blijven beschikbaar.</small>
+<small id="followStatus" role="status"></small>
+</section>
 <section id="depth" hidden>
-<h3>Meer weten?</h3>
+<h3>Uitgebreider artikel</h3>
 <p id="depthText">We zoeken verder in het archief en laten een krachtiger AI-model een uitgebreider artikel schrijven. De eerste versie blijft beschikbaar.</p>
 <button id="deepen">Verdiep dit onderzoek →</button>
 <small id="allowance" role="status"></small>

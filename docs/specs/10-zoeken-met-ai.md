@@ -105,7 +105,7 @@ Wat daarbij hoort:
 | het archief wordt doorzocht | vondsten met een bronnummer, afwisselend, als voorlopig; de bezoeker kan pauzeren en teruglezen |
 | het artikel wordt geschreven | de tekst en de tussenkoppen verschijnen geleidelijk; de lezer wordt niet vanzelf naar het einde verplaatst |
 | de bronnen worden gecontroleerd | de lopende stap, het aantal aangehaalde stukken en de verstreken tijd |
-| afgerond | onzekerheden bij de passage, de bronnen, opslaan als pdf, en de knop voor een verdieping |
+| afgerond | onzekerheden bij de passage, de bronnen, opslaan als pdf, het veld voor een vervolgvraag en de aparte knop voor een verdieping |
 
 - **Foto's staan bij de passage waar ze bij horen**, met de titel uit de catalogus, de datering, het
   nummer en een link naar het stuk. Dezelfde foto komt één keer voor. Kan de foto niet worden
@@ -132,6 +132,29 @@ belangrijkste vraag voor de redactie.
 
 De controle vangt niet alles: in de proeven bleef een rekenfout in een periode staan na een controle
 die niets vond.
+
+## Een vervolgvraag stellen
+
+Onder elk afgerond artikel, ook onder een verdieping, staat ‘Stel een vervolgvraag’.
+De lezer kan een eigen vraag typen, een eerder antwoord corrigeren of één onderdeel uitlichten.
+Na een artikel over de veiling kan de lezer bijvoorbeeld vragen ‘En wie was de eerste voorzitter?’
+
+- De broncontrole geeft in dezelfde aanroep maximaal drie korte suggesties over onderwerpen
+  die nog weinig aan bod kwamen. Ontbreken ze, dan kan de site tussenkoppen gebruiken.
+  Een suggestie kiezen vult het veld. De lezer kan de tekst aanpassen vóór het versturen.
+- Alleen ‘Vraag verder’ start een nieuw onderzoek. Elke geaccepteerde vervolgvraag telt één
+  keer mee voor de gewone dag- en weektellers van het gekozen profiel en het gesprek.
+  Een dubbele verzending met dezelfde aanvraagsleutel telt één keer. Teruglezen kost niets.
+- De server gebruikt het profiel van de vraag waarop de lezer doorgaat, ook als het gekozen
+  artikel een verdieping is. De actuele rechten en budgetgrenzen blijven gelden. Zo nodig
+  schakelt de server terug naar een goedkoper profiel. Een vervolgvraag kost geen verdieping.
+- Het model voor het korte antwoord maakt de vraag zelfstandig leesbaar met de vorige vraag,
+  de eerdere herformulering en maximaal 24.000 tekens van het gekozen artikel. De server
+  registreert tijd en kosten van die stap bij de nieuwe vraag. Het eerdere antwoord helpt om
+  verwijzingen te begrijpen. Feiten moeten opnieuw blijken uit toegestane archiefstukken.
+- De site toont de eigen woorden van de lezer, de herformulering en een link terug naar het
+  gekozen antwoord. Daarna volgen de gewone stappen met een kort antwoord, een nieuw
+  artikel, eigen bronnen en controle. Ook op dat artikel kan de lezer weer doorvragen.
 
 ## Verdieping
 
@@ -324,7 +347,7 @@ beschikbaar is.
 |---|---|---|
 | afspraken | bestuur en redactie | de budgetten, kalenderdag of 24 uur, het tellen van gasten, beeldrechten, bewaartermijnen en de toegestane aanbieders zijn bevestigd |
 | de server | ontwikkeling | de module, de toets op toegang, de opslag en de twee wachtrijen werken; per vraag liggen het profiel en de reden vast, per aanroep het model, de tokens, de tijd en de kosten |
-| de site | ontwerp en ontwikkeling | voortgang, pauze, herstel na verversen, bronnen, foto's, stoppen, pdf en verdieping zijn getest |
+| de site | ontwerp en ontwikkeling | voortgang, pauze, herstel na verversen, bronnen, foto's, stoppen, pdf, doorvragen en verdieping zijn getest |
 | de historische toets | redactie | blind vergeleken met de huidige artikelen, op dekking, bewijs en leesbaarheid apart |
 | acceptatie | technisch beheer | getest met 1, 5, 10, 20 en 30 aanroepen tegelijk; uitval, herstart, dubbele aanvragen, een bereikte grens en een onbeschikbaar gratis model zijn nagespeeld |
 | introductie | HKH | de vraagbaak gaat beheerst aan; de gewone zoekfunctie blijft; na vier weken volgt een evaluatie |

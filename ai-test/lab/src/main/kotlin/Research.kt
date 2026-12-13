@@ -83,7 +83,9 @@ private const val planPrompt="""Bepaal vervolgstappen voor lokaal archiefonderzo
 private const val articlePrompt="""Schrijf voor de Historische Kring Heemskerk een toegankelijk, rijk gedocumenteerd historisch artikel met een direct antwoord en 7 tot 10 samenhangende alinea's. Richt op 1000 tot 1200 woorden mits verantwoord. Gebruik ## voor tussenkoppen. Bespreek de belangrijkste lokale details uit zoveel mogelijk relevante bronnen, concrete personen, plaatsen, huisnummers, chronologie, minder bekende feiten en tegenstrijdigheden. Controleer of jaartallen logisch zijn. Onderscheid winkels, eigenaren en gefotografeerde personen van aantoonbare bewoners. Een naamgenoot is geen bewijs. Laat de vraag de opbouw bepalen. De verkenning geeft alleen suggesties. Elke feitelijke zin moet te herleiden zijn tot de stukken en eindigt met een of meer bronverwijzingen zoals [1][2], gebruik uitsluitend nr. Geen technische beschouwingen. Kies 4 tot 6 verschillende relevante foto's uit collectie beeldbank bij de juiste passage als die er zijn. Schrijf per foto op een aparte regel Foto [nr] zonder bijschrift."""
 private const val auditPrompt="""Controleer het concept als Nederlandse archiefredacteur tegen de aangehaalde stukken. Een bronnummer is nr. Zoek concrete fouten bij jaartallen, strijdige bronnen, personen, locaties, woonadressen, verkeerd aangehaalde nummers en niet-passende fotobijschriften. Losse regels Foto 15 of Foto [15] zijn geldige plaatsaanduidingen die de website automatisch met afbeelding en bijschrift vervangt. Meld hun notatie nooit als fout. Foto’s zelf zijn niet geleverd, controleer alleen de koppeling met de beschrijving. Geef alleen JSON {"bevindingen":[{"tekst":"letterlijke korte passage","reden":"specifiek probleem met verwijzing [nr]","advies":"concrete correctie of schrappen"}]}. Maximaal acht sterkste problemen, lege lijst indien geen. Geen conclusies over informatie die buiten de stukken valt."""
 
-internal class Research(private val archive:Archive,private val run:Run,private val publish:(Run)->Unit, private val prior:EarlierArticle?=null) {
+internal class Research(private val archive:Archive,private val run:Run,private val publish:(Run)->Unit, private val prior:EarlierArticle?=null,
+                        private val followUp:FollowUp?=null) {
+    private val question get()=run.resolvedQuestion ?: run.question
     private val mode=researchModes.getValue(run.method)
     private val start=System.nanoTime()
     private fun now()=TimeUnit.NANOSECONDS.toMillis(System.nanoTime()-start)
@@ -151,7 +153,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
         repeat(run.modelSet.plans) { j ->
             if(fresh.isEmpty()) return
             val cards=pack(fresh.take(36),900).map { it.copy(beschrijving=it.beschrijving.take(380)) }
-            val input=mutableMapOf<String,Any>("vraag" to run.question,"gezocht" to terms,"eerder" to topics,"stukken" to cards)
+            val input=mutableMapOf<String,Any>("vraag" to question,"gezocht" to terms,"eerder" to topics,"stukken" to cards)
             val extra=if(prior==null) "" else {
                 input["eersteArtikel"]=prior.draft
                 input["openPunten"]=prior.issues
@@ -207,7 +209,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
         }
         try {
             val text=call("Onderzoeker $worker",run.modelSet.researcher,factPrompt,
-                mapOf("vraag" to run.question,"stukken" to batch),5200,stream::feed)
+                mapOf("vraag" to question,"stukken" to batch),5200,stream::feed)
             stream.finish(text)
         } catch(e:Exception) {
             change { run.warnings.add("Onderzoeker $worker is onderbroken. Alleen reeds ontvangen vondsten met bewijs tellen mee.") }
@@ -260,7 +262,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
         }
         val photos=docs.filter { it.collectie=="beeldbank" }.sortedByDescending { d -> run.facts.any { it.number==d.nr } }
             .take(40).map { it.copy(beschrijving=it.beschrijving.take(400),tekst="") }
-        val input=mutableMapOf<String,Any>("vraag" to run.question,"vondsten" to facts,"fotos" to photos)
+        val input=mutableMapOf<String,Any>("vraag" to question,"vondsten" to facts,"fotos" to photos)
         val prompt=if(prior==null)articlePrompt+factWriter else {
             input["eersteArtikel"]=prior.draft
             input["openPunten"]=prior.issues
@@ -289,7 +291,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
             for(n in photos) if(lookup[n]?.collectie!="beeldbank") run.warnings.add("Foto $n verwijst niet naar een beeldbankstuk.")
         }
         val evidence=docs.filter { it.nr in cited || it.nr in photos }
-        val checks=mutableMapOf<String,Any>("vraag" to run.question,"concept" to run.article,"bronnen" to evidence)
+        val checks=mutableMapOf<String,Any>("vraag" to question,"concept" to run.article,"bronnen" to evidence)
         var instructions=auditPrompt+correctionPrompt
         if(mode==ResearchMode.PARALLEL) {
             // An uncited passage is not necessarily a fabrication. Include unused evidence too.
@@ -300,12 +302,17 @@ internal class Research(private val archive:Archive,private val run:Run,private 
             instructions+=" Controleer ook overigePassages bij een bewering zonder verwijzing. Noem bij een ontbrekende verwijzing het bijpassende nummer als dat bestaat. Ontbrekend bewijs is geen bewijs van onjuistheid."
         }
         change { run.reviewSources=evidence.size }
+        if(run.visitor) instructions+=suggestionPrompt
         val raw=call("Broncontrole",run.modelSet.audit,instructions,checks,8500)
-        val results=runCatching { json(raw).path("bevindingen") }.getOrNull()
+        val review=runCatching { json(raw) }.getOrNull()
+        val results=review?.path("bevindingen")
         check(results!=null && results.isArray) { "Artikel klaar, maar de controle kon niet worden gelezen." }
         val items=results.take(8)
         val findings=items.map { Finding(it.path("tekst").asText(""),it.path("reden").asText(""),it.path("advies").asText("")) }
-        change { run.findings=findings }
+        change {
+            run.findings=findings
+            if(run.visitor) run.suggestions=suggestedQuestions(review)
+        }
         val original=run.article
         val candidates=proposals(original,items,lookup)
         if(candidates.isEmpty()) return
@@ -332,7 +339,13 @@ internal class Research(private val archive:Archive,private val run:Run,private 
 
     fun execute() {
         try {
-            terms.addAll(Literal.terms(run.question){""}.filterNot { it in setOf("gebeurde","weten","") })
+            if(followUp!=null) {
+                val resolved=call("Vervolgvraag begrijpen",run.quickModel,resolvePrompt,
+                    followUp.context + ("vervolgvraag" to run.question),1000).trim()
+                check(resolved.length in 2..600) { "Vervolgvraag kon niet worden verwerkt." }
+                change { run.resolvedQuestion=resolved }
+            }
+            terms.addAll(Literal.terms(question){""}.filterNot { it in setOf("gebeurde","weten","") })
             if("oorlog" in terms) terms.addAll(listOf("tweede wereldoorlog","bezetting","bevrijding","hongerwinter"))
             val first=if(terms.isEmpty()) emptyList() else search(terms.toList())
             if(first.isEmpty()) {
@@ -355,7 +368,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
                         val brief=if(run.visitor) "Geef precies één korte Nederlandse zin van maximaal 22 woorden die de vraag direct beantwoordt. Kies één concreet kernfeit. Geen opsomming, kop, inleiding of aankondiging."
                             else "Geef direct twee korte Nederlandse zinnen met de kern van het antwoord."
                         call("Kort antwoord",run.quickModel,"$brief Alleen feiten uit de stukken, met echte bronnummers [1].",
-                            mapOf("vraag" to run.question,"stukken" to shortDocs),2000)
+                            mapOf("vraag" to question,"stukken" to shortDocs),2000)
                         change { run.quickReady=now() }
                     } catch(e:Exception) {
                         change { run.warnings.add("Kort antwoord niet voltooid. Het artikel wordt onafhankelijk gemaakt.") }
@@ -367,7 +380,7 @@ internal class Research(private val archive:Archive,private val run:Run,private 
                     val articleSources=sources(docs)
                     change { run.sources=articleSources; run.selectionReady=true }
                     val extra=if(mode==ResearchMode.FOCUSED) " Let op verwisseling van plaatsen en het verschil tussen een plan en een gebeurtenis. Controleer jaartallen en koppel foto's alleen aan passende passages." else ""
-                    call("Artikel",run.writer,articlePrompt+extra,mapOf("vraag" to run.question,"verkenning" to topics,"stukken" to docs),
+                    call("Artikel",run.writer,articlePrompt+extra,mapOf("vraag" to question,"verkenning" to topics,"stukken" to docs),
                         if(mode==ResearchMode.FOCUSED)19000 else 26000)
                     docs
                 }

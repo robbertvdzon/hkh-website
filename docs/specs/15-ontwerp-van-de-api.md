@@ -82,6 +82,15 @@ geen aparte container en dus ook geen API tussen de server en de AI. De Interne 
 klein: alleen de bijwerker gebruikt haar nog, om logregels te melden. Hoe een vraag in stappen
 loopt, staat op de pagina van de API bij Techniek, onder "Hoe het werkt".
 
+### Doorvragen binnen een gesprek
+
+De Publieke API en de Account-API gebruiken dezelfde velden. Bij een vervolgvraag stuurt de
+site met `POST …/conversations/{id}/questions` de tekst, `requestId` en `followUpTo` mee.
+Dat laatste is het nummer van het gekozen antwoord of de verdieping binnen dit gesprek.
+De server haalt de tekst zelf op, controleert de leesrechten en bewaart de koppeling.
+De suggesties staan in `answer.suggestions` of `deepening.suggestions`. De knop voor een
+verdieping gebruikt apart `POST …/questions/{question}/deepening` en een eigen teller.
+
 ## Wat ten opzichte van het proefmodel is weggelaten
 
 | Weggelaten | Waarom |
