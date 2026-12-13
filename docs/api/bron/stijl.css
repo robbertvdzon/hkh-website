@@ -104,3 +104,7 @@ details.tech li{margin:0 0 6px}
 h4.tt{margin:20px 0 6px;font-size:15px}
 .body>.box{margin-bottom:16px}
 @media (max-width:980px){.how{grid-template-columns:1fr}}
+header .top{display:flex;gap:4px;font-size:14px}
+header .top a{color:#fff;text-decoration:none;padding:5px 10px;border-radius:5px;opacity:.85;white-space:nowrap}
+header .top a:hover{background:rgba(255,255,255,.14);opacity:1}
+header .top a.on{background:rgba(255,255,255,.2);opacity:1;font-weight:600}

@@ -111,12 +111,16 @@ details.tech li{margin:0 0 6px}
 h4.tt{margin:20px 0 6px;font-size:15px}
 .body>.box{margin-bottom:16px}
 @media (max-width:980px){.how{grid-template-columns:1fr}}
+header .top{display:flex;gap:4px;font-size:14px}
+header .top a{color:#fff;text-decoration:none;padding:5px 10px;border-radius:5px;opacity:.85;white-space:nowrap}
+header .top a:hover{background:rgba(255,255,255,.14);opacity:1}
+header .top a.on{background:rgba(255,255,255,.2);opacity:1;font-weight:600}
 </style>
 </head>
 <body>
 <header>
   <h1>HKH · ontwerp van de API</h1>
-  <span class="note">Ontwerp: er is nog niets gebouwd. Alle voorbeelden zijn verzonnen.</span>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a class="on" href="index.html">API</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup van de site</a></span>
   <input id="q" type="search" placeholder="Zoek een adres of een woord…" aria-label="Zoeken in de API">
 </header>
 <div class="wrap">
@@ -1311,10 +1315,10 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
     { m: 'GET', p: '/ai', stats: true, t: 'De inlog van het abonnement, het gebruik, wat er nu loopt',
       f: ['Voor het scherm Zoeken met AI: werkt het, hoeveel van de limiet is gebruikt, en wat er nu loopt.', 'Is de inlog van het abonnement verlopen, dan moet iemand op de server opnieuw inloggen. Dat kan niet via de API: de inlog is een geheim.'],
       tech: ['Vraagt de container van de AI van deze omgeving of de inlog werkt en hoeveel van de limiet is gebruikt (`GET /v1/status` van `hkh-ai`).', 'De tellingen van vandaag komen uit `questions`.'],
-      res: { login: { valid: true, expiresAt: '2027-10-10T00:00:00+02:00' }, usage: { weekPercent: 82, resetsAt: '2027-03-15T00:00:00+01:00' }, running: 1, queued: 0, today: { questions: 17, failed: 1, averageSeconds: 48 }, enabledForVisitors: true },
+      res: { login: { valid: true, expiresAt: '2027-10-10T00:00:00+02:00' }, usage: { weekPercent: 82, resetsAt: '2027-03-15T00:00:00+01:00' }, running: 1, queued: 0, today: { questions: 17, failed: 1, averageSeconds: 48, costUsd: 4.10 }, month: { costUsd: 61.40 }, enabledForVisitors: true },
       resF: { login: 'de inlog van het abonnement in de container van de AI', 'login.valid': '`false` als de inlog niet meer werkt', 'login.expiresAt': 'tot wanneer de inlog geldig is',
               usage: 'het gebruik van het abonnement, over alles wat de HKH ermee doet', 'usage.weekPercent': 'hoeveel procent van de weeklimiet is gebruikt', 'usage.resetsAt': 'wanneer de teller weer op nul gaat',
-              running: 'het aantal vragen dat nu loopt, in deze omgeving', queued: 'het aantal vragen dat wacht', today: 'de tellingen van vandaag', 'today.questions': 'het aantal gestelde vragen', 'today.failed': 'hoeveel daarvan mislukten', 'today.averageSeconds': 'hoe lang een vraag gemiddeld duurde',
+              running: 'het aantal vragen dat nu loopt, in deze omgeving', queued: 'het aantal vragen dat wacht', today: 'de tellingen van vandaag', 'today.questions': 'het aantal gestelde vragen', 'today.failed': 'hoeveel daarvan mislukten', 'today.averageSeconds': 'hoe lang een vraag gemiddeld duurde', 'today.costUsd': 'wat de AI vandaag in deze omgeving heeft verbruikt, tegen de losse prijs per token, in dollars', month: 'de tellingen van deze kalendermaand', 'month.costUsd': 'hetzelfde bedrag over deze maand; te vergelijken met de prijs van het abonnement',
               enabledForVisitors: 'of de vraagbaak aan staat voor bezoekers' }, codes: std },
     { m: 'GET', p: '/ai/queue-history', stats: true, t: 'Hoe druk het was: de wachtrij over een periode',
       f: ['Laat per uur of per dag zien hoeveel vragen er waren, hoeveel er tegelijk liepen, hoe lang de wachtrij was en hoe lang mensen moesten wachten. Om te beslissen of er meer vragen tegelijk moeten mogen.', 'Zonder periode: de afgelopen zeven dagen, per uur.'],
@@ -1323,19 +1327,30 @@ APIS.push({ id: 'technical', name: 'Techniek', base: '/v1/technical', color: 'a'
       res: { concurrentNow: 10, items: [{ from: '2027-03-12T11:00:00+01:00', questions: 14, maxRunning: 10, maxQueued: 3, averageWaitSeconds: 12, maxWaitSeconds: 95 }] },
       resF: { concurrentNow: 'hoeveel vragen er nu tegelijk mogen lopen', 'items[].from': 'het begin van het uur of de dag', 'items[].questions': 'het aantal gestelde vragen', 'items[].maxRunning': 'het grootste aantal dat tegelijk liep', 'items[].maxQueued': 'de langste wachtrij',
               'items[].averageWaitSeconds': 'hoe lang een vraag gemiddeld wachtte voordat ze begon', 'items[].maxWaitSeconds': 'de langste wachttijd' }, codes: std },
+    { m: 'GET', p: '/ai/costs', stats: true, t: 'Wat de AI kost: het verbruik over een periode',
+      f: ['Laat per dag of per maand zien wat de AI heeft verbruikt, gesplitst naar soort werk: vragen van bezoekers, samenvattingen van nieuwe stukken en proefvragen.',
+          'De HKH betaalt een vast bedrag voor het abonnement. Het bedrag hier is wat hetzelfde werk zou hebben gekost tegen de losse prijs per token, in dollars. Het is dus een maat voor het verbruik, geen rekening. Ligt het ruim boven de prijs van het abonnement, dan is het abonnement de goede keuze; ligt het er ver onder, dan is betalen per vraag het overwegen waard.',
+          'Zonder periode: de afgelopen dertig dagen, per dag. Test en productie tellen elk hun eigen verbruik.'],
+      tech: ['Telt op uit `ai_usage`. Daar staat per opdracht wat `hkh-ai` na afloop heeft gemeld.', 'Opdrachten die mislukten of zijn afgebroken, tellen mee: die hebben ook verbruikt.'],
+      q: [...period, { name: 'per', desc: '`day` (standaard) of `month`' }],
+      res: { total: { runs: 412, inputTokens: 16900000, outputTokens: 760000, costUsd: 61.40 }, items: [{ from: '2027-03-12', questions: { runs: 17, costUsd: 4.10 }, summaries: { runs: 3, costUsd: 0.85 }, benchmarks: { runs: 0, costUsd: 0 }, averageQuestionUsd: 0.24, maxQuestionUsd: 0.92 }] },
+      resF: { total: 'de som over de hele periode', 'total.runs': 'het aantal opdrachten', 'total.inputTokens': 'het aantal tokens naar het model', 'total.outputTokens': 'het aantal tokens dat het model schreef', 'total.costUsd': 'het bedrag tegen de losse prijs, in dollars',
+              'items[].from': 'de dag, of de eerste dag van de maand', 'items[].questions': 'de vragen van bezoekers', 'items[].summaries': 'de samenvattingen van nieuwe lange stukken', 'items[].benchmarks': 'de proefvragen', 'questions.runs': 'het aantal opdrachten van die soort', 'questions.costUsd': 'het bedrag voor die soort',
+              'summaries.runs': 'het aantal opdrachten van die soort', 'summaries.costUsd': 'het bedrag voor die soort', 'benchmarks.runs': 'het aantal opdrachten van die soort', 'benchmarks.costUsd': 'het bedrag voor die soort',
+              'items[].averageQuestionUsd': 'wat een vraag van een bezoeker gemiddeld kostte', 'items[].maxQuestionUsd': 'de duurste vraag' }, codes: std },
     { m: 'GET', p: '/ai/settings', t: 'De instellingen', types: ['aiSettings'],
       f: ['De instellingen zoals ze nu gelden in deze omgeving.'], tech: ['Leest de ene rij uit `ai_settings`.'], res: aiSettings, codes: std },
     { m: 'PUT', p: '/ai/settings', t: 'De instellingen wijzigen', types: ['aiSettings'],
       f: ['Vervangt alle instellingen. Ze gelden voor de volgende vraag; een vraag die loopt, maakt het af met de oude.', 'Met `enabledForVisitors` = `false` gaat de vraagbaak dicht voor bezoekers, bijvoorbeeld als de limiet van het abonnement bijna op is.'],
-      tech: ['Werkt de rij in `ai_settings` bij.', 'Controleert de grenzen: ten hoogste 4 vragen tegelijk, 30 tot 600 seconden per vraag.', 'De regel voor Heemskring gaat als opdracht mee naar de AI, en wordt daarnaast door de server afgedwongen bij wat de AI te lezen krijgt (zie de Interne API).', logRule],
+      tech: ['Werkt de rij in `ai_settings` bij.', 'Controleert de grenzen: 1 tot 30 vragen tegelijk, 60 tot 1800 seconden per vraag.', 'De regel voor Heemskring gaat als opdracht mee naar de AI, en wordt daarnaast door de server afgedwongen bij wat de AI te lezen krijgt (zie de Interne API).', logRule],
       body: aiSettings, res: aiSettings, codes: [C.ok, C.invalid, C.unauth, C.forbidden] },
     { m: 'GET', p: '/ai/questions', t: 'Gestelde vragen, met duur en afloop', stats: true,
       f: ['Om te zien of de vraagbaak goed werkt: wat wordt er gevraagd, hoe lang duurt het, wat mislukt er. De nieuwste eerst, dertig per bladzijde.', 'Zonder wie de vraag stelde, en zonder het antwoord. Wel staat erbij of de vraag van een medewerker kwam. De vragen blijven bewaard, zonder einddatum.'],
       tech: ['Leest `questions`. De vingerafdruk van het internetadres en de eigenaar van het gesprek worden niet teruggegeven.', 'Een vraag zonder naam of adres is geen persoonsgegeven, en mag dus blijven. Er is één uitzondering: verwijdert iemand zijn gesprek of zijn account, dan gaat de tekst van zijn vragen ook hier weg en blijft alleen de telling over. Dat volgt uit het recht om gegevens te laten wissen.'],
       q: [{ name: 'status', desc: 'alleen `answered`, `cancelled` of `failed`' }, ...period, page2],
-      res: list({ id: 'qst_2', askedAt: '2027-03-12T11:02:10+01:00', text: 'Wanneer is de veiling opgericht?', status: 'answered', seconds: 31, waitSeconds: 0, sources: 4, notPublicSources: 0, staff: false, error: null }),
+      res: list({ id: 'qst_2', askedAt: '2027-03-12T11:02:10+01:00', text: 'Wanneer is de veiling opgericht?', status: 'answered', seconds: 31, waitSeconds: 0, sources: 4, notPublicSources: 0, staff: false, costUsd: 0.31, error: null }),
       resF: { 'items[].staff': '`true` als de vraag van een medewerker kwam; de AI mocht dan ook Heemskring gebruiken die nog niet vrij is',  'items[].id': 'het nummer van de vraag', 'items[].askedAt': 'wanneer de vraag is gesteld', 'items[].text': 'de vraag', 'items[].status': '`answered`, `cancelled` of `failed`', 'items[].seconds': 'hoe lang de AI ermee bezig was',
-              'items[].waitSeconds': 'hoe lang de vraag in de wachtrij stond', 'items[].sources': 'het aantal bronnen bij het antwoord', 'items[].notPublicSources': 'hoeveel daarvan niet openbaar zijn' }, codes: std },
+              'items[].waitSeconds': 'hoe lang de vraag in de wachtrij stond', 'items[].sources': 'het aantal bronnen bij het antwoord', 'items[].notPublicSources': 'hoeveel daarvan niet openbaar zijn', 'items[].costUsd': 'wat deze vraag heeft verbruikt, tegen de losse prijs per token, in dollars; `null` als dat nog niet is gemeld' }, codes: std },
     { m: 'DELETE', p: '/ai/shared-answers/{code}', t: 'Een gedeeld antwoord intrekken', pp: { code: 'shareCode' }, status: 204,
       f: ['Voor als iemand een antwoord deelt dat niet onder de naam van de HKH rond hoort te gaan. De link werkt daarna niet meer. Het antwoord zelf blijft bij de eigenaar staan.', 'De code staat in de link waarover de klacht gaat.'],
       tech: ['Verwijdert de rij uit `answer_shares`.', logRule], codes: [C.none, C.unauth, C.forbidden, [404, 'de code is onbekend']] },
@@ -1651,6 +1666,13 @@ APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
       body: { reason: 'limit_reached', detail: 'weeklimiet bereikt; herstelt op 15 maart' }, opt: ['detail'],
       bodyF: { reason: '`limit_reached` (de limiet van het abonnement), `login_expired` (de inlog werkt niet meer) of `error` (iets anders)', detail: 'de technische melding, voor het logboek' },
       codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is al afgesloten'], C.notfound] }
+    ,{ m: 'POST', p: '/ai/usage', t: 'Melden wat een opdracht heeft verbruikt', status: 204,
+      f: ['Na elke opdracht meldt `hkh-ai` wat ze heeft verbruikt: de tokens, het bedrag tegen de losse prijs, de duur en het geheugen. Ook bij een opdracht die is mislukt of afgebroken; die heeft ook verbruikt.', 'Hiermee toont het technische beheer wat de AI kost: per vraag, per dag en per soort werk.'],
+      tech: ['Schrijft een rij in `ai_usage`. Bij een vraag staat het nummer van de vraag erbij; bij een samenvatting het stuk.', 'Nog een keer dezelfde opdracht melden vervangt de eerdere rij.', 'Het bedrag wordt opgeslagen zoals het is gemeld. De server rekent zelf niets uit met prijzen.'],
+      body: { runId: 'run_41', kind: 'question', questionId: 'qst_2', item: null, outcome: 'answered', seconds: 48, memoryMb: 420, model: 'large', inputTokens: 41200, outputTokens: 1850, costUsd: 0.31 }, opt: ['questionId', 'item'],
+      bodyF: { runId: 'het nummer van de opdracht bij `hkh-ai`', kind: '`question` of `summary`', questionId: 'bij `question`: het nummer van de vraag', item: 'bij `summary`: het stuk, met `collection` en `number`', outcome: '`answered`, `failed` of `none`', seconds: 'hoe lang de opdracht liep', memoryMb: 'het hoogste geheugen van het programma, in MB',
+               model: 'het model dat is gebruikt', inputTokens: 'het aantal tokens naar het model', outputTokens: 'het aantal tokens dat het model schreef', costUsd: 'het bedrag tegen de losse prijs per token, in dollars' },
+      codes: [C.none, C.unauth, C.invalid] }
   ] }, { title: 'Logregels', eps: [
     { m: 'POST', p: '/log-events', t: 'Gebeurtenissen melden voor het logboek', status: 204,
       f: ['De AI en de bijwerker hebben geen eigen database. Wat zij te melden hebben, sturen ze hierheen, zodat alles in één logboek staat dat het technische beheer kan lezen.', 'De bijwerker geeft langs deze weg ook door wat Windows meldt, zoals een herstart na updates.'],
@@ -1662,12 +1684,14 @@ APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
 
 // De API van het programma hkh-ai: de container om de AI heen. Een ander programma dan hkh-server.
 const aiRun = { id: 'run_41', kind: 'question', questionId: 'qst_2', item: null, status: 'running', startedAt: '2027-03-12T11:02:11+01:00', finishedAt: null,
-  seconds: 14, steps: 3, memoryMb: 310, outcome: null, error: null };
+  seconds: 14, steps: 3, memoryMb: 310, outcome: null, error: null, usage: null };
 const aiRunF = {
   id: 'het nummer van de opdracht; hkh-ai deelt het uit', kind: '`question` (een vraag van een bezoeker of een proefvraag) of `summary` (een samenvatting met trefwoorden van één stuk)',
   questionId: 'bij `question`: het nummer van de vraag in `hkh-server`; anders `null`', item: 'bij `summary`: het stuk; anders `null`', 'item.collection': 'de collectie van het stuk', 'item.number': 'het nummer van het stuk',
   status: '`running`, `done` (Claude Code is klaar), `stopped` (afgebroken op verzoek) of `failed`', seconds: 'hoe lang de opdracht loopt of heeft gelopen', steps: 'hoe vaak de AI tot nu toe een gereedschap heeft gebruikt: zoeken, lezen of melden',
   memoryMb: 'hoeveel geheugen het programma van deze opdracht nu gebruikt, in MB; na afloop het hoogste dat is gemeten',
+  usage: 'na afloop: wat de opdracht heeft verbruikt; `null` zolang ze loopt', 'usage.model': 'het model dat is gebruikt', 'usage.inputTokens': 'het aantal tokens dat naar het model ging: de opdracht, de vraag en wat de AI heeft gelezen', 'usage.outputTokens': 'het aantal tokens dat het model schreef',
+  'usage.costUsd': 'wat deze opdracht zou hebben gekost tegen de losse prijs per token, in dollars, zoals Claude Code het zelf uitrekent. Op het abonnement wordt dit bedrag niet in rekening gebracht',
   outcome: 'na afloop: `answered` (het antwoord of de samenvatting is ingeleverd bij `hkh-server`), `failed` (gemeld als mislukt) of `none` (gestopt zonder iets in te leveren); `null` zolang de opdracht loopt'
 };
 
@@ -1705,6 +1729,11 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
       '`hkh-ai` heeft geen database en schrijft niets op schijf. Het weet alleen wat er nu loopt, en onthoudt een uur lang hoe de laatste opdrachten zijn afgelopen. De vragen, de antwoorden en de wachtrij staan in `hkh-server`.',
       'Hoeveel opdrachten er tegelijk mogen lopen, bepaalt `hkh-server` met de instelling van de beheerder (standaard 10). `hkh-ai` heeft daarnaast een eigen vaste bovengrens (30), als vangnet voor het geheugen. Komt er een opdracht bij terwijl die grens is bereikt, dan weigert `hkh-ai` hem met 429 en blijft de vraag in de wachtrij van `hkh-server` staan.',
       'Per opdracht meet `hkh-ai` het geheugen van het programma. Daarmee is te zien wat een vraag kost, en dat is de meting die nodig is om te bepalen hoeveel er tegelijk kunnen.'
+    ] },
+    { h: 'Wat een opdracht kost', p: [
+      'De HKH betaalt een vast bedrag per maand voor het abonnement; een vraag kost dus geen geld per stuk. Wat een vraag wel verbruikt, is een deel van de limiet van het abonnement.',
+      'Om dat verbruik zichtbaar te maken, meldt Claude Code na elke opdracht hoeveel tokens er zijn gebruikt en wat dat tegen de losse prijs per token zou hebben gekost. `hkh-ai` stuurt dat door naar `hkh-server` (`POST /v1/internal/ai/usage`), samen met de duur en het geheugen.',
+      'Dat bedrag is een maat, geen rekening. Het laat zien welke vragen duur zijn, wat de samenvattingen van een nacht kosten, en of het abonnement goedkoper is dan betalen per vraag.'
     ] },
     { h: 'De inlog van het abonnement', p: [
       'Claude Code werkt op het abonnement van de HKH. De inlog is een code die één keer op een andere computer wordt gemaakt en als geheime instelling aan de container wordt gegeven. In de container hoeft niemand in te loggen, en er is geen adres om de code te lezen of te wijzigen.',
@@ -1754,6 +1783,7 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
              'De gereedschappen draaien in `hkh-ai` zelf. Elk gereedschap doet één aanroep van de Interne API, met de sleutel van `hkh-ai` en het nummer van de vraag uit deze opdracht.',
              'De vaste tekst voor deze soort opdracht wordt aangevuld met de instellingen. De vraag en het gesprek gaan apart mee, gemerkt als gegevens.',
              'Houdt per opdracht bij: de begintijd, het aantal keren dat een gereedschap is gebruikt, en het geheugen van het programma (elke vijf seconden gemeten).',
+             'Na afloop leest `hkh-ai` uit wat Claude Code als laatste meldt: het model, de tokens en het bedrag. Dat gaat, met de duur en het geheugen, naar de Interne API.',
              'Na de tijd uit `maxSeconds` plus dertig seconden stopt `hkh-ai` het programma zelf en meldt de vraag als mislukt bij de Interne API.'],
       body: { kind: 'question', questionId: 'qst_2', question: 'En wie was de eerste voorzitter?', conversation: [{ question: 'Wanneer is de veiling opgericht?', answer: 'De veiling werd opgericht in **1911** …' }], item: null,
               settings: { model: 'large', maxSeconds: 600, shortAnswerFirst: true, unpublishedHeemskring: 'find_only' } },
@@ -1773,7 +1803,7 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
     { m: 'GET', p: '/runs/{id}', t: 'Eén opdracht', pp: { id: 'aiRun' },
       f: ['De stand van één opdracht: loopt ze nog, hoe lang al, en hoe is ze afgelopen.', 'Is `hkh-ai` intussen herstart, dan bestaat de opdracht niet meer en is het antwoord 404. `hkh-server` zet de vraag dan op mislukt.'],
       tech: ['Uit het geheugen van het programma. Een afgelopen opdracht blijft een uur op te vragen.'],
-      res: Object.assign({}, aiRun, { status: 'done', finishedAt: '2027-03-12T11:02:59+01:00', seconds: 48, steps: 9, memoryMb: 420, outcome: 'answered' }), resF: aiRunF,
+      res: Object.assign({}, aiRun, { status: 'done', finishedAt: '2027-03-12T11:02:59+01:00', seconds: 48, steps: 9, memoryMb: 420, outcome: 'answered', usage: { model: 'large', inputTokens: 41200, outputTokens: 1850, costUsd: 0.31 } }), resF: aiRunF,
       codes: [C.ok, C.unauth, [404, 'bestaat niet, of is van voor de laatste herstart']] },
     { m: 'DELETE', p: '/runs/{id}', t: 'Een opdracht stoppen', pp: { id: 'aiRun' }, status: 204,
       f: ['Stopt Claude Code voor deze opdracht. Voor als de bezoeker op “Stoppen” klikt, of als de vraag te lang duurt.', 'De opdracht krijgt de status `stopped`. Er wordt niets meer ingeleverd; `hkh-server` heeft de vraag zelf al afgesloten.'],
@@ -1840,7 +1870,7 @@ const TABLES = [
     ['outbox_mails', 'de e-mails die verstuurd moeten worden of zijn']] },
   { title: 'Archief', rows: [['archive_items', 'elk stuk uit ZCBS: de gegevens, de tekst, de zoekindex, en de kenmerken gepubliceerd en Heemskring (in ZCBS: Medium: Heemskring Magazine)'], ['archive_text_parts', 'de tekst van lange stukken, in delen voor de AI'], ['archive_files', 'van elk gegevensbestand van ZCBS de grootte en de datum, om te zien wat is gewijzigd'],
     ['archive_imports', 'elke keer inlezen, met de voortgang en de uitkomst'], ['archive_settings', 'één rij; op test: of het archief wordt overgenomen van productie of zelf wordt ingelezen, en de grens aan samenvattingen']] },
-  { title: 'Zoeken met AI', rows: [['conversations', 'de gesprekken, met de eigenaar als die er is'], ['questions', 'de vragen, met de status en de voortgang; dit is ook de wachtrij'], ['answers, answer_sources', 'de antwoorden en hun bronnen'], ['answer_shares', 'de gedeelde antwoorden, met hun code'],
+  { title: 'Zoeken met AI', rows: [['conversations', 'de gesprekken, met de eigenaar als die er is'], ['questions', 'de vragen, met de status en de voortgang; dit is ook de wachtrij'], ['answers, answer_sources', 'de antwoorden en hun bronnen'], ['answer_shares', 'de gedeelde antwoorden, met hun code'], ['ai_usage', 'per opdracht aan de AI wat ze heeft verbruikt: tokens, het bedrag tegen de losse prijs, de duur en het geheugen'],
     ['ai_settings', 'de instellingen van de vraagbaak'], ['benchmark_runs', 'de reeksen proefvragen, met de uitkomst per vraag']] },
   { title: 'hkh-workflow', rows: [['workflow_installation', 'wat hkh-workflow het laatst over zichzelf meldde'], ['workflow_runs', 'de doorlopen, met hun stappen'], ['workflow_logins', 'de inlogpogingen'], ['workflow_log_lines', 'de logregels'],
     ['workflow_commands', 'de opdrachten op afstand'], ['workflow_file_requests', 'de verzoeken om bestanden; de bestanden zelf staan in een map op de server']] },

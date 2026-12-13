@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · de nieuwe website: ontwerp</title>
+<style>
+:root{--green:#204934;--ink:#1d2a24;--sub:#5d6b64;--line:#dfe4dc;--bg:#f6f5f0;--sage:#e9efe8}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--green);color:#fff;padding:14px 24px}
+header h1{font:600 20px/1.2 Baskerville,Georgia,serif;margin:0}
+main{max-width:980px;margin:0 auto;padding:34px 24px 70px}
+h2{font:600 32px/1.2 Baskerville,Georgia,serif;color:var(--green);margin:0 0 8px}
+.lead{color:var(--sub);max-width:720px;margin:0 0 26px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+a.card{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+a.card:hover{background:#fafaf6}
+a.card b{display:block;font:600 21px/1.25 Baskerville,Georgia,serif;color:var(--green);margin-bottom:4px}
+a.card span{color:var(--sub);font-size:15px}
+h3{font:600 19px/1.3 Baskerville,Georgia,serif;color:var(--green);margin:40px 0 8px}
+ul{margin:0;padding-left:22px}li{margin:4px 0}a{color:var(--green)}
+</style>
+</head>
+<body>
+<header><h1>HKH · de nieuwe website</h1></header>
+<main>
+  <h2>Het ontwerp</h2>
+  <p class="lead">De nieuwe website van de Historische Kring Heemskerk. Er is nog niets gebouwd; dit is het ontwerp. Alle voorbeelden zijn verzonnen.</p>
+  <div class="cards">
+    <a class="card" href="specs/index.html"><b>Specs</b><span>Het voorstel en het ontwerp, in hoofdstukken: de hosting, de server, het programma, publiceren, zoeken met AI, beveiliging, de modules en de bijlagen.</span></a>
+    <a class="card" href="api/index.html"><b>API</b><span>De zeven API's van hkh-server en de API van hkh-ai: per adres wat het doet, de payload, het antwoord en wat er in de server gebeurt.</span></a>
+    <a class="card" href="ux/beheer.html"><b>Beheer (UX)</b><span>Een klikbaar voorbeeld van het beheerscherm: het functionele en het technische beheer.</span></a>
+    <a class="card" href="mockup-website/index.html"><b>Mockup van de site</b><span>Hoe de site er voor bezoekers uit komt te zien: losse pagina's, zonder werkende knoppen.</span></a>
+  </div>
+  <h3>Verder</h3>
+  <ul>
+    <li><a href="api/besluiten-bij-de-api.md">De besluiten bij de API</a>: wat er is besloten, en wanneer.</li>
+    <li>De schema's voor het bestuur: <a href="presentatie-bestuur/schema-nu.png">de situatie nu</a>, <a href="presentatie-bestuur/schema-voorstel.png">het voorstel</a> en <a href="presentatie-bestuur/schema-nieuw.png">de nieuwe opzet</a>.</li>
+  </ul>
+</main>
+</body>
+</html>

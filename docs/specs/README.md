@@ -11,6 +11,9 @@ deze repository blijft bestaan en blijft draaien, om na te lezen en om mee te ve
 
 ## Inhoud
 
+Dit voorstel is ook als één pagina te lezen: open `index.html` in deze map in een browser. Die
+pagina wordt uit deze bestanden gemaakt met `python3 bouw.py`.
+
 Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunten en het overzicht
 (hoofdstuk 1 en 2). De nummers van de hoofdstukken staan in de bestandsnamen.
 
@@ -24,7 +27,7 @@ Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunt
 | [10. Zoeken met AI](10-zoeken-met-ai.md) | Claude op het abonnement, in een eigen container |
 | [11 tot en met 13. Beveiliging, stappen en open punten](11-13-beveiliging-stappen-open-punten.md) | beveiliging en beheer, de volgorde van het werk, wat nog te beslissen is |
 | [14. Ontwerp van het beheer](14-ontwerp-van-het-beheer.md) | de schermen van het functionele en het technische beheer, met een klikbaar voorbeeld |
-| [15. Ontwerp van de API](15-ontwerp-van-de-api.md) | de zeven API's van `hkh-server`, elk met een eigen aanroeper en eigen regels, en de API van `hkh-ai`; volledig uitgewerkt in [api/index.html](api/index.html), met de nog te nemen besluiten in [api/besluiten-bij-de-api.md](api/besluiten-bij-de-api.md) |
+| [15. Ontwerp van de API](15-ontwerp-van-de-api.md) | de zeven API's van `hkh-server`, elk met een eigen aanroeper en eigen regels, en de API van `hkh-ai`; volledig uitgewerkt in [api/index.html](../api/index.html), met de nog te nemen besluiten in [api/besluiten-bij-de-api.md](../api/besluiten-bij-de-api.md) |
 | [16. De modules en wat er apart wordt uitgerold](16-modules-en-uitrollen.md) | de Maven-modules, de drie images, versies; HTML, sjablonen en JavaScript zonder npm |
 | [Bijlage A. Wat de server moet kunnen](bijlage-a-adressen.md) | inventaris van de REST-adressen van het proefmodel, per groep; geen ontwerp |
 | [Bijlage B. Welke gegevens er zijn](bijlage-b-tabellen.md) | inventaris van de tabellen van het proefmodel; geen ontwerp |
@@ -68,10 +71,10 @@ alles in containers draait, en de bestaande server van de HKH waar hkh-workflow 
 
 ### Wat de browser waar ophaalt
 
-De browser praat met twee plekken. De pagina zelf komt altijd van de hosting, voor de site en voor
-het beheer. De site en het beheer staan elk op een eigen adres. Alleen waar gegevens
-nodig zijn die niet vooraf in een bestand kunnen staan, vraagt het JavaScript van de pagina die op
-bij de API op de Windows-server. Die API is één programma, `hkh-server`, voor de site en voor
+De browser praat met twee plekken. De pagina's van de site komen altijd van de hosting. Alleen waar
+gegevens nodig zijn die niet vooraf in een bestand kunnen staan, vraagt het JavaScript van de pagina
+die op bij de API op de Windows-server. Het beheer komt in zijn geheel van de Windows-server, op
+een eigen adres ([hoofdstuk 3](03-hosting.md)). Die API is één programma, `hkh-server`, voor de site en voor
 het beheer ([hoofdstuk 5](05-hkh-server.md)).
 
 ![Wat de browser waar ophaalt: pagina's, nieuws, agenda en zoeken in de site komen als bestanden van de hosting; inschrijven, archief en zoeken met AI halen hun gegevens bij de API op de Windows-server](afbeeldingen/browser.svg)

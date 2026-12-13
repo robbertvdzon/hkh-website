@@ -153,6 +153,13 @@ APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
       body: { reason: 'limit_reached', detail: 'weeklimiet bereikt; herstelt op 15 maart' }, opt: ['detail'],
       bodyF: { reason: '`limit_reached` (de limiet van het abonnement), `login_expired` (de inlog werkt niet meer) of `error` (iets anders)', detail: 'de technische melding, voor het logboek' },
       codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is al afgesloten'], C.notfound] }
+    ,{ m: 'POST', p: '/ai/usage', t: 'Melden wat een opdracht heeft verbruikt', status: 204,
+      f: ['Na elke opdracht meldt `hkh-ai` wat ze heeft verbruikt: de tokens, het bedrag tegen de losse prijs, de duur en het geheugen. Ook bij een opdracht die is mislukt of afgebroken; die heeft ook verbruikt.', 'Hiermee toont het technische beheer wat de AI kost: per vraag, per dag en per soort werk.'],
+      tech: ['Schrijft een rij in `ai_usage`. Bij een vraag staat het nummer van de vraag erbij; bij een samenvatting het stuk.', 'Nog een keer dezelfde opdracht melden vervangt de eerdere rij.', 'Het bedrag wordt opgeslagen zoals het is gemeld. De server rekent zelf niets uit met prijzen.'],
+      body: { runId: 'run_41', kind: 'question', questionId: 'qst_2', item: null, outcome: 'answered', seconds: 48, memoryMb: 420, model: 'large', inputTokens: 41200, outputTokens: 1850, costUsd: 0.31 }, opt: ['questionId', 'item'],
+      bodyF: { runId: 'het nummer van de opdracht bij `hkh-ai`', kind: '`question` of `summary`', questionId: 'bij `question`: het nummer van de vraag', item: 'bij `summary`: het stuk, met `collection` en `number`', outcome: '`answered`, `failed` of `none`', seconds: 'hoe lang de opdracht liep', memoryMb: 'het hoogste geheugen van het programma, in MB',
+               model: 'het model dat is gebruikt', inputTokens: 'het aantal tokens naar het model', outputTokens: 'het aantal tokens dat het model schreef', costUsd: 'het bedrag tegen de losse prijs per token, in dollars' },
+      codes: [C.none, C.unauth, C.invalid] }
   ] }, { title: 'Logregels', eps: [
     { m: 'POST', p: '/log-events', t: 'Gebeurtenissen melden voor het logboek', status: 204,
       f: ['De AI en de bijwerker hebben geen eigen database. Wat zij te melden hebben, sturen ze hierheen, zodat alles in één logboek staat dat het technische beheer kan lezen.', 'De bijwerker geeft langs deze weg ook door wat Windows meldt, zoals een herstart na updates.'],

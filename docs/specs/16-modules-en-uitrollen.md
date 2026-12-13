@@ -80,7 +80,7 @@ Een klein programma in Kotlin, met Claude Code in dezelfde image. Het doet drie 
 - het meldt de voortgang, breekt af als de server dat vraagt, en vertelt of de inlog van het
   abonnement nog werkt.
 
-De API van dit programma staat volledig beschreven in [api/index.html](api/index.html), onder
+De API van dit programma staat volledig beschreven in [api/index.html](../api/index.html), onder
 "Ander programma": hoe het werkt, en per adres de functionele en de technische uitleg.
 
 Het is een eigen image omdat het los van `hkh-server` moet kunnen worden bijgewerkt: Claude Code

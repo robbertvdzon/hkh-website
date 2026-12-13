@@ -7,7 +7,7 @@ Het ontwerp is nieuw opgezet. De onderdelen komen uit wat het proefmodel kan, ma
 navigatie en de werkwijze zijn opnieuw bedacht. Het is een klikbaar voorbeeld, geen werkend
 beheer: alle gegevens zijn verzonnen en de knoppen doen niets.
 
-**Openen:** [ux/beheer.html](ux/beheer.html) in een browser. Links staat het menu; bovenaan een
+**Openen:** [ux/beheer.html](../ux/beheer.html) in een browser. Links staat het menu; bovenaan een
 balk waarmee te wisselen is tussen productie en test, en tussen redacteur en technisch beheerder.
 
 ## De opzet
@@ -54,27 +54,27 @@ balk waarmee te wisselen is tussen productie en test, en tussen redacteur en tec
 
 Start:
 
-![Het startscherm van het beheer, met wat er open staat](ux/scherm-start.png)
+![Het startscherm van het beheer, met wat er open staat](../ux/scherm-start.png)
 
 Een activiteit bewerken, met de instellingen voor inschrijven ernaast:
 
-![Het scherm om een activiteit te bewerken](ux/scherm-agenda-bewerken.png)
+![Het scherm om een activiteit te bewerken](../ux/scherm-agenda-bewerken.png)
 
 Publiceren:
 
-![Het scherm Publiceren, met wat klaarstaat](ux/scherm-publiceren.png)
+![Het scherm Publiceren, met wat klaarstaat](../ux/scherm-publiceren.png)
 
 Bijwerken van de containers:
 
-![Het scherm Bijwerken, met per container de versie](ux/scherm-bijwerken.png)
+![Het scherm Bijwerken, met per container de versie](../ux/scherm-bijwerken.png)
 
 De site naar de hosting sturen:
 
-![Het scherm Naar de hosting, met de grote update](ux/scherm-hosting.png)
+![Het scherm Naar de hosting, met de grote update](../ux/scherm-hosting.png)
 
 hkh-workflow volgen:
 
-![Het scherm hkh-workflow, met de doorlopen](ux/scherm-workflow.png)
+![Het scherm hkh-workflow, met de doorlopen](../ux/scherm-workflow.png)
 
 ## Wat nog niet is uitgewerkt
 

@@ -62,6 +62,23 @@ Dit wordt eerst geprobeerd op een willekeurige Windows-computer ([hoofdstuk 4](0
   en trefwoorden van nieuwe lange stukken. Test neemt ze over en maakt ze niet opnieuw, tenzij de
   beheerder test omzet om juist dat te proberen ([hoofdstuk 5](05-hkh-server.md)).
 
+## Wat de AI kost
+
+De HKH betaalt een vast bedrag per maand voor het abonnement. Een vraag kost dus geen geld per
+stuk; ze verbruikt een deel van de limiet van het abonnement.
+
+Om dat verbruik te kunnen zien, meldt `hkh-ai` na elke opdracht hoeveel tokens er zijn gebruikt en
+wat dat tegen de losse prijs per token zou hebben gekost. Het technische beheer toont dat, ook voor
+wie alleen het recht Statistieken heeft:
+
+- per vraag, in de lijst van gestelde vragen;
+- per dag en per maand, gesplitst naar vragen van bezoekers, samenvattingen van nieuwe stukken en
+  proefvragen;
+- het totaal van deze maand, om naast de prijs van het abonnement te leggen.
+
+Het bedrag is een maat voor het verbruik, geen rekening. Het laat zien welke vragen duur zijn, wat
+de samenvattingen van een nacht kosten, en of het abonnement goedkoper is dan betalen per vraag.
+
 ## Hoeveel vragen tegelijk
 
 Hoeveel vragen de AI tegelijk mag beantwoorden, is een instelling. De beheerder wijzigt haar in het

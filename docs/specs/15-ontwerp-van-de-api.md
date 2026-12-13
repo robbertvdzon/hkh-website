@@ -8,7 +8,7 @@ Het is een ontwerp: er is nog niets van gebouwd.
 
 ## Waar het ontwerp staat
 
-**Openen:** [api/index.html](api/index.html) in een browser. Dat is het ontwerp zelf; dit hoofdstuk
+**Openen:** [api/index.html](../api/index.html) in een browser. Dat is het ontwerp zelf; dit hoofdstuk
 is alleen de inleiding erop. De pagina staat op zichzelf: wie haar leest, hoeft de rest van het
 voorstel er niet bij te hebben.
 
@@ -29,7 +29,7 @@ Wat erin staat:
 - **Alle adressen** op één bladzijde, en een zoekveld.
 
 **Wat nog bevestigd moet worden** staat apart, in
-[api/besluiten-bij-de-api.md](api/besluiten-bij-de-api.md). Om het ontwerp volledig te kunnen
+[api/besluiten-bij-de-api.md](../api/besluiten-bij-de-api.md). Om het ontwerp volledig te kunnen
 uitschrijven, zijn daar keuzes gemaakt die nog niet zijn genomen.
 
 ## De hoofdregel: één API, één soort aanroeper
@@ -45,11 +45,11 @@ precies één soort aanroeper met één regel voor toegang.
 | Publiek | `/v1/public` | de site, voor elke bezoeker | geen inlog | 20 |
 | Account | `/v1/account` | de site, voor een ingelogde bezoeker | inlog; alleen eigen gegevens | 9 |
 | Redactie | `/v1/editorial` | het functionele beheer | inlog als redacteur, met rechten per onderdeel | 44 |
-| Techniek | `/v1/technical` | het technische beheer | inlog als beheerder | 54 |
+| Techniek | `/v1/technical` | het technische beheer | inlog als beheerder | 55 |
 | Workflow | `/v1/workflow` | het programma hkh-workflow | eigen sleutel van het programma | 9 |
-| Intern | `/v1/internal` | de AI en de bijwerker, binnen de server | alleen binnen de server; van buiten niet bereikbaar | 8 |
+| Intern | `/v1/internal` | de AI en de bijwerker, binnen de server | alleen binnen de server; van buiten niet bereikbaar | 9 |
 
-Samen 148 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
+Samen 150 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
 de andere gebruiken.
 
 Wat dit oplevert:
@@ -114,11 +114,11 @@ De pagina is één bestand dat zonder server opent. Ze wordt samengesteld uit de
 Na een wijziging:
 
 ```bash
-node api/bron/controle.js
+node docs/api/bron/controle.js
 ```
 
 ```bash
-python3 api/bouw.py
+python3 docs/api/bouw.py
 ```
 
 De controle meldt wat ontbreekt: een adres zonder uitleg, een veld zonder omschrijving, een

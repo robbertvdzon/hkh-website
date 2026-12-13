@@ -1,11 +1,13 @@
 // De API van het programma hkh-ai: de container om de AI heen. Een ander programma dan hkh-server.
 const aiRun = { id: 'run_41', kind: 'question', questionId: 'qst_2', item: null, status: 'running', startedAt: '2027-03-12T11:02:11+01:00', finishedAt: null,
-  seconds: 14, steps: 3, memoryMb: 310, outcome: null, error: null };
+  seconds: 14, steps: 3, memoryMb: 310, outcome: null, error: null, usage: null };
 const aiRunF = {
   id: 'het nummer van de opdracht; hkh-ai deelt het uit', kind: '`question` (een vraag van een bezoeker of een proefvraag) of `summary` (een samenvatting met trefwoorden van één stuk)',
   questionId: 'bij `question`: het nummer van de vraag in `hkh-server`; anders `null`', item: 'bij `summary`: het stuk; anders `null`', 'item.collection': 'de collectie van het stuk', 'item.number': 'het nummer van het stuk',
   status: '`running`, `done` (Claude Code is klaar), `stopped` (afgebroken op verzoek) of `failed`', seconds: 'hoe lang de opdracht loopt of heeft gelopen', steps: 'hoe vaak de AI tot nu toe een gereedschap heeft gebruikt: zoeken, lezen of melden',
   memoryMb: 'hoeveel geheugen het programma van deze opdracht nu gebruikt, in MB; na afloop het hoogste dat is gemeten',
+  usage: 'na afloop: wat de opdracht heeft verbruikt; `null` zolang ze loopt', 'usage.model': 'het model dat is gebruikt', 'usage.inputTokens': 'het aantal tokens dat naar het model ging: de opdracht, de vraag en wat de AI heeft gelezen', 'usage.outputTokens': 'het aantal tokens dat het model schreef',
+  'usage.costUsd': 'wat deze opdracht zou hebben gekost tegen de losse prijs per token, in dollars, zoals Claude Code het zelf uitrekent. Op het abonnement wordt dit bedrag niet in rekening gebracht',
   outcome: 'na afloop: `answered` (het antwoord of de samenvatting is ingeleverd bij `hkh-server`), `failed` (gemeld als mislukt) of `none` (gestopt zonder iets in te leveren); `null` zolang de opdracht loopt'
 };
 
@@ -43,6 +45,11 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
       '`hkh-ai` heeft geen database en schrijft niets op schijf. Het weet alleen wat er nu loopt, en onthoudt een uur lang hoe de laatste opdrachten zijn afgelopen. De vragen, de antwoorden en de wachtrij staan in `hkh-server`.',
       'Hoeveel opdrachten er tegelijk mogen lopen, bepaalt `hkh-server` met de instelling van de beheerder (standaard 10). `hkh-ai` heeft daarnaast een eigen vaste bovengrens (30), als vangnet voor het geheugen. Komt er een opdracht bij terwijl die grens is bereikt, dan weigert `hkh-ai` hem met 429 en blijft de vraag in de wachtrij van `hkh-server` staan.',
       'Per opdracht meet `hkh-ai` het geheugen van het programma. Daarmee is te zien wat een vraag kost, en dat is de meting die nodig is om te bepalen hoeveel er tegelijk kunnen.'
+    ] },
+    { h: 'Wat een opdracht kost', p: [
+      'De HKH betaalt een vast bedrag per maand voor het abonnement; een vraag kost dus geen geld per stuk. Wat een vraag wel verbruikt, is een deel van de limiet van het abonnement.',
+      'Om dat verbruik zichtbaar te maken, meldt Claude Code na elke opdracht hoeveel tokens er zijn gebruikt en wat dat tegen de losse prijs per token zou hebben gekost. `hkh-ai` stuurt dat door naar `hkh-server` (`POST /v1/internal/ai/usage`), samen met de duur en het geheugen.',
+      'Dat bedrag is een maat, geen rekening. Het laat zien welke vragen duur zijn, wat de samenvattingen van een nacht kosten, en of het abonnement goedkoper is dan betalen per vraag.'
     ] },
     { h: 'De inlog van het abonnement', p: [
       'Claude Code werkt op het abonnement van de HKH. De inlog is een code die één keer op een andere computer wordt gemaakt en als geheime instelling aan de container wordt gegeven. In de container hoeft niemand in te loggen, en er is geen adres om de code te lezen of te wijzigen.',
@@ -92,6 +99,7 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
              'De gereedschappen draaien in `hkh-ai` zelf. Elk gereedschap doet één aanroep van de Interne API, met de sleutel van `hkh-ai` en het nummer van de vraag uit deze opdracht.',
              'De vaste tekst voor deze soort opdracht wordt aangevuld met de instellingen. De vraag en het gesprek gaan apart mee, gemerkt als gegevens.',
              'Houdt per opdracht bij: de begintijd, het aantal keren dat een gereedschap is gebruikt, en het geheugen van het programma (elke vijf seconden gemeten).',
+             'Na afloop leest `hkh-ai` uit wat Claude Code als laatste meldt: het model, de tokens en het bedrag. Dat gaat, met de duur en het geheugen, naar de Interne API.',
              'Na de tijd uit `maxSeconds` plus dertig seconden stopt `hkh-ai` het programma zelf en meldt de vraag als mislukt bij de Interne API.'],
       body: { kind: 'question', questionId: 'qst_2', question: 'En wie was de eerste voorzitter?', conversation: [{ question: 'Wanneer is de veiling opgericht?', answer: 'De veiling werd opgericht in **1911** …' }], item: null,
               settings: { model: 'large', maxSeconds: 600, shortAnswerFirst: true, unpublishedHeemskring: 'find_only' } },
@@ -111,7 +119,7 @@ APIS.push({ id: 'hkhai', name: 'hkh-ai', base: '/v1', color: 'n', program: 'hkh-
     { m: 'GET', p: '/runs/{id}', t: 'Eén opdracht', pp: { id: 'aiRun' },
       f: ['De stand van één opdracht: loopt ze nog, hoe lang al, en hoe is ze afgelopen.', 'Is `hkh-ai` intussen herstart, dan bestaat de opdracht niet meer en is het antwoord 404. `hkh-server` zet de vraag dan op mislukt.'],
       tech: ['Uit het geheugen van het programma. Een afgelopen opdracht blijft een uur op te vragen.'],
-      res: Object.assign({}, aiRun, { status: 'done', finishedAt: '2027-03-12T11:02:59+01:00', seconds: 48, steps: 9, memoryMb: 420, outcome: 'answered' }), resF: aiRunF,
+      res: Object.assign({}, aiRun, { status: 'done', finishedAt: '2027-03-12T11:02:59+01:00', seconds: 48, steps: 9, memoryMb: 420, outcome: 'answered', usage: { model: 'large', inputTokens: 41200, outputTokens: 1850, costUsd: 0.31 } }), resF: aiRunF,
       codes: [C.ok, C.unauth, [404, 'bestaat niet, of is van voor de laatste herstart']] },
     { m: 'DELETE', p: '/runs/{id}', t: 'Een opdracht stoppen', pp: { id: 'aiRun' }, status: 204,
       f: ['Stopt Claude Code voor deze opdracht. Voor als de bezoeker op “Stoppen” klikt, of als de vraag te lang duurt.', 'De opdracht krijgt de status `stopped`. Er wordt niets meer ingeleverd; `hkh-server` heeft de vraag zelf al afgesloten.'],
