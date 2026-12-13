@@ -3,21 +3,21 @@
 De nieuwe website van de Historische Kring Heemskerk: de statische site op de hosting, de
 Kotlin-server `hkh-server` op de eigen Windows-server, en het beheer.
 
-Er is nog niets gebouwd. Het ontwerp staat in de map `docs`. Open
-[docs/index.html](docs/index.html) in een browser; van daaruit is alles te bereiken:
+Er is nog niets gebouwd. Het ontwerp staat in de map `docs` en is in de browser te lezen op
+**[robbertvdzon.github.io/hkh-website](https://robbertvdzon.github.io/hkh-website/)**.
 
-| | Als pagina, in een browser | De bron |
+| | Als pagina | De bron |
 |---|---|---|
-| **Specs** | [docs/specs/index.html](docs/specs/index.html): het voorstel en het ontwerp, in hoofdstukken | [docs/specs](docs/specs/README.md): de hoofdstukken als Markdown |
-| **API** | [docs/api/index.html](docs/api/index.html): de API's van `hkh-server` en van `hkh-ai` | [docs/api/bron](docs/api/bron) |
-| **Beheer (UX)** | [docs/ux/beheer.html](docs/ux/beheer.html): een klikbaar voorbeeld van het beheerscherm | hetzelfde bestand |
-| **Mockup van de site** | [docs/mockup-website/index.html](docs/mockup-website/index.html): losse pagina's zonder werkende knoppen | [docs/mockup-website](docs/mockup-website) |
+| **Specs** | [het voorstel en het ontwerp](https://robbertvdzon.github.io/hkh-website/specs/), in hoofdstukken | [docs/specs](docs/specs/README.md): de hoofdstukken als Markdown |
+| **API** | [de API's van `hkh-server` en van `hkh-ai`](https://robbertvdzon.github.io/hkh-website/api/) | [docs/api/bron](docs/api/bron) |
+| **Beheer (UX)** | [een klikbaar voorbeeld van het beheerscherm](https://robbertvdzon.github.io/hkh-website/ux/beheer.html) | [docs/ux](docs/ux) |
+| **Mockup van de site** | [losse pagina's zonder werkende knoppen](https://robbertvdzon.github.io/hkh-website/mockup-website/) | [docs/mockup-website](docs/mockup-website) |
 
 Verder: [de besluiten bij de API](docs/api/besluiten-bij-de-api.md) en
 [de schema's voor het bestuur](docs/presentatie-bestuur).
 
-GitHub toont een html-bestand als broncode. Om de pagina's te zien: haal de repository binnen en
-open `docs/index.html`. De hoofdstukken zijn op GitHub wel direct te lezen, als Markdown.
+De pagina's worden door GitHub Pages uitgeleverd uit de map `docs` van de tak `main`. Een paar
+minuten na een push staat de nieuwe versie er. Lokaal kan ook: open `docs/index.html`.
 
 ## De pagina's opnieuw maken
 
