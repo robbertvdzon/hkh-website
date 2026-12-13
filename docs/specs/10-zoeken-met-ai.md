@@ -128,11 +128,10 @@ belangrijkste vraag voor de redactie.
 3. **Alleen een aantoonbare fout wordt verbeterd.** De server zoekt de zin letterlijk op, behoudt de
    verwijzingen en controleert het citaat. Een tweede aanroep toetst elk voorstel; alleen wat is
    goedgekeurd, wordt vervangen. Oud, nieuw, reden en bewijs worden bewaard.
-4. **Twijfel blijft zichtbaar**, bij de passage. De lezer kan zelf een fout melden; de redactie
-   leest die meldingen in het beheer.
+4. **Twijfel blijft zichtbaar**, bij de passage.
 
 De controle vangt niet alles: in de proeven bleef een rekenfout in een periode staan na een controle
-zonder meldingen.
+die niets vond.
 
 ## Verdieping
 
@@ -325,7 +324,7 @@ beschikbaar is.
 |---|---|---|
 | afspraken | bestuur en redactie | de budgetten, kalenderdag of 24 uur, het tellen van gasten, beeldrechten, bewaartermijnen en de toegestane aanbieders zijn bevestigd |
 | de server | ontwikkeling | de module, de toets op toegang, de opslag en de twee wachtrijen werken; per vraag liggen het profiel en de reden vast, per aanroep het model, de tokens, de tijd en de kosten |
-| de site | ontwerp en ontwikkeling | voortgang, pauze, herstel na verversen, bronnen, foto's, stoppen, fout melden, pdf en verdieping zijn getest |
+| de site | ontwerp en ontwikkeling | voortgang, pauze, herstel na verversen, bronnen, foto's, stoppen, pdf en verdieping zijn getest |
 | de historische toets | redactie | blind vergeleken met de huidige artikelen, op dekking, bewijs en leesbaarheid apart |
 | acceptatie | technisch beheer | getest met 1, 5, 10, 20 en 30 aanroepen tegelijk; uitval, herstart, dubbele aanvragen, een bereikte grens en een onbeschikbaar gratis model zijn nagespeeld |
 | introductie | HKH | de vraagbaak gaat beheerst aan; de gewone zoekfunctie blijft; na vier weken volgt een evaluatie |
@@ -335,7 +334,7 @@ AI uitzetten zonder het archief af te sluiten.
 
 Na vier weken liggen op tafel: de aantallen per profiel en per dag, het gebruik van de verdieping,
 de redenen van afschalen, de kosten per 100 vragen, de duur van de traagste 5 procent, de
-administratie naast de factuur, en de gemelde fouten met een steekproef van de correcties. Dan pas
+administratie naast de factuur, en een steekproef van de correcties. Dan pas
 wordt beslist over ruimere grenzen of het aanzetten van het profiel voor medewerkers.
 
 Uit te zoeken: welke teksten naar welke aanbieders mogen, hoe lang ze daar worden bewaard en of

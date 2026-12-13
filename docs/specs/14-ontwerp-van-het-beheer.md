@@ -44,7 +44,7 @@ balk waarmee te wisselen is tussen productie en test, en tussen redacteur en tec
 | Bijwerken | per container de versie; bijwerken of terugzetten ([hoofdstuk 4](04-windows-server.md)) |
 | Naar de hosting | de site opnieuw sturen; een grote update met onderhoudsmelding en inplannen ([hoofdstuk 6](06-08-publiceren-en-omgevingen.md)) |
 | Archief | het inlezen uit de bestanden van ZCBS, en de stukken die nog niet gepubliceerd zijn ([hoofdstuk 5](05-hkh-server.md)) |
-| Zoeken met AI | het tegoed bij de aanbieder, het geld per week en per maand, de aantallen per profiel, gestelde vragen met hun kosten, correcties en meldingen van lezers, de profielen en de grenzen ([hoofdstuk 10](10-zoeken-met-ai.md)) |
+| Zoeken met AI | het tegoed bij de aanbieder, het geld per week en per maand, de aantallen per profiel, gestelde vragen met hun kosten, de correcties na de controle, de profielen en de grenzen ([hoofdstuk 10](10-zoeken-met-ai.md)) |
 | hkh-workflow | doorlopen, inlogpogingen, logregels, opdrachten op afstand, bestanden opvragen |
 | Logboek | gebeurtenissen, aanroepen van de server en handelingen in het beheer |
 | Back-up | de laatste back-ups, de kopie buiten het gebouw, terugzetten |
