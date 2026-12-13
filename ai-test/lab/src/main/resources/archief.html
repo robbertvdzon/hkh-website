@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vraag het archief · Historische Kring Heemskerk</title>
+<link rel="stylesheet" href="/archief.css">
+<script defer src="/article.js"></script>
+<script defer src="/archief.js"></script>
+</head>
+<body>
+<header><div class="mast">
+<a href="/archief" class="brand"><img src="/logo.png" alt=""><span>Historische Kring Heemskerk<small>Vereniging voor de geschiedenis van Heemskerk</small></span></a>
+<a href="/archief" id="again" hidden>Nieuwe vraag</a>
+</div></header>
+<main>
+<section id="home">
+<div class="label">Vraag het archief</div>
+<h1>Wat wilt u weten over de geschiedenis van Heemskerk?</h1>
+<p>Stel uw vraag en kijk mee terwijl we het archief doorzoeken. U krijgt eerst een kort antwoord. Daarna verschijnt het artikel met foto’s en bronnen.</p>
+<section id="profiles" hidden>
+
+<fieldset id="choices"><legend>Kies een onderzoeksprofiel</legend></fieldset>
+<small id="day"></small>
+</section>
+<p class="notice" id="busyBudget" hidden></p>
+<form id="search"><input id="question" aria-label="Uw vraag" placeholder="Bijvoorbeeld: Hoe ontstond de Heemskerkse kermis?" required minlength="2" maxlength="600"><button>Stel uw vraag →</button></form>
+<div id="examples">Probeer eens <button>ADO’20</button><button>De oorlog</button><button>De kermis</button><button>Kerklaan</button></div>
+<p id="busy" hidden><a id="follow">Volg het lopende onderzoek →</a></p>
+</section>
+<p id="error" role="alert" hidden></p>
+<section id="result" hidden>
+<div class="label">Uw vraag</div>
+<h1 id="title"></h1>
+<p class="notice" id="profileNotice" hidden></p>
+<p id="return" hidden><a id="original">← Terug naar het eerste artikel</a></p>
+<div id="brief"><strong>In het kort</strong><span id="quick"></span></div>
+<section id="story">
+<h2 id="storyTitle">Uitgebreid artikel</h2>
+<div id="progress"><div id="track" aria-hidden="true"><span>Archief doorzoeken</span><span>Artikel schrijven</span><span>Bronnen controleren</span></div>
+<div role="status" id="state"></div>
+<div id="reviewProgress" hidden><progress aria-label="Broncontrole bezig"></progress><small id="reviewTime"></small></div></div>
+<aside id="discovery" hidden><strong>Uit het archief</strong><div id="fact"></div><button id="pause">Pauzeren</button></aside>
+<div id="article"></div>
+<p id="end" hidden></p>
+</section>
+<section id="depth" hidden>
+<h3>Meer weten?</h3>
+<p id="depthText">We zoeken verder in het archief en laten een krachtiger AI-model een uitgebreider artikel schrijven. De eerste versie blijft beschikbaar.</p>
+<button id="deepen">Verdiep dit onderzoek →</button>
+<small id="allowance" role="status"></small>
+</section>
+<details id="references" hidden><summary id="count"></summary><div id="sources"></div></details>
+</section>
+<footer>Dit onderzoek wordt gemaakt met AI. Controleer belangrijke gegevens in de oorspronkelijke bronnen.</footer>
+</main>
+</body></html>

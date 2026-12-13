@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="nl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoeklab · Historische Kring Heemskerk</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/article.js" defer></script>
+<script src="/app.js" defer></script>
+<header><div class="wrap bar">
+<img src="/logo.png" alt="HKH"><strong>Zoeklab</strong>
+<nav><button id="askTab" aria-pressed="true">Onderzoek</button><button id="reportTab">Rapporten</button><a href="/archief">Bezoekerspagina ↗</a></nav>
+<small id="archive"></small></div></header>
+<main class="wrap">
+<p id="spending"></p>
+<p id="error" role="alert" hidden></p>
+<div id="ask">
+<section class="panel">
+<h1>Wat wilt u weten over Heemskerk?</h1>
+<form id="search">
+<div class="query"><input id="question" aria-label="Archiefvraag" required minlength="2" maxlength="600" placeholder="Stel een vraag aan het archief…" autocomplete="off">
+<button class="primary" id="start">Onderzoek starten →</button></div>
+<div class="examples" id="examples">Probeer</div>
+<div class="options">
+<label>Zoekmethode<select id="method"></select></label>
+<label>Kort antwoord<select id="quickModel"></select></label>
+<label>Uitgebreid artikel<select id="writer"></select></label>
+</div>
+<div class="explain"><span id="hint"></span><small id="extra" hidden>Maximaal twee vervolgzoekacties met Muse Ember. Gemini controleert het concept. Haiku toetst eventuele correcties voor toepassing. Extra modelaanroepen tellen mee in de kosten.</small></div>
+</form>
+</section>
+<div id="live" hidden>
+<section class="panel">
+<div class="row"><a id="visitor" hidden>Bekijk als bezoeker →</a><h2 id="title"></h2><strong id="state" role="status"></strong></div>
+<div id="feed" hidden>
+<div class="row"><h2>Vondsten uit het archief</h2><strong id="workers"></strong></div>
+<div id="spotWrap" hidden>
+<div id="spot"></div>
+<div class="controls"><button type="button" id="prev" aria-label="Vorige vondst">←</button><small id="position"></small><button type="button" id="next" aria-label="Volgende vondst">→</button><button type="button" id="pause">Pauzeren</button></div>
+</div>
+<b id="factStats"></b>
+<small id="rejected"></small>
+<p class="notice">Voorlopige vondsten van Muse Ember. De passage komt voor in de bron. De interpretatie kan onjuist zijn.</p>
+<details id="allFacts" hidden><summary>Alle vondsten met bewijsfragmenten</summary><div id="factList"></div></details>
+</div>
+<div id="writing" hidden><div class="row"><b id="byline"></b><a href="#articleTitle">Naar het artikel ↓</a></div>
+<div id="chapter"></div><div id="tail"></div></div>
+<details id="detailsPanel" open><summary>Stappen en zoekrondes</summary>
+<div id="progress"></div><div id="rounds"></div><p id="terms"></p></details><div id="metrics"></div>
+<div id="workerTimes" hidden>
+<strong>Eindtijden per onderzoeker</strong> <small> · vanaf de start van de vraag</small>
+<div id="workerGrid"></div>
+</div>
+
+</section>
+<div class="layout"><div>
+<section class="panel"><h2>Kort antwoord</h2><div class="answer" id="quick"></div></section>
+<section class="panel" id="checks" hidden><h2>Broncontrole</h2><div id="findings"></div></section>
+<section class="panel"><h2 id="articleTitle">Uitgebreid artikel</h2><div class="answer" id="article"></div></section>
+</div><aside class="panel"><h2 id="sourceTitle">Bronnen</h2><div id="sources"></div></aside></div>
+<section class="panel" id="rating" hidden>
+<h2>Beoordeling</h2>
+<p>Beoordeel feitelijke onderbouwing (4 punten), relevantie (2), bronverwijzingen (2) en taal (2).</p>
+<form id="review"><div class="options">
+<label>Kort antwoord · 1–10<input type="number" id="quickScore" min="1" max="10" required></label>
+<label>Artikel · 1–10<input type="number" id="articleScore" min="1" max="10" required></label>
+<label>Toelichting<input id="note" maxlength="1000"></label></div>
+<button class="primary">Beoordeling opslaan</button> <span id="saved" role="status"></span></form>
+</section>
+</div>
+<div id="recent"></div>
+</div>
+<div id="reports" hidden>
+<div class="row"><h1>Rapporten</h1><button id="csv" class="primary">CSV downloaden</button></div>
+<label>Zoekmethode<select id="filter"><option value="">Alle methoden</option></select></label>
+<div id="summary"></div>
+<div id="history"></div>
+</div>
+</main></html>

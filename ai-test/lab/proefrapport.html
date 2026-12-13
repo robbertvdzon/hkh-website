@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH Zoeklab · Van vraag tot verhaal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#122f40;font:16px/1.58 system-ui}main,header>div{max-width:1180px;width:92%;margin:auto}header{background:#00496e;color:white;padding:42px 0 46px;border-bottom:5px solid #d5ab61}header small{color:#c3e6ee;letter-spacing:2px;font-weight:650}h1,h2,h3{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(36px,6vw,67px);margin:22px 0}h2{font-size:clamp(28px,4vw,38px);margin:12px 0 18px}h3{font-size:23px;margin:12px 0}p{max-width:82ch}header p{font-size:19px;max-width:70ch}section{margin:48px 0}a{color:#00537b;text-underline-offset:4px}header a{color:white;margin-right:20px;display:inline-block}small,.muted{color:#456074}b{color:#00537b}header b{color:#ffdc99}.kicker{color:#85602a;font-size:13px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}.card,details,.panel{background:white;border:1px solid #dfe5e6;border-radius:12px;padding:22px}.card strong{display:block;color:#00496e;font: bold 34px Georgia;margin:6px 0}.scroll{overflow:auto;border-radius:8px}table{width:100%;border-spacing:0;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:11px 12px}th{background:#00496e;color:white;font-size:14px}td{background:white;border-bottom:1px solid #e6eaed}tr:nth-child(even) td{background:#edf4f6}td:first-child,th:first-child{text-align:left;font-weight:650;position:sticky;left:0}tr:hover td{background:#ffefd6}details{margin:14px 0;padding:16px 20px}summary{cursor:pointer;color:#00496e;font-weight:650}button,select{font:inherit;max-width:100%;padding:10px 12px;border:1px solid #aebfc6;border-radius:7px;background:white;color:#00496e;cursor:pointer}button{background:#00496e;color:white;font-weight:600}label{display:grid;gap:3px;font-size:14px;font-weight:600}.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}input{width:100%;accent-color:#00537b}.answer{white-space:pre-wrap;max-width:78ch}.preview{border-left:4px solid #d5ab61;padding-left:18px}.panel{margin-top:20px}#state{min-height:36px;font-variant-numeric:tabular-nums;margin:14px 0;color:#00537b}#history{background:#fff8e9}#insights{columns:2;column-gap:32px}#insights p{break-inside:avoid;margin:0 0 14px}#insights b{display:block}.track{display:flex;gap:6px;flex-wrap:wrap}.track span{background:#edf1f3;padding:6px 10px;border-radius:6px;font-size:14px}.track .done{background:#d9f0e5;color:#155a4a}.track .active{background:#ffedc8;color:#704b06}@media(max-width:740px){#insights{columns:1}.panel{padding:14px}td,th{padding:9px;font-size:13px}header{padding:24px 0}}@media print{.controls,nav,input{display:none}.scroll{overflow:visible}td,th{font-size:10px;padding:4px}section{break-inside:avoid}}
+</style>
+<header><div><small>HKH　 /　 ZOEKLAB　　 13 DEC 2026</small><h1>Van vraag tot verhaal</h1>
+<p>Laat de eerste tekst staan. Geef met <b>Muse Ember</b> snel een samenvatting en laat <b>Claude Haiku 5.5</b> tegelijkertijd het artikel schrijven. Voor een compacte uitleg is één Muse-aanroep met aandacht voor tegenstrijdige jaartallen een goedkopere keuze.</p>
+<nav><a href="#resultaten">Alle resultaten</a><a href="#proef">Speel een vraag af</a><a href="#kwaliteit">Kwaliteit</a><a href="vergelijking.html">Vergelijk met HKH ↗</a></nav>
+</div></header>
+<main>
+<section><div class="cards"><div class="card"><span class="kicker">Aanbevolen · Muse en Haiku</span><strong>1,55 s</strong>Het korte antwoord is klaar. De verdieping volgt na 12,30 s vanaf de start.</div>
+<div class="card"><span class="kicker">Artikel van Haiku</span><strong>8,5 / 10</strong>Mijn beste beoordeling voor de langere artikelen. Circa $0,30 per 100 volledige vragen.</div>
+<div class="card"><span class="kicker">Compact · één Muse-aanroep</span><strong>2,37 s</strong>Opening en verdieping samen, met een instructie voor datumcontrole. Circa $0,10 per 100.</div></div></section>
+<p><b>Voor wie vooral snelheid wil</b> is ‘Controle · Muse’ de snelste variant voor een compleet artikel. De mediaan was 1,71 seconde voor circa 161 woorden. Eén doorlopende Muse-tekst met datumcontrole scoorde hoger op inhoud en voorkomt dat de samenvatting en het artikel los van elkaar dezelfde feiten vertellen.</p>
+<section id="resultaten"><div class="kicker">01　 /　 Vier vragen · twee rondes · vijftien varianten</div><h2>Wat merkt de bezoeker?</h2>
+<p>Alle tijden in seconden vanaf de vraag, inclusief lokaal zoeken. Tenzij anders vermeld zijn de tijden medianen. Bij het artikel staan ook het gemiddelde en de langzaamste meting. ‘Woorden’ is de mediane lengte van de verdieping, afgerond naar beneden en inclusief losse bronverwijzingen. ‘Alles’ telt ook een eventuele late tweede versie mee.</p>
+@@numbers@@
+<p class="muted">Kosten per 100 volledige vragen op basis van het gemiddelde van acht metingen. Cijfers op 10 voor de eerste ronde. Een klein verschil in cijfer of tijd kan toeval zijn.</p>
+<details><summary>Welke modellen en bronnen zijn gebruikt?</summary>
+<p>De standaard is Muse Ember voor twee zinnen en Gemini 3.8 Flash voor een artikel van circa 300–430 woorden. ‘Na elkaar’ wacht op de korte tekst, ‘Parallel’ start beide schrijvers direct. De andere varianten werken ook parallel, behalve de ene tekststroom.</p>
+<p>‘Tweede korte versie’ voegt Claude Haiku 5.5 toe als onafhankelijke schrijver van een tweede samenvatting. ‘Drie hoofdstukken’ geeft drie Gemini-aanroepen elk een vooraf gekozen onderwerp en alle bronnen. Een vierde Gemini-aanroep ontvangt de concepten én de oorspronkelijke bronnen voor eindredactie. De korte tekst loopt apart. Het bedenken van de indeling kost hier geen modeltijd.</p>
+<p>‘Muse in één keer’ geeft Muse Ember hetzelfde principe met de gerichte instructie en een doel van 300 woorden totaal. ‘Eén tekststroom’ laat Gemini met één aanroep een korte opening en daarna de verdieping schrijven. ‘Acht bronnen’ halveert het aantal stukken. ‘Kortere fragmenten’ gebruikt maximaal 1.000 tekens per stuk. ‘Haiku als schrijver’ en ‘Alles met Muse’ veranderen alleen het artikelmodel.</p>
+<p>‘Muse met datumcontrole’ voegt aan de enkele Muse-aanroep een instructie toe om tegenstrijdigheden en jaartallen te controleren. Het model voert die controle zelf uit.</p><p>De twee gerichte varianten beperken de context voor de korte tekst tot maximaal circa 1.100 tekens per stuk. De schrijver krijgt de volledige fragmenten en de opdracht om in drie alinea’s tot 300 woorden te schrijven. Beide prompts benadrukken controle van plaats, tijd en personen. Bij ‘Controle · Muse’ en ‘Controle · Haiku’ krijgt Muse voor de korte versie bovendien de opdracht om direct de kern te noemen en beide schrijvers controleren de chronologie. Die veranderingen zijn als pakket getest.</p></details>
+</section>
+<section><div class="kicker">02　 /　 Parallel schrijven</div><h2>Wat levert een extra schrijver op?</h2>
+@@detail@@
+<p><b>Twee korte antwoorden.</b> De tweede versie kwam na een mediaan van @@revised@@ seconden. In @@later@@ van de acht proeven was het artikel al klaar. Het tweede antwoord kreeg van mij gemiddeld 7,8 tegenover 8,5 voor het eerste in ronde één. Bij ADO’20 stelt Haiku ten onrechte dat de oprichting alleen uit de naam valt af te leiden. Bij de Kerklaan legt het juist helder uit waarom een foto geen bewoning bewijst. Laat de bezoeker zelf kiezen of die een aanvulling wil zien.</p>
+<details><summary>Wat veranderde er in de tweede samenvatting?</summary>
+<p>Mijn scores voor de eerste ronde staan hieronder. De tweede schrijver werkte onafhankelijk en kreeg dezelfde 16 fragmenten.</p>
+<div class="scroll"><table><tr><th>Vraag</th><th>Muse</th><th>Haiku</th><th>Toegevoegde waarde</th></tr>
+<tr><td>ADO’20</td><td>8</td><td>6</td><td>Onnodige twijfel over de oprichting</td></tr>
+<tr><td>Oorlog</td><td>8</td><td>8</td><td>Herkent het onlogische jaartal</td></tr>
+<tr><td>Kermis</td><td>9</td><td>8</td><td>Meer context, minder bondig</td></tr>
+<tr><td>Kerklaan</td><td>9</td><td>9</td><td>Voorzichtig over volgorde en eigendom</td></tr></table></div></details>
+<p><b>Hoofdstukken.</b> De drie concepten waren samen na @@stage@@ seconden beschikbaar. De eindredactie kostte daarna zelf nog eens @@editing@@ seconden. Dit zijn afzonderlijke medianen. Ten opzichte van één parallelle schrijver duurde het eindresultaat 3,56 seconden langer en kostte het 3,69 keer zoveel. De extra stap liet een fout over de Kerklaan staan.</p>
+<p><b>Als het artikel eerder klaar is</b>, toon dat direct en laat een late samenvatting de pagina niet meer verschuiven. Geef bij een mislukte verdieping de al beschikbare tekst en bronnen, met een knop om alleen het ontbrekende deel opnieuw te proberen.</p>
+</section>
+<section><h2>Hoe verhoudt dit zich tot de HKH-site?</h2>
+<p>Gemiddelde seconden voor de vragen over oorlog, kermis en Kerklaan. Elke vraag telt even zwaar. ADO’20 valt hier af omdat de oude sessie gesimuleerd was.</p>
+@@site@@
+<p class="muted">* De HKH-bedragen zijn geschatte API-waarden bij een abonnement. De bestaande sessies van 8 en 9 december verwijzen naar 17 tot 45 bronnen. De lokale proeven gebruiken maximaal 16 fragmenten en kortere teksten. Er zijn geen nieuwe vragen op de site gestart.</p></section>
+<section id="proef"><div class="kicker">03　 /　 Terugkijken zonder API-kosten</div><h2>Hoe voelt het als de tekst verandert?</h2>
+<p>Kies een meting en speel die af. Je ziet de eerste 20 tekens en daarna de voltooide teksten op hun gemeten tijdstip. De schuifbalk springt naar elk moment. De weergave simuleert geen tussenliggende tokens.</p>
+<div class="panel">
+<div class="controls">
+<label>Vraag<select id="q"><option value="7629">ADO’20</option><option value="0d6d">Oorlog</option><option value="468a">Kermis</option><option value="d745">Kerklaan</option></select></label>
+<label>Werkwijze<select id="mode"></select></label><label>Ronde<select id="round"><option>1</option><option>2</option></select></label>
+<label id="policy">Bij tweede antwoord<select id="style"><option value="stay">Eerste laten staan</option><option value="replace">Tekst vervangen</option></select></label>
+<button id="play">Afspelen</button><button id="end">Eindresultaat</button></div>
+<h3 id="title"></h3><div id="state"></div><input type="range" min="0" step="1" id="time" aria-label="Tijd in milliseconden"><div id="track" class="track"></div>
+<div class="preview"><h3 id="shortTitle">Kort antwoord</h3><p class="answer" id="short"></p></div>
+<details id="history"><summary id="historyLabel"></summary><p class="answer" id="revision"></p></details>
+<h3>Verdieping</h3><p class="answer" id="long"></p>
+<details><summary>Alle tijden, kosten en tussenresultaten</summary><div id="stages"></div></details>
+<details><summary>Gebruikte bronnen en zoektermen</summary><div id="sources"></div></details>
+</div></section>
+<section id="kwaliteit"><div class="kicker">04　 /　 Inhoud</div><h2>Waar maken modellen het verschil?</h2>
+<p><b>De Kerklaan.</b> Bron 12 beschrijft de woning van de dokter en vermeldt Judith in de auto. De eerste hoofdstukschrijver laat haar er ook wonen. Zelfs met de originele bron erbij neemt de eindredacteur dat over. Haiku maakt beter onderscheid tussen een adres en een bewezen bewoner.</p>
+<p><b>De oorlog.</b> Een fragment dateert de Canadese doortocht op 8 mei 1940, drie dagen na de capitulatie. De twee lange Muse-artikelen zonder extra instructies herhalen dat. Met een expliciete controle van de chronologie benoemt Muse in de eerste enkele aanroep het conflict en laat het in de tweede het jaartal bij de doortocht weg. Dat is een nuttige aanwijzing, geen garantie.</p>
+<p><b>De kermis.</b> Eerst beschrijft de bron een bokstent in Beverwijk. Later kwam dezelfde tent in 1959 naar Heemskerk. De bron bewijst niet dat alle beschreven voorvallen ook in Heemskerk plaatsvonden.</p>
+<h3>Oordeel per werkwijze</h3>
+<div id="insights">@@review@@</div>
+</section>
+<section><div class="kicker">05　 /　 Verantwoording</div><h2>Zo is gemeten</h2>
+<p>De Kotlin-proef doorzoekt lokaal de 23.234 openbare archiefstukken. Per vraag is de rangschikking gelijk. De zoektermen ‘gebeurde’ en ‘weten’ zijn weggelaten. ‘De oorlog’ is hier uitgelegd als de Tweede Wereldoorlog en aangevuld met vaste zoektermen. Dat is een aanname voor deze test. Alle fragmenten komen uit de lokale momentopname.</p>
+<p>De twee rondes wisselen de volgorde af. Sommige reeksen liepen tegelijkertijd. Netwerk, wachttijd en eventueel promptcaching kunnen de resultaten beïnvloeden. Metingen zijn aan de serverkant, zonder browser- of opstarttijd. De tests meten beschikbaarheid van tekst, geen tevredenheid van bezoekers.</p>
+<p>Ik heb de eerste ronde steekproefsgewijs beoordeeld op steun in de bronnen (4 punten), relevantie (2), brongebruik (2) en leesbaarheid (2). De tweede ronde dient voor timing en kosten. Er is geen onafhankelijke historische controle. De cijfers van ‘Tweede korte versie’ gelden voor de eerste tekst.</p>
+<p>120 voltooide proeven met @@measurements@@ modelaanroepen kostten samen @@amount@@ volgens OpenRouter. Negen proeven zijn eenmaal herhaald. Acht Gemini-aanroepen leverden geen bruikbaar resultaat en één Haiku-aanroep bereikte de uitvoerlimiet. De negen mislukte pogingen zijn uitgesloten van de tijd- en kostentabellen. Voor de mislukte proeven is samen $0,028 gemeld. Voor de acht afgebroken Gemini-aanroepen zelf ontbreken bedragen en is de oorzaak onbekend. De <a href="vergelijking.html">eerdere vergelijking met de HKH-site</a> staat apart. De site gebruikte een uitgebreidere bronselectie en langere teksten.</p>
+</section></main>
+<script>
+const data=@@data@@, labels=@@labels@@, sources=@@sources@@;
+const el=id=>document.getElementById(id)
+const sec=t=>(t/1000).toFixed(2).replace('.',',')+' s'
+const role={kort:'Kort',herzien:'Tweede versie',deel1:'Deel 1',deel2:'Deel 2',deel3:'Deel 3',artikel:'Artikel',redactie:'Eindredactie',stroom:'Tekststroom'}
+for(const [k,v] of Object.entries(labels))el('mode').add(new Option(v,k))
+el('mode').value='dubbel'
+let r, timer, t, c, quick, article, a, b
+function add(box,tag,text){const n=document.createElement(tag);n.textContent=text;box.append(n);return n}
+function show(ms){
+ t=Math.min(ms,r.elapsed)
+ el('time').value=t
+ const revised=c.herzien && t>=c.herzien.end
+ const replace=revised && el('style').value==='replace'
+ const done=t>=(quick.split??quick.end)
+ el('shortTitle').textContent=replace?'Tweede korte antwoord':'Kort antwoord'
+ el('short').textContent=replace?c.herzien.text:done?a:t>=quick.first20?a.slice(0,20)+'…':'Zoeken en schrijven…'
+ el('history').hidden=!revised
+ el('historyLabel').textContent=replace?'Eerste versie teruglezen':'Bekijk ook het tweede antwoord'
+ el('revision').textContent=revised?(replace?a:c.herzien.text):''
+ el('long').textContent=t>=article.end?b:!c.stroom && t>=article.first20?b.slice(0,20)+'…':'Nog niet klaar.'
+ el('state').textContent=sec(t)+' / '+sec(r.elapsed)+'　·　'+(r.score?'Cijfers kort en artikel '+r.score.join(' en ')+' / 10':'Tweede tijdmeting')+'　·　'+(t>=r.elapsed?'$'+r.calls.reduce((v,s)=>v+s.step.cost,0).toFixed(5):'Bezig')
+ el('track').replaceChildren()
+ for(const s of [...r.calls].sort((a,b)=>a.start-b.start)){
+  const finish=t>=s.end
+  add(el('track'),'span',role[s.role]+(finish?' ✓ '+sec(s.end):t>=s.start?' …':'')).className=finish?'done':t>=s.start?'active':''
+ }
+}
+function stop(){cancelAnimationFrame(timer);el('play').textContent='Afspelen';timer=null}
+function load(){
+ stop()
+ const m=el('mode').value,q=el('q').value
+ r=data[el('round').value+'-'+q+'-'+m]
+ c=Object.fromEntries(r.calls.map(s=>[s.role,s]))
+ quick=c.kort||c.stroom;article=c.artikel||c.redactie||c.stroom
+ ;[a,b]=c.stroom?quick.text.split('###').map(x=>x.trim()):[quick.text,article.text]
+ el('title').textContent=r.question
+ el('policy').hidden=!c.herzien
+ el('policy').style.display=c.herzien?'grid':'none'
+ el('history').open=false
+ el('time').max=r.elapsed
+ const steps=el('stages');steps.replaceChildren()
+ add(steps,'p','Zoeken '+sec(r.searchMs)+' · Kort klaar '+sec(quick.split??quick.end)+' · Artikel klaar '+sec(article.end))
+ for(const s of [...r.calls].sort((a,b)=>a.start-b.start)){
+  const item=add(steps,'details','')
+  add(item,'summary',role[s.role]+' · '+s.step.model+' · $'+s.step.cost.toFixed(5))
+  add(item,'p','Start '+sec(s.start)+' · 20 tekens '+sec(s.first20)+' · Klaar '+sec(s.end)+' · '+s.step.input+' in / '+s.step.output+' uit')
+  add(item,'p',s.text).className='answer'
+ }
+ const src=el('sources');src.replaceChildren()
+ add(src,'p',r.terms.join(' · ')+'. '+(m==='kern'?'Originele fragmenten. Het model zag maximaal 1.000 tekens per stuk.':(['snel','focus','zorg','balans'].includes(m)?'Het korte antwoord gebruikte ingekorte fragmenten, het artikel zag deze volledige fragmenten.':'')))
+ for(const s of sources[q].slice(0,m==='compact'?8:16)){
+  const item=add(src,'details','')
+  add(item,'summary','['+s.number+'] '+s.title+' · '+s.id)
+  add(item,'p',s.excerpt).className='answer'
+ }
+ show(r.elapsed)
+}
+for(const id of ['mode','q','round'])el(id).onchange=load
+el('style').onchange=()=>show(t)
+el('time').oninput=e=>{stop();show(Number(e.target.value))}
+el('end').onclick=()=>{stop();show(r.elapsed)}
+el('play').onclick=()=>{
+ if(timer){stop();return}
+ if(t>=r.elapsed)show(0)
+ const base=performance.now()-t
+ el('play').textContent='Pauzeren'
+ function tick(now){show(Math.max(0,now-base));if(t<r.elapsed)timer=requestAnimationFrame(tick);else stop()}
+ timer=requestAnimationFrame(tick)
+}
+load()
+</script></html>

@@ -1,0 +1,129 @@
+{
+  "type": "object",
+  "required": [
+    "form",
+    "title",
+    "answerHtml",
+    "sources",
+    "suggestedFollowUps",
+    "articleWorthwhile",
+    "articleSummary",
+    "query"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "form": {
+      "type": "string",
+      "enum": [
+        "antwoord",
+        "artikel",
+        "twijfel"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "answerHtml": {
+      "type": "string",
+      "maxLength": 20000
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 60,
+      "items": {
+        "type": "integer"
+      }
+    },
+    "suggestedFollowUps": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "articleWorthwhile": {
+      "type": "boolean"
+    },
+    "articleSummary": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "terms",
+        "yearFrom",
+        "yearTo",
+        "collections",
+        "withImage",
+        "sortByYear",
+        "includeRecords",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "terms": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "yearFrom": {
+          "type": "integer"
+        },
+        "yearTo": {
+          "type": "integer"
+        },
+        "collections": {
+          "type": "array",
+          "maxItems": 7,
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
+        },
+        "withImage": {
+          "type": "boolean"
+        },
+        "sortByYear": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc",
+            "none"
+          ]
+        },
+        "includeRecords": {
+          "type": "array",
+          "maxItems": 60,
+          "items": {
+            "type": "object",
+            "required": [
+              "collection",
+              "ident"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "collection": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "ident": {
+                "type": "string",
+                "maxLength": 64
+              }
+            }
+          }
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 300
+        }
+      }
+    }
+  }
+}
