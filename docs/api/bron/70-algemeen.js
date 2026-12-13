@@ -19,6 +19,8 @@ const ERROR_EXAMPLE = { code: 'activity_full', message: 'Deze activiteit is vol.
 const ERROR_FIELDS = [['code', 'een vaste code, voor het programma dat aanroept; verandert niet'], ['message', 'de uitleg voor een mens, in het Nederlands; de site kan hem zo tonen'], ['fields', 'per veld van de payload wat er mis is; `null` als de fout niet over een veld gaat']];
 
 const GLOSSARY = [
+  ['hkh-ai', 'Het programma in de container van de AI. Het neemt een opdracht aan van `hkh-server`, start daarvoor Claude Code en zorgt dat dat alleen in het archief kan zoeken. Het model zelf draait bij Anthropic.'],
+  ['Opdracht (aan de AI)', 'Eén keer Claude Code laten werken: aan één vraag, of aan de samenvatting van één stuk. `hkh-server` start en stopt opdrachten bij `hkh-ai`.'],
   ['Afgelast', 'Een activiteit die niet doorgaat. Inschrijven stopt meteen; de deelnemers krijgen bericht; op de site staat het na publiceren.'],
   ['Bericht', 'Wat een bezoeker via het contactformulier of het formulier “lid worden” heeft gestuurd. Komt bij de redactie in het onderdeel Berichten.'],
   ['Bijwerker', 'De kleine container die als enige andere containers mag starten en stoppen. Voert uit wat het technische beheer vraagt.'],
@@ -56,7 +58,7 @@ const TABLES = [
   { title: 'Archief', rows: [['archive_items', 'elk stuk uit ZCBS: de gegevens, de tekst, de zoekindex, en de kenmerken gepubliceerd en Heemskring (in ZCBS: Medium: Heemskring Magazine)'], ['archive_text_parts', 'de tekst van lange stukken, in delen voor de AI'], ['archive_files', 'van elk gegevensbestand van ZCBS de grootte en de datum, om te zien wat is gewijzigd'],
     ['archive_imports', 'elke keer inlezen, met de voortgang en de uitkomst'], ['archive_settings', 'één rij; op test: of het archief wordt overgenomen van productie of zelf wordt ingelezen, en de grens aan samenvattingen']] },
   { title: 'Zoeken met AI', rows: [['conversations', 'de gesprekken, met de eigenaar als die er is'], ['questions', 'de vragen, met de status en de voortgang; dit is ook de wachtrij'], ['answers, answer_sources', 'de antwoorden en hun bronnen'], ['answer_shares', 'de gedeelde antwoorden, met hun code'],
-    ['assistant_settings', 'de instellingen van de vraagbaak'], ['benchmark_runs', 'de reeksen proefvragen, met de uitkomst per vraag']] },
+    ['ai_settings', 'de instellingen van de vraagbaak'], ['benchmark_runs', 'de reeksen proefvragen, met de uitkomst per vraag']] },
   { title: 'hkh-workflow', rows: [['workflow_installation', 'wat hkh-workflow het laatst over zichzelf meldde'], ['workflow_runs', 'de doorlopen, met hun stappen'], ['workflow_logins', 'de inlogpogingen'], ['workflow_log_lines', 'de logregels'],
     ['workflow_commands', 'de opdrachten op afstand'], ['workflow_file_requests', 'de verzoeken om bestanden; de bestanden zelf staan in een map op de server']] },
   { title: 'Hosting', rows: [['hosting_files', 'van elk bestand dat de server op de hosting heeft gezet: het pad, de grootte en de sha256'], ['hosting_uploads', 'elke keer sturen, met de tellingen']] },

@@ -12,7 +12,7 @@ module is gedeelde code en wordt niet uitgerold.
 | Maven-module | Wat het is | Wordt een image | Draait als container |
 |---|---|---|---|
 | `hkh-server` | de hele API, het beheerscherm, de sjablonen en het opbouwen van de site | ja | `hkh-server-production` en `hkh-server-test` |
-| `hkh-assistant` | het programma om de AI heen: neemt een vraag aan, start Claude Code, levert het antwoord in | ja | `assistant-production` en `assistant-test` |
+| `hkh-ai` | het programma om de AI heen: neemt een vraag aan, start Claude Code, levert het antwoord in | ja | `ai-production` en `ai-test` |
 | `hkh-updater` | de bijwerker: start en vervangt de andere containers, en zet een back-up terug | ja | `updater` |
 | `hkh-contracts` | de afspraken tussen de drie: de vorm van de berichten die ze elkaar sturen | nee | zit in de andere drie |
 
@@ -43,7 +43,7 @@ hkh-website/
       beheer/                 het beheerscherm: HTML, CSS en JavaScript
       db/                     het schema van de database
     Containerfile
-  hkh-assistant/
+  hkh-ai/
     src/main/kotlin/
     Containerfile             met Claude Code erin
   hkh-updater/
@@ -69,7 +69,7 @@ Tien losse Maven-modules zouden vooral meer bestanden en langere bouwtijden geve
 In de image zitten ook de sjablonen, de bestanden van de site en het beheerscherm. Een wijziging
 in een sjabloon of in het beheer is dus een nieuwe versie van `hkh-server`.
 
-### `hkh-assistant`
+### `hkh-ai`
 
 Een klein programma in Kotlin, met Claude Code in dezelfde image. Het doet drie dingen:
 
@@ -79,6 +79,9 @@ Een klein programma in Kotlin, met Claude Code in dezelfde image. Het doet drie 
   archief te zoeken en het antwoord in te leveren ([hoofdstuk 10](10-zoeken-met-ai.md));
 - het meldt de voortgang, breekt af als de server dat vraagt, en vertelt of de inlog van het
   abonnement nog werkt.
+
+De API van dit programma staat volledig beschreven in [api/index.html](api/index.html), onder
+"Ander programma": hoe het werkt, en per adres de functionele en de technische uitleg.
 
 Het is een eigen image omdat het los van `hkh-server` moet kunnen worden bijgewerkt: Claude Code
 krijgt vaak nieuwe versies. Test heeft een eigen container, zodat een nieuwe versie daar eerst wordt

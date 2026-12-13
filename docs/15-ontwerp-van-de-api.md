@@ -71,9 +71,20 @@ laat zien wat zijn aanroeper mag zien, en niets meer.
 - **Afbeeldingen en pdf's van het archief.** Die haalt de browser rechtstreeks van de hosting. De
   API geeft alleen het adres.
 - **De site zelf.** Pagina's, nieuws en agenda zijn bestanden op de hosting.
-- **De ingang van de bijwerker en van de container van de AI.** `hkh-server` roept die twee aan,
-  binnen de server: "werk deze container bij", "beantwoord deze vraag". Dat zijn aanroepen de andere
-  kant op. Ze worden bij het bouwen van die twee containers vastgelegd.
+- **De ingang van de bijwerker.** `hkh-server` roept de bijwerker aan, binnen de server: "werk deze
+  container bij". Dat is een aanroep de andere kant op. Ze wordt bij het bouwen van de bijwerker
+  vastgelegd.
+
+## De API van `hkh-ai`
+
+De container van de AI is een eigen programma, `hkh-ai` ([hoofdstuk 16](16-modules-en-uitrollen.md)),
+met een eigen, kleine API van 6 adressen. Alleen `hkh-server` roept die aan, binnen de server:
+een opdracht starten, stoppen en volgen, en vragen of het abonnement werkt. Het antwoord op een
+vraag komt niet via die API terug: de AI levert het in bij de Interne API van `hkh-server`.
+
+De API staat op dezelfde pagina, onder "Ander programma", met dezelfde opbouw: eerst hoe het werkt
+(wat `hkh-ai` is, een vraag van begin tot eind, wat Claude Code mag, wat er gebeurt als het misgaat,
+de instellingen van de container), daarna per adres de functionele en de technische uitleg.
 
 ## Wat ten opzichte van het proefmodel is weggelaten
 
@@ -96,6 +107,7 @@ De pagina is één bestand dat zonder server opent. Ze wordt samengesteld uit de
 |---|---|
 | `00-basis.js` | de voorbeelden, de variabelen in adressen, en de uitleg per veld |
 | `10-auth.js` tot en met `60-workflow-internal.js` | de zeven API's: per adres de uitleg, de payload, het antwoord en de codes |
+| `65-hkh-ai.js` | de API van het programma `hkh-ai` |
 | `70-algemeen.js` | afspraken, begrippen, tabellen, taken, bewaartermijnen, e-mail |
 | `80-uitleg.js`, `weergave.js`, `stijl.css`, `pagina.html` | de code die het toont |
 

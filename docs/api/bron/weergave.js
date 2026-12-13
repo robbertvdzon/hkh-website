@@ -17,6 +17,7 @@ function auth(e) {
     return { c: 'login', short: 'redacteur · inhoud', long: 'Inlog als redacteur, met het recht Nieuws en nieuwsbrieven of Agenda en exposities. Het adres werkt alleen op de onderdelen waar de redacteur recht op heeft.' };
   }
   if (g.id === 'technical') return e.stats ? { c: 'login', short: 'beheerder of statistieken', long: 'Inlog als beheerder (het recht `admin`), of met het recht Statistieken (`statistics`).' } : { c: 'login', short: 'beheerder', long: 'Inlog als beheerder (het recht `admin`). Het recht Statistieken is hier niet genoeg.' };
+  if (g.id === 'hkhai') return e.open ? { c: 'open', short: 'geen sleutel', long: 'Geen sleutel nodig. Alleen binnen de server bereikbaar.' } : { c: 'key', short: 'sleutel hkh-server', long: 'De sleutel van `hkh-server` van dezelfde omgeving. Alleen binnen de server bereikbaar.' };
   if (g.id === 'workflow') return { c: 'key', short: 'sleutel hkh-workflow', long: 'De eigen sleutel van het programma hkh-workflow. Geen inlog van een persoon.' };
   return { c: 'key', short: 'alleen binnen de server', long: 'De sleutel van de container van de AI of van de bijwerker. Van buiten niet bereikbaar.' };
 }
@@ -85,11 +86,14 @@ function epHtml(e, open) {
 const accessShort = g => md(g.access.split('. ')[0].replace(/\.$/, ''));
 function overview() {
   let h = '<h2>Overzicht</h2><p class="lead">Het programma <code>hkh-server</code> heeft zeven API\'s. Elke API heeft een eigen begin van het adres, één soort aanroeper en één regel voor toegang. Wie een adres ziet, weet daardoor meteen wie het mag gebruiken.</p>';
-  h += '<p class="lead">In totaal ' + total + ' adressen. Klik op een API voor de uitleg en de adressen, en op een adres voor wat het doet, de payload, het antwoord, de toegang en de antwoordcodes. Onder elk adres staat ingeklapt wat er in de server gebeurt.</p>';
-  h += '<table><tr><th>API</th><th>Adres begint met</th><th>Wie roept aan</th><th>Toegang</th><th>Adressen</th></tr>' + APIS.map(g =>
+  const own = APIS.filter(g => !g.program), other = APIS.filter(g => g.program), ownTotal = ALL.filter(e => !e.g.program).length;
+  h += '<p class="lead">In totaal ' + ownTotal + ' adressen. Klik op een API voor de uitleg en de adressen, en op een adres voor wat het doet, de payload, het antwoord, de toegang en de antwoordcodes. Onder elk adres staat ingeklapt wat er in de server gebeurt.</p>';
+  h += '<table><tr><th>API</th><th>Adres begint met</th><th>Wie roept aan</th><th>Toegang</th><th>Adressen</th></tr>' + own.map(g =>
     '<tr class="link" onclick="location.hash=\'' + g.id + '\'"><td><span style="display:flex;gap:8px;align-items:center"><span class="dot c-' + g.color + '"></span><a href="#' + g.id + '"><b>' + g.name + '</b></a></span></td><td class="mono">' + g.base + '</td><td>' + md(g.who) + '</td><td>' + accessShort(g) + '</td><td>' + eps(g).length + '</td></tr>').join('') + '</table>';
   h += '<div class="legend"><span><span class="dot c-g"></span>voor bezoekers</span><span><span class="dot c-a"></span>voor het beheer, na inloggen</span><span><span class="dot c-n"></span>voor programma\'s</span><span><span class="dot c-w"></span>gedeeld</span></div>';
-  h += '<h3>Wat elke API doet, en wat niet</h3><table><tr><th>API</th><th>Doet</th><th>Doet niet</th></tr>' + APIS.map(g => '<tr><td><a href="#' + g.id + '"><b>' + g.name + '</b></a></td><td>' + md(g.does) + '</td><td>' + md(g.doesnt) + '</td></tr>').join('') + '</table>';
+  h += '<h3>Wat elke API doet, en wat niet</h3><table><tr><th>API</th><th>Doet</th><th>Doet niet</th></tr>' + own.map(g => '<tr><td><a href="#' + g.id + '"><b>' + g.name + '</b></a></td><td>' + md(g.does) + '</td><td>' + md(g.doesnt) + '</td></tr>').join('') + '</table>';
+  h += '<h3>Het andere programma: hkh-ai</h3><p class="sec-intro">De container van de AI is een eigen programma met een eigen, kleine API. Alleen <code>hkh-server</code> roept die aan, binnen de server. Omgekeerd roept <code>hkh-ai</code> de Interne API van <code>hkh-server</code> aan.</p>' +
+    '<table><tr><th>Programma</th><th>Adres</th><th>Wie roept aan</th><th>Doet</th><th>Adressen</th></tr>' + other.map(g => '<tr class="link" onclick="location.hash=\'' + g.id + '\'"><td><span style="display:flex;gap:8px;align-items:center"><span class="dot c-' + g.color + '"></span><a href="#' + g.id + '"><b>' + g.name + '</b></a></span></td><td class="mono">' + g.host + g.base + '</td><td>' + md(g.who) + '</td><td>' + md(g.does) + '</td><td>' + eps(g).length + '</td></tr>').join('') + '</table>';
   h += '<h3>Wat de afbakening oplevert</h3><table>' + [
     ['De toegang is aan het adres te zien', 'De beveiliging is één regel per API, niet een regel per adres. Een vergeten controle op één adres kan daardoor niet voorkomen.'],
     ['Een API kan niet buiten zijn gebied', 'Wat de Publieke API teruggeeft, bevat nooit persoonsgegevens van een ander en nooit iets dat niet gepubliceerd is, wat er ook wordt gevraagd.'],
@@ -134,9 +138,9 @@ function allPage() {
   });
   return h + '</table>';
 }
-const FULL = { auth: 'Inloggen', public: 'De Publieke API', account: 'De Account-API', editorial: 'De Redactie-API', technical: 'De Techniek-API', workflow: 'De Workflow-API', internal: 'De Interne API' };
+const FULL = { auth: 'Inloggen', public: 'De Publieke API', account: 'De Account-API', editorial: 'De Redactie-API', technical: 'De Techniek-API', workflow: 'De Workflow-API', internal: 'De Interne API', hkhai: 'De API van hkh-ai' };
 function apiPage(g, openId) {
-  let h = '<h2>' + (FULL[g.id] || g.name) + '</h2><div class="base mono">' + BASE + '<b>' + g.base + '</b></div>';
+  let h = '<h2>' + (FULL[g.id] || g.name) + '</h2><div class="base mono">' + (g.host || BASE) + '<b>' + g.base + '</b></div>';
   h += '<div class="facts"><div class="fact who"><b>Wie roept aan</b>' + md(g.who) + '</div><div class="fact key"><b>Toegang</b>' + md(g.access) + '</div><div class="fact yes"><b>Doet</b>' + md(g.does) + '</div><div class="fact no"><b>Doet niet</b>' + md(g.doesnt) + '</div></div>';
   h += '<h3 id="' + g.id + '-how">Hoe het werkt</h3><div class="how">' + g.how.map(b => {
     const ps = b.p ? b.p.map(x => '<p>' + md(x) + '</p>').join('') : '';
@@ -165,6 +169,7 @@ const PAGES = { overzicht: ['Overzicht', overview], begrippen: ['Begrippen', glo
 function navHtml(cur) {
   let h = Object.keys(PAGES).map(k => '<a href="#' + k + '" class="' + (cur === k ? 'on' : '') + '">' + PAGES[k][0] + (k === 'alles' ? '<span class="n">' + total + '</span>' : '') + '</a>').join('') + '<div class="lbl">De zeven API\'s</div>';
   APIS.forEach(g => {
+    if (g.program) h += '<div class="lbl">Ander programma</div>';
     h += '<a href="#' + g.id + '" class="' + (cur === g.id ? 'on' : '') + '"><span class="dot c-' + g.color + '"></span><span>' + g.name + '<small class="mono">' + g.base + '</small></span><span class="n">' + eps(g).length + '</span></a>';
     if (cur === g.id) h += '<div class="sub"><a href="#' + g.id + '" onclick="event.preventDefault();document.getElementById(\'' + g.id + '-how\').scrollIntoView()">Hoe het werkt</a>' +
       g.sections.map((s, i) => '<a href="#' + g.id + '" onclick="event.preventDefault();document.getElementById(\'' + g.id + '-s' + i + '\').scrollIntoView()">' + esc(s.title) + '<span class="n">' + s.eps.length + '</span></a>').join('') + '</div>';

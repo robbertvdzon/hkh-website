@@ -15,7 +15,7 @@ const problems = new Function(src + `
     if (!e.codes || !e.codes.length) say(e, 'geen antwoordcodes');
     const ok = e.status || 200;
     if (e.codes && !e.codes.some(c => c[0] === ok)) say(e, 'de code ' + ok + ' staat niet bij de antwoordcodes');
-    const needsLogin = !(e.g.id === 'public' || (e.g.id === 'auth' && e.auth === 'geen'));
+    const needsLogin = !(e.open || e.g.id === 'public' || (e.g.id === 'auth' && e.auth === 'geen'));
     if (needsLogin && !e.codes.some(c => c[0] === 401)) say(e, '401 ontbreekt');
     if ((e.g.id === 'editorial' || e.g.id === 'technical') && !e.codes.some(c => c[0] === 403)) say(e, '403 ontbreekt');
     if (e.g.id === 'editorial' && !e.right) say(e, 'geen recht');
@@ -35,7 +35,7 @@ const problems = new Function(src + `
   // elke tabel die in de technische uitleg wordt genoemd, moet in het overzicht van gegevens staan
   const known = new Set(TABLES.flatMap(t => t.rows.flatMap(r => r[0].split(', '))));
   ALL.forEach(e => e.tech.join(' ').replace(/\`([a-z]+(?:_[a-z]+)+)\`/g, (m, n) => { if (!known.has(n) && !/^[a-z]+_(only|yet|full|closed|registered|cancelled|late|use|editor|technical|ready|running|scheduled|tested|low|registrations|reached|expired|back|progress|confirmation|promoted|message|all)$/.test(n) && !['rolled_back','find_only'].includes(n)) say(e, 'noemt tabel ' + n + ' die niet in het overzicht staat'); }));
-  out.push('--- ' + APIS.map(a => a.name + ' ' + eps(a).length).join(', ') + ', totaal ' + total);
+  out.push('--- ' + APIS.filter(a => !a.program).map(a => a.name + ' ' + eps(a).length).join(', ') + ', totaal ' + ALL.filter(e => !e.g.program).length + ' · ' + APIS.filter(a => a.program).map(a => a.name + ' ' + eps(a).length).join(', '));
   return out;
 `)();
 console.log(problems.join('\n'));

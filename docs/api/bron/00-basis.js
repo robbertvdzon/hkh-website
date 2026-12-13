@@ -79,7 +79,7 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const assistantSettings = { model: 'large', concurrent: 10, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
+const aiSettings = { model: 'large', concurrent: 10, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
 const C = {
@@ -110,13 +110,13 @@ const PP = {
   message: ['het nummer van het bericht', 'msg_204', 'Uit `GET /v1/editorial/messages`.'],
   publication: ['het nummer van de publicatie', 'pub_120', 'Uit het antwoord op `POST /v1/editorial/publications`, of uit de lijst.'],
   editor: ['het nummer van de persoon', 'usr_14', 'Uit `GET /v1/editorial/users`.'],
-  questionTech: ['het nummer van de vraag', 'qst_2', 'Uit `GET /v1/technical/assistant/questions`.'],
+  questionTech: ['het nummer van de vraag', 'qst_2', 'Uit `GET /v1/technical/ai/questions`.'],
   versionNo: ['het volgnummer van de eerdere versie', '3', 'Uit de lijst met eerdere versies van het bericht of de activiteit.'],
   container: ['de naam van de container', 'hkh-server-production', 'Uit `GET /v1/technical/containers`. Er zijn er acht, met vaste namen.'],
   update: ['het nummer van de update', 'upd_55', 'Uit het antwoord op het starten van de update, of uit `GET /v1/technical/updates`.'],
   upload: ['het nummer van de keer sturen', 'upl_310', 'Uit het antwoord op `POST /v1/technical/hosting/uploads`, of uit de lijst.'],
   imp: ['het nummer van de keer inlezen', 'imp_88', 'Uit het antwoord op `POST /v1/technical/archive/imports`, of uit de lijst.'],
-  benchRun: ['het nummer van de reeks', 'bnr_10', 'Uit het antwoord op `POST /v1/technical/assistant/benchmarks/runs`.'],
+  benchRun: ['het nummer van de reeks', 'bnr_10', 'Uit het antwoord op `POST /v1/technical/ai/benchmarks/runs`.'],
   run: ['het nummer van de doorloop', '6f1c0b9e-2d4a-4c1e-9a53-0f6f2b1d7e10', 'Uit `GET /v1/technical/workflow/runs`.'],
   runWf: ['het nummer van de doorloop', '6f1c0b9e-2d4a-4c1e-9a53-0f6f2b1d7e10', 'hkh-workflow maakt het zelf, als willekeurig nummer (UUID), bij het begin van de doorloop.'],
   command: ['het nummer van de opdracht', 'cmd_19', 'Uit `GET /v1/technical/workflow/commands`.'],
@@ -128,6 +128,7 @@ const PP = {
   backup: ['het nummer van de back-up', 'bck_20270312', 'Uit `GET /v1/technical/backups`.'],
   restore: ['het nummer van de keer terugzetten', 'rst_4', 'Uit het antwoord op het starten van het terugzetten.'],
   refresh: ['het nummer van de keer vullen', 'rfr_3', 'Uit het antwoord op het starten, of uit de lijst.'],
+  aiRun: ['het nummer van de opdracht', 'run_41', 'Uit het antwoord op `POST /v1/runs` van hkh-ai.'],
   questionInt: ['het nummer van de vraag', 'qst_2', 'hkh-server geeft het mee in de opdracht aan de container van de AI.']
 };
 
@@ -247,7 +248,7 @@ const T = {
     upload: 'het sturen naar de hosting dat bij deze publicatie hoorde; `null` zolang het niet is begonnen', 'upload.id': 'het nummer, voor het technische beheer', 'upload.files': 'hoeveel bestanden er zijn gestuurd', 'upload.seconds': 'hoe lang het sturen duurde'
   },
   container: {
-    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `assistant-production`, `assistant-test`, `tunnel` of `updater`', label: 'de naam in gewone woorden',
+    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `ai-production`, `ai-test`, `tunnel` of `updater`', label: 'de naam in gewone woorden',
     running: 'of de container nu draait', version: 'de versie die nu draait', since: 'sinds wanneer deze versie draait', availableVersion: 'de nieuwste versie die klaarstaat, of `null` als de container bij is',
     lastUpdate: 'de laatste keer bijwerken, of `null`', 'lastUpdate.id': 'het nummer van die update', 'lastUpdate.status': '`running`, `succeeded`, `rolled_back` of `failed`'
   },
@@ -300,7 +301,7 @@ const T = {
     id: 'het nummer van deze keer vullen', status: '`running`, `done` of `failed`', by: 'de naam van wie het startte',
     
   },
-  assistantSettings: {
+  aiSettings: {
     model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht. Standaard 10; in te stellen van 1 tot 30. Elke lopende vraag is een eigen programma in de container van de AI en gebruikt geheugen, en alle vragen delen de limiet van het abonnement', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     shortAnswerFirst: 'of de AI eerst een kort antwoord geeft en daarna de toelichting',
