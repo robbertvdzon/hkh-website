@@ -32,7 +32,7 @@ Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunt
 | [Bijlage A. Wat de server moet kunnen](bijlage-a-adressen.md) | inventaris van de REST-adressen van het proefmodel, per groep; geen ontwerp |
 | [Bijlage B. Welke gegevens er zijn](bijlage-b-tabellen.md) | inventaris van de tabellen van het proefmodel; geen ontwerp |
 | [Bijlage C. De keuze voor de machine](bijlage-c-machine.md) | twee uitvoeringen, welke Windows, geschatte kosten, het lijstje voor de winkel |
-| [Bijlage D. De keuze voor de verbinding naar buiten](bijlage-d-verbinding.md) | waarom Cloudflare, NetBird als optie, wat is afgevallen |
+| [Bijlage D. De keuze voor de verbinding naar buiten](bijlage-d-verbinding.md) | waarom Cloudflare, een apart domein als tweede keus, NetBird als optie, wat is afgevallen |
 
 De plaatjes staan in de map `afbeeldingen`.
 

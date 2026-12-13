@@ -36,9 +36,8 @@
    inrichten: de nieuwe repository `hkh-website` met een leeg `hkh-server`, de containers, de
    bijwerker en de back-up. Tegelijk: de map
    `dev` op de hosting, en publiceren daarheen vanaf de eigen computer.
-2. **Verbinding naar buiten:** het domein `historischekringheemskerk-api.nl` aanvragen en bij
-   Cloudflare zetten, de tunnel inrichten, en `api.historischekringheemskerk.nl` ernaar laten
-   verwijzen.
+2. **Verbinding naar buiten:** de regels van de domeinnaam naar Cloudflare verhuizen, de tunnel
+   inrichten, en `api.historischekringheemskerk.nl` eraan hangen.
 3. **Het ontwerp van de API en van de database.** Het ontwerp van de API staat in
    [hoofdstuk 15](15-ontwerp-van-de-api.md); het schema van de database volgt daaruit, met bijlage B
    als lijst van wat erin moet.
@@ -62,7 +61,7 @@ dan bij de HKH en niet meer thuis.
 
 | Onderwerp | Vraag | Wie |
 |---|---|---|
-| Verbinding naar buiten | het domein `historischekringheemskerk-api.nl` aanvragen op naam van de HKH; een account bij Cloudflare op naam van de HKH; de verwijzing voor `api` in het beheer van de domeinnaam ([hoofdstuk 9](09-verbinding-naar-buiten.md)) | HKH en de beheerder van de hosting |
+| Verbinding naar buiten | het besluit om de regels van de domeinnaam (de DNS) naar Cloudflare te verhuizen; een account bij Cloudflare op naam van de HKH, met twee beheerders; de overstap zelf, met DNSSEC in de goede volgorde ([hoofdstuk 9](09-verbinding-naar-buiten.md)). Tweede keus: een apart domein voor de tunnel ([bijlage D](bijlage-d-verbinding.md)) | bestuur, HKH en de beheerder van de hosting |
 | Zoeken met AI | de voorwaarden van OpenRouter voor teksten die niet openbaar zijn; welke modellen per stap; hoe het tegoed wordt betaald en aangevuld | HKH |
 | Onderzoeksapp | mee naar de hosting of vervallen | HKH |
 | Subdomeinen en ftp-accounts | drie subdomeinen aanmaken (`new`, `test`, `dev`), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |

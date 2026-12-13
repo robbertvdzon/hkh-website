@@ -9,22 +9,64 @@ Op hetzelfde adres staat het beheerscherm, onder `/beheer/`.
 Op de server draait de tunnel als container. Die belt zelf naar Cloudflare; er gaat bij de HKH geen
 poort open. Cloudflare neemt de aanroepen van buiten aan en geeft ze door de tunnel door.
 
-De domeinnaam van de HKH blijft waar hij is. Zo wordt het ingericht:
+Daarvoor verhuist het beheer van de regels van de domeinnaam (de DNS) naar Cloudflare. De
+domeinnaam zelf blijft geregistreerd bij de huidige hoster, en de website, de mail en ftp blijven
+daar draaien. Dit is het voorstel; het bestuur moet er nog over beslissen.
 
-1. **Een nieuw domein: `historischekringheemskerk-api.nl`.** De HKH vraagt dit aan en zet het bij
-   Cloudflare. De tunnel hangt aan dit domein. Het kost ongeveer tien euro per jaar.
-2. **`api.historischekringheemskerk.nl` verwijst daarnaartoe.** In het beheer van de domeinnaam van
-   de HKH (DirectAdmin) komt een verwijzing voor `api` bij, met een controleregel waarmee wordt
-   aangetoond dat het domein van de HKH is.
-3. **Cloudflare neemt het adres `api.historischekringheemskerk.nl` aan** en stuurt het verkeer door
-   de tunnel naar `hkh-server`.
+Zo wordt het ingericht:
 
-De site gebruikt alleen `api.historischekringheemskerk.nl`; het beheer staat daar zelf. Het nieuwe domein is de
-kapstok waar de tunnel aan hangt; bezoekers krijgen het niet te zien. De website, de mail en alle
-bestaande regels van de domeinnaam blijven zoals ze zijn.
+1. **Een account bij Cloudflare op naam van de HKH**, met een gedeeld postvak, tweestapscontrole en
+   twee beheerders.
+2. **Alle bestaande regels worden overgenomen.** De lijst komt uit het beheer bij de hoster
+   (DirectAdmin) en wordt regel voor regel naast die van Cloudflare gelegd. Alles staat op "alleen
+   DNS": Cloudflare geeft dan alleen antwoord op de vraag waar iets staat, en het bezoek aan de
+   site en de mail lopen precies als nu.
+3. **De nameservers van de domeinnaam worden gewisseld**, bij de hoster.
+4. **`api` en `api-test` komen erbij** en gaan wél door Cloudflare: die stuurt het verkeer door de
+   tunnel naar `hkh-server`.
+
+Wat het oplevert:
+
+- **Er is geen tweede domein nodig**, en geen omweg waarbij Cloudflare een adres van een ander
+  domein aanneemt. De tunnel aan een adres van het eigen domein is de gewone, veelgebruikte opzet.
+- **De regels worden meteen nagelopen.** Een paar regels voor de mail staan nu niet goed; die
+  worden bij het overnemen rechtgezet.
+- **Bescherming voor de site kan later aan**, per adres. Dat is een aparte beslissing, zie
+  hieronder.
+
+### De overstap
+
+De overstap is één middag werk, maar de volgorde telt:
+
+| Stap | Waarom |
+|---|---|
+| de volledige lijst van regels uit DirectAdmin halen | het overnemen door Cloudflare is een gok; de sleutel voor de mail (DKIM) en het IPv6-adres van de mail ontbreken vaak |
+| de ondertekening van de domeinnaam (DNSSEC) uitzetten bij de hoster, en een dag wachten | staat die nog aan bij het wisselen, dan zijn de site en de mail onbereikbaar |
+| de nameservers wisselen | vanaf dat moment geeft Cloudflare de antwoorden |
+| controleren: site, mail verzenden en ontvangen, ftp, de subdomeinen | alles hoort te werken als ervoor |
+| DNSSEC weer aanzetten, nu bij Cloudflare | met de nieuwe sleutel, die bij de hoster wordt ingevoerd |
+
+De oude regels blijven bij de hoster staan. Teruggaan is de nameservers terugzetten.
+
+### Wat er daarna anders is
+
+- **Nieuwe regels komen bij Cloudflare.** De hosting maakt ze niet meer vanzelf aan: een nieuw
+  subdomein (`new`, `test`, `dev`, zie [hoofdstuk 3](03-hosting.md)) of een nieuwe sleutel voor de
+  mail moet met de hand worden toegevoegd.
+- **Cloudflare ziet de naamvragen voor het hele domein**, en het verkeer van de API. Het bezoek aan
+  de site en de mail niet.
+
+### Later, apart te beslissen: de site door Cloudflare
+
+Cloudflare kan ook de site zelf afschermen (tegen overbelasting en misbruik), door `www` door
+Cloudflare te laten lopen. Dat is gratis, maar het is meer dan een schakelaar: al het bezoek loopt
+dan via Cloudflare, ftp en mail moeten erbuiten blijven, de certificaten van de hosting en de
+bezoekcijfers moeten worden nagelopen, en na een publicatie moet de bewaarde kopie worden ververst.
+Dit hoort niet bij de eerste stap.
 
 Waarom Cloudflare, waar rekening mee te houden is, en welke andere mogelijkheden zijn bekeken
-(waaronder het Duitse NetBird), staat in [bijlage D](bijlage-d-verbinding.md).
+(waaronder een apart domein voor de tunnel en het Duitse NetBird), staat in
+[bijlage D](bijlage-d-verbinding.md).
 
 ## Wat dit voor de site betekent
 
