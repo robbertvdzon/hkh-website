@@ -48,6 +48,11 @@ De overstap is één middag werk, maar de volgorde telt:
 
 De oude regels blijven bij de hoster staan. Teruggaan is de nameservers terugzetten.
 
+De hoster (Vimexx) heeft er zelf een handleiding voor:
+[Hoe kan ik mijn domein aan Cloudflare koppelen?](https://www.vimexx.nl/help/hoe-kan-ik-mijn-domein-aan-cloudflare-koppelen)
+Die beschrijft het overnemen van de regels en het wisselen van de nameservers. DNSSEC staat er niet
+in; dat komt erbij, zoals in de tabel hierboven.
+
 ### Wat er daarna anders is
 
 - **Nieuwe regels komen bij Cloudflare.** De hosting maakt ze niet meer vanzelf aan: een nieuw
