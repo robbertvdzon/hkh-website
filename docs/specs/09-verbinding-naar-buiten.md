@@ -31,6 +31,8 @@ Wat het oplevert:
   domein aanneemt. De tunnel aan een adres van het eigen domein is de gewone, veelgebruikte opzet.
 - **De regels worden meteen nagelopen.** Een paar regels voor de mail staan nu niet goed; die
   worden bij het overnemen rechtgezet.
+- **Nieuwsbrieven.** De HKH wil nieuwsbrieven naar alle leden gaan mailen. Ook daarvoor moeten
+  regels van de domeinnaam worden aangepast; dat kan dan meteen mee.
 - **Bescherming voor de site kan later aan**, per adres. Dat is een aparte beslissing, zie
   hieronder.
 
@@ -46,7 +48,9 @@ De overstap is één middag werk, maar de volgorde telt:
 | controleren: site, mail verzenden en ontvangen, ftp, de subdomeinen | alles hoort te werken als ervoor |
 | DNSSEC weer aanzetten, nu bij Cloudflare | met de nieuwe sleutel, die bij de hoster wordt ingevoerd |
 
-De oude regels blijven bij de hoster staan. Teruggaan is de nameservers terugzetten.
+De oude instellingen worden bewaard: ze blijven bij de hoster staan, en de lijst wordt vooraf
+ook als bestand opgeslagen. Blijken er problemen te zijn, dan kan alles terug naar hoe het was
+door de nameservers terug te zetten.
 
 De hoster (Vimexx) heeft er zelf een handleiding voor:
 [Hoe kan ik mijn domein aan Cloudflare koppelen?](https://www.vimexx.nl/help/hoe-kan-ik-mijn-domein-aan-cloudflare-koppelen)
@@ -96,6 +100,8 @@ leden merken er niets van.
   laten lopen. Zonder de verhuizing is er een tweede domein nodig en een omweg die nog niet is
   uitgeprobeerd.
 - Een paar regels voor de mail staan nu niet goed. Dat trekken we bij de verhuizing meteen recht.
+- We willen nieuwsbrieven naar alle leden gaan mailen. Ook daarvoor moeten regels in de DNS worden
+  aangepast; dat kan dan meteen mee.
 - Cloudflare heeft gratis diensten om een website te beschermen tegen overbelasting en misbruik.
   Die kunnen we later aanzetten als we dat willen; het hoeft niet meteen.
 - Cloudflare is een van de grootste DNS-aanbieders ter wereld, en het is gratis.
@@ -118,8 +124,8 @@ regels overnemen en controleren, en dan de nameservers wisselen. Eén ding staat
 handleiding: de ondertekening van het domein (DNSSEC) staat bij ons aan en moet eerst uit, anders
 zijn de site en de mail tijdelijk onbereikbaar. Dat nemen we mee in de volgorde.
 
-Het is ongeveer een middag werk. De oude regels blijven bij Vimexx staan, dus teruggaan kan
-altijd door de nameservers terug te zetten.
+Het is ongeveer een middag werk. De oude instellingen bewaren we. Blijken er problemen te zijn,
+dan kunnen we helemaal terug naar hoe het was, door de nameservers terug te zetten.
 
 Wat vind je ervan? Ik licht het graag toe.
 
