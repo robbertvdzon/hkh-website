@@ -6,17 +6,16 @@ sjablonen en het JavaScript.
 
 ## Het overzicht
 
-Er worden drie programma's gebouwd. Elk is een Maven-module en wordt een eigen image. Een vierde
+Er worden twee programma's gebouwd. Elk is een Maven-module en wordt een eigen image. Een derde
 module is gedeelde code en wordt niet uitgerold.
 
 | Maven-module | Wat het is | Wordt een image | Draait als container |
 |---|---|---|---|
-| `hkh-server` | de hele API, het beheerscherm, de sjablonen en het opbouwen van de site | ja | `hkh-server-production` en `hkh-server-test` |
-| `hkh-ai` | het programma om de AI heen: neemt een vraag aan, voert haar uit in stappen met Claude Code, levert het antwoord in | ja | `ai-production` en `ai-test` |
+| `hkh-server` | de hele API, het beheerscherm, de sjablonen, het opbouwen van de site en het zoeken met AI | ja | `hkh-server-production` en `hkh-server-test` |
 | `hkh-updater` | de bijwerker: start en vervangt de andere containers, en zet een back-up terug | ja | `updater` |
-| `hkh-contracts` | de afspraken tussen de drie: de vorm van de berichten die ze elkaar sturen | nee | zit in de andere drie |
+| `hkh-contracts` | de afspraken tussen de twee: de vorm van de berichten die ze elkaar sturen | nee | zit in de andere twee |
 
-Alle vier staan in de repository `hkh-website`, onder één bovenliggend Maven-project. Maven is
+Alle drie staan in de repository `hkh-website`, onder één bovenliggend Maven-project. Maven is
 gekozen omdat hkh-workflow en het proefmodel het ook gebruiken.
 
 Twee containers zijn niet van ons en worden dus niet gebouwd: de database (de image van PostgreSQL)
@@ -43,9 +42,6 @@ hkh-website/
       beheer/                 het beheerscherm: HTML, CSS en JavaScript
       db/                     het schema van de database
     Containerfile
-  hkh-ai/
-    src/main/kotlin/
-    Containerfile             met Claude Code erin
   hkh-updater/
     src/main/kotlin/
     Containerfile
@@ -69,25 +65,11 @@ Tien losse Maven-modules zouden vooral meer bestanden en langere bouwtijden geve
 In de image zitten ook de sjablonen, de bestanden van de site en het beheerscherm. Een wijziging
 in een sjabloon of in het beheer is dus een nieuwe versie van `hkh-server`.
 
-### `hkh-ai`
-
-Een klein programma in Kotlin, met Claude Code in dezelfde image. Het doet drie dingen:
-
-- het neemt van `hkh-server` de opdracht aan om een vraag te beantwoorden, of een samenvatting te
-  maken;
-- het verdeelt een vraag in stappen (zoeken, kort antwoord, opzet, hoofdstukken, geheel) en start
-  per stap Claude Code als eigen programma, met het model van die stap en alleen de gereedschappen
-  om in het archief te zoeken ([hoofdstuk 10](10-zoeken-met-ai.md));
-- het houdt een wachtrij van stappen bij, met één grens voor alle stappen samen;
-- het meldt de voortgang, breekt af als de server dat vraagt, en vertelt of de inlog van het
-  abonnement nog werkt.
-
-De API van dit programma staat volledig beschreven in [api/index.html](../api/index.html), onder
-"Ander programma": hoe het werkt, en per adres de functionele en de technische uitleg.
-
-Het is een eigen image omdat het los van `hkh-server` moet kunnen worden bijgewerkt: Claude Code
-krijgt vaak nieuwe versies. Test heeft een eigen container, zodat een nieuwe versie daar eerst wordt
-geprobeerd.
+**Het zoeken met AI zit hierin**, als de module `aisearch`. Het is geen eigen programma: de modellen
+draaien bij een aanbieder, en de server roept ze aan. Een model heeft geen gereedschappen en kan
+niet bij de database; de server zoekt zelf en geeft alleen tekst mee
+([hoofdstuk 10](10-zoeken-met-ai.md)). De aanroep van de aanbieder zit achter één interface, zodat
+de aanbieder te vervangen is zonder de rest te raken.
 
 ### `hkh-updater`
 
@@ -100,21 +82,21 @@ gewijzigd.
 
 ### `hkh-contracts`
 
-Gedeelde code, geen programma. Hierin staat de vorm van de berichten tussen de drie: de opdracht
-aan de AI, de melding van voortgang, de opdracht om een container bij te werken. Zo kunnen server,
-AI en bijwerker niet ongemerkt verschillende dingen verwachten: past het niet, dan mislukt het
+Gedeelde code, geen programma. Hierin staat de vorm van de berichten tussen de twee: de opdracht
+om een container bij te werken, en de logregels van de bijwerker. Zo kunnen server en bijwerker
+niet ongemerkt verschillende dingen verwachten: past het niet, dan mislukt het
 bouwen.
 
 ## Versies en uitrollen
 
 - **Eén nummer voor alles.** "Versie maken" ([hoofdstuk 8](06-08-publiceren-en-omgevingen.md))
-  draait alle tests en bouwt de drie images, alle drie met hetzelfde versienummer. Zo is altijd na
+  draait alle tests en bouwt de twee images, beide met hetzelfde versienummer. Zo is altijd na
   te gaan welke code er draait.
 - **Los uitrollen.** In het technische beheer wordt per container een versie gekozen. Je kunt dus
-  alleen de AI van test naar een nieuwe versie brengen en de rest laten staan.
+  alleen `hkh-server` van test naar een nieuwe versie brengen en de rest laten staan.
 - **Eerst test.** De gewone volgorde is: de container van test, kijken of het werkt, dan die van
   productie.
-- **Niet elke combinatie past.** Verandert een bericht tussen de server en de AI, dan moeten die
+- **Niet elke combinatie past.** Verandert een bericht tussen de server en de bijwerker, dan moeten die
   twee samen naar de nieuwe versie. Het beheer laat bij een versie zien of dat zo is, net als bij
   een versie die de database aanpast.
 

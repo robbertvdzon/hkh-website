@@ -79,101 +79,24 @@ APIS.push({ id: 'workflow', name: 'Workflow', base: '/v1/workflow', color: 'n',
   ] }] });
 
 APIS.push({ id: 'internal', name: 'Intern', base: '/v1/internal', color: 'n',
-  who: 'De andere containers op de Windows-server: de AI en de bijwerker.',
-  access: 'Alleen binnen de server, met een sleutel per container. De tunnel geeft deze API niet door; van buiten bestaat hij niet.',
-  does: 'De AI in het archief laten zoeken en lezen, en de voortgang en het antwoord aannemen. Logregels van de andere containers aannemen.',
-  doesnt: 'Van buiten bereikbaar zijn. Iets anders tonen dan het archief: geen inschrijvingen, geen accounts, geen berichten.',
+  who: 'De bijwerker: de andere container op de Windows-server die iets te melden heeft.',
+  access: 'Alleen binnen de server, met de sleutel van de bijwerker. De tunnel geeft deze API niet door; van buiten bestaat hij niet.',
+  does: 'Logregels van de bijwerker aannemen, zodat alles in één logboek staat.',
+  doesnt: 'Van buiten bereikbaar zijn. Gegevens teruggeven: er is hier niets op te vragen.',
   how: [
-    { h: 'Waarom de AI een eigen API heeft', p: [
-      'De AI draait in een eigen container en kan niet bij de database. Alles wat hij van het archief weet, vraagt hij hier op. Wat deze API niet teruggeeft, kan dus ook niet in een antwoord terechtkomen. Dat is de plek waar de regel voor niet-gepubliceerde stukken wordt afgedwongen.',
-      'De container van de AI kan verder alleen bij de aanbieder van de AI. Hij kan niet het internet op en niet bij de andere containers.',
-      'De AI krijgt alleen de gereedschappen van deze API: zoeken, lezen, voortgang melden en het antwoord inleveren. Hij kan geen opdrachten uitvoeren en geen bestanden lezen. Zo kan een bezoeker hem niet de inlog van het abonnement laten tonen, hoe de vraag ook is gesteld.',
-      'Voordat een antwoord wordt opgeslagen, kijkt de server na of er niets in staat dat op een sleutel of inlog lijkt. Staat dat er wel in, dan mislukt de vraag en komt er een regel in het logboek.'
+    { h: 'Waarom deze API zo klein is', p: [
+      'De bijwerker heeft geen database. Wat hij te melden heeft (een nieuwe versie gestart, een herstart van Windows), stuurt hij hierheen.',
+      'Het zoeken met AI gebruikt deze API niet. De AI is geen eigen container: het is een onderdeel van `hkh-server`, dat zelf in het archief zoekt en de modellen bij de aanbieder aanroept. Hoe dat werkt, staat bij de Techniek-API.'
     ] },
-    { h: 'Een vraag, van de kant van de AI', steps: [
-      '`hkh-server` geeft de container van de AI een opdracht: het nummer van de vraag, de vraag, het eerdere gesprek en de regels. Dat is een aanroep van de server naar de AI (`POST /v1/runs` van `hkh-ai`), en hoort dus niet bij deze API.',
-      'De AI zoekt in het archief (`GET /archive/items`), leest de stukken die ertoe doen (`GET …/text`), en meldt tussendoor wat hij doet (`PUT …/progress`).',
-      'De AI levert eerst het korte antwoord in, met de bronnen (`PUT …/quick-answer`). De bezoeker ziet het meteen.',
-      'Daarna schrijft de AI het uitgebreide antwoord, eventueel in hoofdstukken die tegelijk worden geschreven en daarna tot één geheel worden gemaakt. Dat levert hij in met `PUT …/document`. Lukt het niet, dan meldt hij dat (`PUT …/failure`).',
-      'Na afloop meldt `hkh-ai` wat de vraag heeft verbruikt, per stap (`POST /ai/usage`).',
-      'Krijgt de AI op een van zijn aanroepen 409, dan is de vraag afgebroken en stopt hij.'
-    ] },
-    { h: 'Wat de AI van een niet-gepubliceerd stuk ziet', p: [
-      'Een niet-gepubliceerd stuk dat geen Heemskring is, bestaat hier niet: zoeken vindt het niet en opvragen geeft 404.',
-      'Voor een nummer van Heemskring dat nog niet vrij is, hangt het af van wie de vraag stelde. Kwam de vraag van een medewerker, dan krijgt de AI het hele stuk, met de tekst, en mag hij eruit citeren. Kwam de vraag van een gewone bezoeker, dan bepaalt de instelling van de technisch beheerder wat de AI krijgt. Bij `off`: niets, zoals elk ander niet-gepubliceerd stuk. Bij `find_only`: de AI vindt het stuk en krijgt de titel, de datering en een korte samenvatting, maar niet de tekst. Bij `free`: ook de tekst.',
-      'Bij `find_only` kan de AI de tekst dus niet citeren, ook niet als een bezoeker daar gericht om vraagt: hij heeft hem nooit gekregen.',
-      'De AI stuurt bij elke aanroep het nummer mee van de vraag waar hij aan werkt. De server kijkt daarmee zelf na of de vraag van een medewerker kwam; de AI kan dat niet opgeven of veranderen.'
-    ] },
-    { h: 'Sleutels', p: [
-      'De AI en de bijwerker hebben elk een eigen sleutel. Met de sleutel van de AI zijn alleen de adressen voor het archief, de vragen en de logregels te gebruiken; met die van de bijwerker alleen de logregels.',
-      'Test en productie hebben elk een eigen container van de AI, met een eigen sleutel. De AI van test kan alleen de Interne API van test aanroepen, en die van productie alleen die van productie.'
+    { h: 'De sleutel', p: [
+      'De bijwerker heeft een eigen sleutel per omgeving. Daarmee is alleen dit ene adres te gebruiken.'
     ] }
   ],
-  sections: [{ title: 'Het archief, voor de AI', eps: [
-    { m: 'GET', p: '/archive/items', t: 'Zoeken in het archief', types: ['archiveItem'],
-      f: ['Dezelfde zoekmachine als voor bezoekers, met de ruimere regel: nummers van Heemskring die nog niet vrij zijn, doen mee als de instelling dat toelaat. Ze krijgen `public` = `false` mee.', 'Anders dan bij bezoekers hoeven niet alle woorden voor te komen; de best passende stukken staan bovenaan.'],
-      tech: ['Zoekt in `archive_items` met de zoekindex van PostgreSQL.', 'De voorwaarde is hier: gepubliceerd, of Heemskring terwijl de vraag van een medewerker kwam of de instelling niet `off` is. Of de vraag van een medewerker kwam, leest de server uit `questions` bij het meegestuurde nummer. Die voorwaarde staat in de code van deze API en is niet met een parameter te veranderen.', 'Het fragment bij een Heemskring-stuk komt bij `find_only` uit de samenvatting, niet uit de tekst.'],
-      q: [{ name: 'question', desc: 'het nummer van de vraag of de taak waar de AI aan werkt; verplicht' }, { name: 'q', desc: 'de zoekwoorden; verplicht' }, { name: 'collection', desc: 'beperken tot één collectie' }, { name: 'from', desc: 'vanaf dit jaar' }, { name: 'to', desc: 'tot en met dit jaar' }, { name: 'limit', desc: 'het aantal uitkomsten; standaard 20, ten hoogste 50' }],
-      res: { items: [{ collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', snippet: '… werd in 1911 opgericht …', public: true, parts: 4 }] }, codes: [C.ok, C.unauth, C.bad] },
-    { m: 'GET', p: '/archive/items/{collection}/{number}', t: 'Eén stuk, zonder de tekst', pp: { collection: 'collection', number: 'number' }, types: ['archiveItem'],
-      f: ['De gegevens van het stuk, met de samenvatting en de trefwoorden als die er zijn. De tekst komt apart, in delen, zodat de AI alleen leest wat nodig is.'],
-      tech: ['Leest één rij uit `archive_items`.', 'Dezelfde voorwaarde als bij zoeken; wat de AI niet mag zien, geeft 404.'],
-      q: [{ name: 'question', desc: 'het nummer van de vraag of de taak waar de AI aan werkt; verplicht' }],
-      res: Object.assign({}, itemFull, { summary: null, keywords: [], public: true, parts: 1 }),
-      resF: { summary: 'de samenvatting die de AI eerder van dit stuk maakte; `null` bij korte stukken en als hij er nog niet is', keywords: 'de trefwoorden die de AI eerder bij dit stuk maakte' },
-      codes: [C.ok, C.unauth, [404, 'bestaat niet, of bestaat voor de AI niet']] },
-    { m: 'GET', p: '/archive/items/{collection}/{number}/text', t: 'De tekst van een stuk, in delen', pp: { collection: 'collection', number: 'number' },
-      f: ['Lange stukken zijn in delen van ongeveer drie bladzijden geknipt. De AI vraagt de delen op die hij nodig heeft.', 'Voor een nummer van Heemskring dat nog niet vrij is, geeft dit adres een gewone bezoeker bij de instelling `find_only` geen tekst. Bij een vraag van een medewerker, en bij het maken van een samenvatting, wel.'],
-      tech: ['Leest één rij uit `archive_text_parts`.', 'De delen worden bij het inlezen van het archief gemaakt, op de grens van een alinea.'],
-      q: [{ name: 'question', desc: 'het nummer van de vraag of de taak waar de AI aan werkt; verplicht' }, { name: 'part', desc: 'het deel, vanaf 1; standaard 1' }],
-      res: { collection: 'artikelen', number: 318, part: 1, parts: 4, text: 'De veiling van Heemskerk werd in 1911 opgericht door …' },
-      resF: { collection: 'de collectie', number: 'het nummer van het stuk', part: 'het deel dat dit is', parts: 'hoeveel delen er zijn', text: 'de tekst van dit deel, zonder opmaak' },
-      codes: [C.ok, C.unauth, [403, 'een nummer van Heemskring dat nog niet vrij is, bij een vraag van een gewone bezoeker en de instelling `find_only` (code `not_public_yet`)'], [404, 'het stuk of het deel bestaat niet, of bestaat voor de AI niet']] },
-    { m: 'PUT', p: '/archive/items/{collection}/{number}/summary', t: 'De samenvatting en trefwoorden van een lang stuk inleveren', pp: { collection: 'collection', number: 'number' }, status: 204,
-      f: ['Los van vragen van bezoekers maakt de AI \'s nachts van nieuwe lange stukken een samenvatting en trefwoorden. Daarmee worden die stukken beter gevonden. Hier levert hij het resultaat in.',
-          'De uitkomsten over de ruim vijfduizend lange stukken uit het proefmodel worden bij de overgang één keer overgenomen; dit adres is voor wat er daarna bij komt.'],
-      tech: ['De server geeft de opdracht zelf, \'s nachts, voor alle stukken die wachten. Er is geen grens aan het aantal; het verbruik is te volgen in het technische beheer.', 'Op test gebeurt dit gewoonlijk niet: test neemt de samenvattingen over van productie. Alleen als test zelf inleest, maakt de AI van test ze, tot de ingestelde grens.', 'Zet de samenvatting en de trefwoorden in `archive_items` en werkt de zoekindex bij.',
-             'Voor een niet-gepubliceerd stuk dat geen Heemskring is, wordt geen opdracht gegeven; inleveren geeft dan 404.'],
-      body: { summary: 'Het artikel beschrijft de oprichting van de veiling in 1911 en de eerste jaren …', keywords: ['veiling', 'tuinbouw', 'aardbeien'] },
-      bodyF: { summary: 'de samenvatting; ten hoogste 2.000 tekens', keywords: 'ten hoogste twintig trefwoorden' }, codes: [C.none, C.unauth, C.invalid, C.notfound] }
-  ] }, { title: 'Voortgang en antwoord', eps: [
-    { m: 'PUT', p: '/ai/questions/{id}/progress', t: 'Wat de AI nu doet', pp: { id: 'questionInt' }, status: 204,
-      f: ['De bezoeker die wacht, ziet dit. `hkh-ai` meldt het bij elke nieuwe stap: de fase, een zin in gewone woorden, en bij het schrijven van hoofdstukken de lijst van hoofdstukken met hoe ver elk is.', 'Is de vraag intussen afgebroken, dan is het antwoord 409 en stopt de AI.'],
-      tech: ['Zet de fase, de tekst en de onderdelen in `questions`. Alleen de laatste stand wordt bewaard.', 'De teksten worden als gewone tekst behandeld en afgekapt: de zin op 200 tekens, een titel op 100.', 'Verhoogt de teller van het gesprek, zodat een wachtende aanroep van de site meteen antwoord krijgt.'],
-      body: aiProgress, opt: ['parts'], bodyF: { phase: '`searching`, `quick`, `document`, `chapters` of `merging`', text: 'één korte zin, in het Nederlands', parts: 'bij `chapters`: de hoofdstukken; ten hoogste tien', 'parts[].title': 'de titel van het hoofdstuk', 'parts[].status': '`waiting`, `running` of `done`' },
-      codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is afgebroken of al klaar; de AI moet stoppen'], C.notfound] },
-    { m: 'PUT', p: '/ai/questions/{id}/quick-answer', t: 'Het korte antwoord, met de bronnen', pp: { id: 'questionInt' }, status: 204,
-      f: ['De AI levert het korte antwoord in. De bezoeker ziet het meteen; de vraag houdt de status `running`, want het uitgebreide antwoord komt nog.', 'Elke bron moet een stuk zijn dat de AI via deze API heeft kunnen zien. De server controleert dat opnieuw en vertrouwt niet op wat de AI opgeeft.'],
-      tech: ['Schrijft in één transactie een rij in `answers` met het korte antwoord, en de bronnen in `answer_sources`. Het uitgebreide antwoord krijgt de status `writing`.', 'Per bron zoekt de server het stuk op en bepaalt zelf of het openbaar is. Een bron die niet bestaat of die de AI niet had mogen zien, wordt weggelaten en in `log_events` gemeld.',
-             'Kijkt na of er niets in staat dat op een sleutel of inlog lijkt.', 'Het antwoord wordt als Markdown bewaard; bij het tonen staat de site alleen opmaak toe, geen HTML.'],
-      body: { text: 'De veiling werd opgericht in **1911**, door een groep tuinders uit Heemskerk.', sources: [{ collection: 'artikelen', number: 318, quote: '… werd in 1911 opgericht door …' }] },
-      bodyF: { text: 'het korte antwoord, als Markdown; ten hoogste 2.000 tekens', sources: 'de stukken waarop het antwoord steunt; mag leeg zijn', 'sources[].collection': 'de collectie van het stuk', 'sources[].number': 'het nummer van het stuk', 'sources[].quote': 'de passage waarop het antwoord steunt; ten hoogste 500 tekens' },
-      codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is afgebroken, of het korte antwoord is er al'], C.notfound] },
-    { m: 'PUT', p: '/ai/questions/{id}/document', t: 'Het uitgebreide antwoord, met de bronnen', pp: { id: 'questionInt' }, status: 204,
-      f: ['De AI levert het uitgebreide antwoord in: één document met koppen. Is er in hoofdstukken gewerkt, dan is dit het geheel dat er na afloop van is gemaakt; de losse hoofdstukken worden niet ingeleverd.', 'De bronnen hier vullen die van het korte antwoord aan. De vraag krijgt de status `answered`.'],
-      tech: ['Zet het document bij de rij in `answers`, voegt de nieuwe bronnen toe in `answer_sources`, en zet de vraag op `answered`.', 'Dezelfde controle van de bronnen en op sleutels als bij het korte antwoord.', 'Kan alleen na het korte antwoord.'],
-      body: { text: '## De oprichting in 1911\n\nIn het voorjaar van 1911 …', sources: [{ collection: 'artikelen', number: 318, quote: '… werd in 1911 opgericht door …' }] },
-      bodyF: { text: 'het uitgebreide antwoord, als Markdown met koppen; ten hoogste 40.000 tekens', sources: 'de stukken waarop het document steunt', 'sources[].collection': 'de collectie van het stuk', 'sources[].number': 'het nummer van het stuk', 'sources[].quote': 'de passage waarop het document steunt; ten hoogste 500 tekens' },
-      codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is afgebroken of al beantwoord, of het korte antwoord is er nog niet'], C.notfound] },
-    { m: 'PUT', p: '/ai/questions/{id}/failure', t: 'Melden dat een vraag niet is gelukt', pp: { id: 'questionInt' }, status: 204,
-      f: ['Voor als de AI de vraag niet kan afmaken: de limiet van het abonnement is bereikt, de inlog is verlopen, of er ging iets mis. De vraag krijgt de status `failed` en de bezoeker ziet een uitleg in gewone woorden.', 'Is het korte antwoord er al, dan blijft dat staan: de vraag krijgt de status `answered` en het uitgebreide antwoord de status `failed`. De bezoeker ziet dat het uitgebreide antwoord niet is gelukt.'],
-      tech: ['Zet de vraag in `questions` op `failed`. De uitleg voor de bezoeker kiest de server bij de reden; de technische melding gaat naar `log_events`.', 'Bij `limit_reached` of `login_expired` zet de server de vraagbaak op niet beschikbaar tot de AI weer werkt, zodat nieuwe vragen meteen een duidelijk antwoord krijgen.'],
-      body: { reason: 'limit_reached', detail: 'weeklimiet bereikt; herstelt op 15 maart' }, opt: ['detail'],
-      bodyF: { reason: '`limit_reached` (de limiet van het abonnement), `login_expired` (de inlog werkt niet meer) of `error` (iets anders)', detail: 'de technische melding, voor het logboek' },
-      codes: [C.none, C.unauth, C.invalid, [409, 'de vraag is al afgesloten'], C.notfound] }
-    ,{ m: 'POST', p: '/ai/usage', t: 'Melden wat een opdracht heeft verbruikt', status: 204,
-      f: ['Na elke opdracht meldt `hkh-ai` wat ze heeft verbruikt: het harnas, de aanbieder, en per stap het model, de tokens, het bedrag, de duur en het geheugen. Ook bij een opdracht die is mislukt of afgebroken; die heeft ook verbruikt.', 'Hiermee toont het technische beheer wat de AI kost: per vraag, per dag en per soort werk.'],
-      tech: ['Schrijft een rij in `ai_usage` met het totaal, en een rij per stap in `ai_usage_steps`. Bij een vraag staat het nummer van de vraag erbij; bij een samenvatting het stuk.', 'Nog een keer dezelfde opdracht melden vervangt de eerdere rij.', 'Het bedrag wordt opgeslagen zoals het is gemeld. De server rekent zelf niets uit met prijzen.'],
-      body: { runId: 'run_41', kind: 'question', questionId: 'qst_2', item: null, outcome: 'answered', seconds: 96, memoryMb: 930, profile: 'visitors', harness: 'claude-code', harnessVersion: '2.4.1', provider: 'anthropic', total: aiTotal, steps: [aiStep] }, opt: ['questionId', 'item', 'profile'],
-      bodyF: Object.assign({ runId: 'het nummer van de opdracht bij `hkh-ai`', kind: '`question` of `summary`', questionId: 'bij `question`: het nummer van de vraag', item: 'bij `summary`: het stuk, met `collection` en `number`', outcome: '`answered` (alles ingeleverd), `quick_only` (alleen het korte antwoord), `failed` of `none`',
-               seconds: 'hoe lang de opdracht liep, van begin tot eind', memoryMb: 'het hoogste geheugen van alle stappen samen, in MB', profile: 'de set modellen waarmee is gewerkt: `staff`, `visitors` of `budget`',
-               total: 'het totaal over alle stappen', steps: 'één regel per stap, in de volgorde waarin ze begonnen. Een stap is vaak meer dan één aanroep van het model; het aantal staat erbij' }, aiUsageHeadF, pre('total.', aiTotalF), pre('steps[].', aiStepF)),
-      codes: [C.none, C.unauth, C.invalid] }
-  ] }, { title: 'Logregels', eps: [
+  sections: [{ title: 'Logregels', eps: [
     { m: 'POST', p: '/log-events', t: 'Gebeurtenissen melden voor het logboek', status: 204,
-      f: ['De AI en de bijwerker hebben geen eigen database. Wat zij te melden hebben, sturen ze hierheen, zodat alles in één logboek staat dat het technische beheer kan lezen.', 'De bijwerker geeft langs deze weg ook door wat Windows meldt, zoals een herstart na updates.'],
-      tech: ['Schrijft de regels in `log_events`. Het onderdeel wordt bepaald door de sleutel waarmee is aangeroepen, niet door wat er in de aanroep staat.', 'Is de server niet bereikbaar, dan bewaren de containers hun regels en sturen ze later.'],
+      f: ['De bijwerker heeft geen eigen database. Wat hij te melden heeft, stuurt hij hierheen, zodat alles in één logboek staat dat het technische beheer kan lezen.', 'Langs deze weg geeft hij ook door wat Windows meldt, zoals een herstart na updates.'],
+      tech: ['Schrijft de regels in `log_events`. Het onderdeel wordt bepaald door de sleutel waarmee is aangeroepen, niet door wat er in de aanroep staat.', 'Is de server niet bereikbaar, dan bewaart de bijwerker zijn regels en stuurt ze later.'],
       body: { events: [{ at: '2027-03-12T03:02:00+01:00', level: 'info', text: 'updates geïnstalleerd, herstart; alle containers terug om 03:04', source: 'windows' }] }, opt: ['events[].source'],
-      bodyF: { events: 'de gebeurtenissen; ten hoogste vijfhonderd per aanroep', 'events[].at': 'wanneer', 'events[].level': '`info`, `warning` of `error`', 'events[].text': 'de melding', 'events[].source': 'alleen voor de bijwerker: `windows` als de melding van Windows komt' },
+      bodyF: { events: 'de gebeurtenissen; ten hoogste vijfhonderd per aanroep', 'events[].at': 'wanneer', 'events[].level': '`info`, `warning` of `error`', 'events[].text': 'de melding', 'events[].source': '`windows` als de melding van Windows komt; anders weglaten' },
       codes: [C.none, C.unauth, C.invalid] }
   ] }] });

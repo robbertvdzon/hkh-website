@@ -19,10 +19,10 @@ werkt de keuze uit: de eisen, welke Windows, en wat het naar schatting kost.
 | Noodvoeding (UPS) | met usb-aansluiting naar de pc | de pc sluit zichzelf netjes af bij een lange stroomstoring |
 | Instelling | vanzelf opstarten als de stroom terugkomt | anders blijft de server uit na een storing |
 
-**Geheugen.** Er draaien acht containers: twee keer het programma, twee keer de database, twee keer
-de AI, de tunnel en de bijwerker. Elke vraag aan de AI die loopt, is een eigen programma dat geheugen gebruikt, en er mogen
-er tien tot dertig tegelijk lopen ([hoofdstuk 10](10-zoeken-met-ai.md)). Hoeveel dat kost, wordt
-gemeten voordat de server wordt gekocht.
+**Geheugen.** Er draaien zes containers: twee keer het programma, twee keer de database, de tunnel
+en de bijwerker. De AI draait niet op de server: de modellen staan bij een aanbieder, en een
+aanroep kost naar verwachting weinig geheugen ([hoofdstuk 10](10-zoeken-met-ai.md)). Dat wordt
+gemeten voordat de server wordt gekocht; valt het mee, dan is minder geheugen ook genoeg.
 
 **Eén SSD, geen spiegeling.** Twee SSD's in spiegeling zijn overwogen en afgevallen:
 

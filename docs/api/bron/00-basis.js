@@ -22,21 +22,21 @@ const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', que
 const aiProgress = { phase: 'chapters', text: 'Schrijft hoofdstuk 2 van 3', parts: [{ title: 'De oprichting in 1911', status: 'done' }, { title: 'De eerste jaren', status: 'running' }, { title: 'De veiling na de oorlog', status: 'waiting' }] };
 // het verbruik van de AI: het totaal van een opdracht, en één stap daaruit
 const pre = (p, d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [p + k, v]));
-const aiModels = { search: 'claude-haiku-5-5', quick: 'claude-sonnet-5-5', document: 'claude-opus-5-5', chapter: 'claude-sonnet-5-5', merge: 'claude-opus-5-5' };
-const aiTotal = { inputTokens: 21400, cacheReadTokens: 96000, cacheWriteTokens: 7200, outputTokens: 9100, reasoningTokens: 2300, modelCalls: 31, toolCalls: 14, costUsd: 0.86, costSource: 'harness' };
-const aiStep = { step: 'chapter', part: 'De oprichting in 1911', model: 'claude-sonnet-5-5', upstreamProvider: null, status: 'done', waitSeconds: 2, seconds: 22, modelSeconds: 19, memoryMb: 310,
-  inputTokens: 3100, cacheReadTokens: 12400, cacheWriteTokens: 900, outputTokens: 1450, reasoningTokens: 300, modelCalls: 3, toolCalls: 2, stopReason: 'end', costUsd: 0.09 };
+const aiModels = { search: 'google/gemini-3.8-flash', quick: 'anthropic/claude-haiku-5.5', document: 'anthropic/claude-sonnet-5.5', chapter: 'anthropic/claude-haiku-5.5', merge: 'anthropic/claude-sonnet-5.5' };
+const aiTotal = { inputTokens: 21400, cacheReadTokens: 96000, cacheWriteTokens: 7200, outputTokens: 9100, reasoningTokens: 2300, modelCalls: 9, searches: 3, costUsd: 0.06 };
+const aiStep = { step: 'chapter', part: 'De oprichting in 1911', model: 'anthropic/claude-haiku-5.5', upstreamProvider: 'anthropic', status: 'done', waitSeconds: 2, seconds: 11, firstTextSeconds: 1.4,
+  inputTokens: 15500, cacheReadTokens: 0, cacheWriteTokens: 0, outputTokens: 1450, reasoningTokens: 0, modelCalls: 1, searches: 0, stopReason: 'end', costUsd: 0.012 };
 const aiTokensF = {
-  inputTokens: 'het aantal tokens naar het model dat niet uit de tussenopslag kwam', cacheReadTokens: 'het aantal tokens naar het model dat uit de tussenopslag van de aanbieder kwam; die zijn veel goedkoper. `null` als het harnas dat niet meldt',
-  cacheWriteTokens: 'het aantal tokens dat in de tussenopslag is gezet; `null` als het harnas dat niet meldt', outputTokens: 'het aantal tokens dat het model schreef, met het nadenken erbij', reasoningTokens: 'hoeveel daarvan nadenken was; `null` als het harnas dat niet meldt',
-  modelCalls: 'hoe vaak het model is aangeroepen', toolCalls: 'hoe vaak een gereedschap is gebruikt: zoeken of lezen', costUsd: 'het bedrag in dollars; `null` als het niet bekend is' };
-const aiTotalF = Object.assign({}, aiTokensF, { costSource: 'waar het bedrag vandaan komt: `harness` (door het harnas uitgerekend tegen de losse prijs; op het abonnement niet in rekening gebracht) of `provider` (door de aanbieder werkelijk in rekening gebracht)' });
+  inputTokens: 'het aantal tokens naar het model dat niet uit de tussenopslag kwam', cacheReadTokens: 'het aantal tokens naar het model dat uit de tussenopslag van de aanbieder kwam; die zijn veel goedkoper. `null` als de aanbieder dat niet meldt',
+  cacheWriteTokens: 'het aantal tokens dat in de tussenopslag is gezet; `null` als de aanbieder dat niet meldt', outputTokens: 'het aantal tokens dat het model schreef, met het nadenken erbij', reasoningTokens: 'hoeveel daarvan nadenken was; `null` als de aanbieder dat niet meldt',
+  modelCalls: 'hoe vaak een model is aangeroepen', searches: 'hoe vaak de server in het archief heeft gezocht', costUsd: 'het bedrag in dollars dat de aanbieder in rekening brengt; `null` als de aanbieder het niet heeft gemeld' };
+const aiTotalF = aiTokensF;
 const aiStepF = Object.assign({
-  step: 'de soort stap: `search` (zoeken en lezen in het archief), `quick` (het korte antwoord), `document` (de opzet van het uitgebreide antwoord, of het hele document als er niet in hoofdstukken wordt gewerkt), `chapter` (één hoofdstuk), `merge` (van de hoofdstukken één geheel maken) of `summary` (een samenvatting van een stuk)',
-  part: 'bij `chapter`: de titel van het hoofdstuk; anders `null`', model: 'de precieze naam van het model voor deze stap, zoals de aanbieder hem teruggeeft', upstreamProvider: 'bij een tussenpersoon als OpenRouter: het bedrijf dat het model werkelijk heeft gedraaid; anders `null`',
-  status: '`waiting` (wacht op een vrije plek), `running`, `done`, `stopped` of `failed`', waitSeconds: 'hoe lang de stap op een vrije plek heeft gewacht', seconds: 'hoe lang de stap liep', modelSeconds: 'hoeveel daarvan wachten op het model was',
-  memoryMb: 'het hoogste geheugen van het programma van deze stap, in MB', stopReason: 'waarom de stap eindigde: `end` (klaar), `stopped` (afgebroken), `timeout`, `limit` (de limiet of het tegoed is op) of `error`; `null` zolang hij loopt' }, aiTokensF);
-const aiUsageHeadF = { harness: 'het harnas: het programma dat het model aanstuurt en de gereedschappen aanbiedt, bijvoorbeeld `claude-code`', harnessVersion: 'de versie van het harnas', provider: 'bij wie de modellen zijn afgenomen: `anthropic` (het abonnement) of bijvoorbeeld `openrouter`' };
+  step: 'de soort stap: `search` (het zoekplan: het model bepaalt de zoektermen, de server zoekt), `quick` (het korte antwoord), `document` (de opzet van het uitgebreide antwoord, of het hele document als er niet in hoofdstukken wordt gewerkt), `chapter` (één hoofdstuk), `merge` (van de hoofdstukken één geheel maken) of `summary` (een samenvatting van een stuk)',
+  part: 'bij `chapter`: de titel van het hoofdstuk; anders `null`', model: 'de precieze naam van het model voor deze stap, zoals de aanbieder hem teruggeeft', upstreamProvider: 'het bedrijf dat het model werkelijk heeft gedraaid, zoals OpenRouter het meldt; `null` als dat niet bekend is',
+  status: '`waiting` (wacht op een vrije plek), `running`, `done`, `stopped` of `failed`', waitSeconds: 'hoe lang de stap op een vrije plek heeft gewacht', seconds: 'hoe lang de stap liep', firstTextSeconds: 'na hoeveel seconden de eerste tekst van het model binnenkwam; `null` als er niets kwam',
+  stopReason: 'waarom de stap eindigde: `end` (klaar), `stopped` (afgebroken), `timeout`, `limit` (het tegoed of de limiet bij de aanbieder is op) of `error`; `null` zolang hij loopt' }, aiTokensF);
+const aiUsageHeadF = { provider: 'bij wie de modellen zijn afgenomen: `openrouter`' };
 const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', revision: 14, questions: [question] };
 const pageContent = { intro: 'De geschiedenis van Heemskerk …', openingHours: 'Dinsdag 10.00 – 12.00 uur', address: 'Voorbeeldstraat 1, Heemskerk',
   phone: '0251 000 000', heroMediaId: 'med_88' };
@@ -98,7 +98,7 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
 const aiSettings = { profiles: { staff: Object.assign({}, aiModels, { quick: 'claude-opus-5-5', chapter: 'claude-opus-5-5' }), visitors: aiModels, budget: { search: 'claude-haiku-5-5', quick: 'claude-haiku-5-5', document: 'claude-sonnet-5-5', chapter: 'claude-haiku-5-5', merge: 'claude-sonnet-5-5' } },
-  limits: { visitorsPerPersonPerDay: 15, staffPerPersonPerDay: null, totalPerDay: 200, totalPerWeek: 1000, closeAtPerDay: 400 }, document: { mode: 'chapters', maxChapters: 6 },
+  limits: { visitorsPerPersonPerDay: 15, staffPerPersonPerDay: null, totalPerDay: 200, totalPerWeek: 1000, closeAtPerDay: 400, closeAtCostPerDayUsd: 5.00 }, document: { mode: 'chapters', maxChapters: 6 },
   concurrent: 10, parallelSteps: 10, maxSeconds: 600, perAddressPerQuarter: 10, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
@@ -147,9 +147,7 @@ const PP = {
   fileNameWf: ['de naam van het bestand, zonder map', 'sessie.json', 'Het laatste deel van het pad uit het verzoek. Bij een maplijst: `listing.txt`.'],
   backup: ['het nummer van de back-up', 'bck_20270312', 'Uit `GET /v1/technical/backups`.'],
   restore: ['het nummer van de keer terugzetten', 'rst_4', 'Uit het antwoord op het starten van het terugzetten.'],
-  refresh: ['het nummer van de keer vullen', 'rfr_3', 'Uit het antwoord op het starten, of uit de lijst.'],
-  aiRun: ['het nummer van de opdracht', 'run_41', 'Uit het antwoord op `POST /v1/runs` van hkh-ai.'],
-  questionInt: ['het nummer van de vraag', 'qst_2', 'hkh-server geeft het mee in de opdracht aan de container van de AI.']
+  refresh: ['het nummer van de keer vullen', 'rfr_3', 'Uit het antwoord op het starten, of uit de lijst.']
 };
 
 // ---------- uitleg bij de velden. Eerst wat overal hetzelfde betekent, daarna per soort ding.
@@ -271,7 +269,7 @@ const T = {
     upload: 'het sturen naar de hosting dat bij deze publicatie hoorde; `null` zolang het niet is begonnen', 'upload.id': 'het nummer, voor het technische beheer', 'upload.files': 'hoeveel bestanden er zijn gestuurd', 'upload.seconds': 'hoe lang het sturen duurde'
   },
   container: {
-    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `ai-production`, `ai-test`, `tunnel` of `updater`', label: 'de naam in gewone woorden',
+    name: 'de vaste naam: `hkh-server-production`, `hkh-server-test`, `database-production`, `database-test`, `tunnel` of `updater`', label: 'de naam in gewone woorden',
     running: 'of de container nu draait', version: 'de versie die nu draait', since: 'sinds wanneer deze versie draait', availableVersion: 'de nieuwste versie die klaarstaat, of `null` als de container bij is',
     lastUpdate: 'de laatste keer bijwerken, of `null`', 'lastUpdate.id': 'het nummer van die update', 'lastUpdate.status': '`running`, `succeeded`, `rolled_back` of `failed`'
   },
@@ -330,8 +328,9 @@ const T = {
     limits: 'de grenzen. Er wordt per vraag geteld. `null` is: geen grens', 'limits.visitorsPerPersonPerDay': 'zoveel vragen per bezoeker met de gewone set; daarna de zuinige. De 24 uur beginnen bij de eerste vraag. Wie is ingelogd, wordt geteld per account; anders per internetadres',
     'limits.staffPerPersonPerDay': 'hetzelfde voor een medewerker; `null` is: een medewerker wordt nooit afgeschaald', 'limits.totalPerDay': 'alle vragen samen op een kalenderdag; daarboven krijgen bezoekers de zuinige set. Vragen van medewerkers tellen mee, maar medewerkers worden hierdoor niet afgeschaald',
     'limits.totalPerWeek': 'hetzelfde per week, van maandag tot maandag', 'limits.closeAtPerDay': 'de harde bodem: boven dit aantal vragen op een dag gaat de vraagbaak voor bezoekers dicht tot middernacht, met een uitleg',
+    'limits.closeAtCostPerDayUsd': 'de harde bodem in geld: is er op een dag meer dan dit bedrag verbruikt, dan gaat de vraagbaak voor bezoekers dicht tot middernacht. Daarnaast staat er bij de aanbieder een limiet op de sleutel zelf',
     'document': 'hoe het uitgebreide antwoord wordt gemaakt', 'document.mode': '`single` (één model schrijft het hele document) of `chapters` (eerst de opzet, dan elk hoofdstuk apart en tegelijk, en daarna maakt een model er één geheel van)', 'document.maxChapters': 'bij `chapters`: het grootste aantal hoofdstukken; 2 tot 10',
-    concurrent: 'hoeveel vragen er tegelijk in behandeling mogen zijn; de rest wacht in de wachtrij van de server. Standaard 10; in te stellen van 1 tot 30', parallelSteps: 'hoeveel stappen van de AI er tegelijk mogen lopen, over alle vragen samen. Elke lopende stap is een eigen programma in de container van de AI. Wat er meer is, wacht in de wachtrij van `hkh-ai`. De waarde wordt bepaald na de meting; in te stellen van 1 tot 30',
+    concurrent: 'hoeveel vragen er tegelijk in behandeling mogen zijn; de rest wacht in de wachtrij van de server. Standaard 10; in te stellen van 1 tot 30', parallelSteps: 'hoeveel aanroepen van een model er tegelijk mogen lopen, over alle vragen samen. Wat er meer is, wacht in een wachtrij in de server, waarin het zoekplan en het korte antwoord voorgaan. Een aanroep kost weinig geheugen; de grens is er voor het geld en voor de limieten van de aanbieder. De waarde wordt bepaald na de meting; in te stellen van 1 tot 50',
     maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Is het korte antwoord er dan al, dan blijft dat staan',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',

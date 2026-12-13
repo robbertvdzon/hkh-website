@@ -30,9 +30,9 @@
 
 ## 12. Stappen
 
-1. **Proef en server.** Eerst op een willekeurige Windows-computer proberen: Podman, een container
-   met Claude Code op het abonnement, en vanzelf starten na een herstart. Ook: meten wat een vraag
-   aan de AI kost bij 1 tot 30 vragen tegelijk ([hoofdstuk 10](10-zoeken-met-ai.md)). Daarna de server kopen en
+1. **Proef en server.** Eerst op een willekeurige Windows-computer proberen: Podman, de
+   containers, en vanzelf starten na een herstart. Ook: meten wat de AI aan geheugen en geld kost
+   bij 1 tot 30 aanroepen tegelijk ([hoofdstuk 10](10-zoeken-met-ai.md)). Daarna de server kopen en
    inrichten: de nieuwe repository `hkh-website` met een leeg `hkh-server`, de containers, de
    bijwerker en de back-up. Tegelijk: de map
    `dev` op de hosting, en publiceren daarheen vanaf de eigen computer.
@@ -63,7 +63,7 @@ dan bij de HKH en niet meer thuis.
 | Onderwerp | Vraag | Wie |
 |---|---|---|
 | Verbinding naar buiten | het domein `historischekringheemskerk-api.nl` aanvragen op naam van de HKH; een account bij Cloudflare op naam van de HKH; de verwijzing voor `api` in het beheer van de domeinnaam ([hoofdstuk 9](09-verbinding-naar-buiten.md)) | HKH en de beheerder van de hosting |
-| Zoeken met AI | welke vorm van het Claude-abonnement; staan de voorwaarden gebruik via de website toe | HKH |
+| Zoeken met AI | de voorwaarden van OpenRouter voor teksten die niet openbaar zijn; welke modellen per stap; hoe het tegoed wordt betaald en aangevuld | HKH |
 | Onderzoeksapp | mee naar de hosting of vervallen | HKH |
 | Subdomeinen en ftp-accounts | drie subdomeinen aanmaken (`new`, `test`, `dev`), wachtwoord op `test`, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen | beheerder van de hosting |
 | De nieuwe server | aanmelden bij TechSoup voor Windows 11 Pro; offerte bij een computerwinkel; eerst meten wat de AI aan geheugen vraagt ([bijlage C](bijlage-c-machine.md)) | HKH |

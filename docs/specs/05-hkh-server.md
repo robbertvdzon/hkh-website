@@ -74,7 +74,7 @@ Dat geeft twee dingen:
 Waarom opnieuw en niet verder bouwen op de bestaande backend:
 
 - **De kern verandert toch.** Het archief wordt ingelezen uit bestanden in plaats van via het web,
-  het zoeken met AI krijgt een eigen container in plaats van de Agent Runtime, en het beheer wordt
+  het zoeken met AI roept de modellen zelf aan in plaats van via de Agent Runtime, en het beheer wordt
   hoe dan ook nieuw.
 - **Er zit veel in wat vervalt:** dossiers, de proefomgevingen van het cluster, de proeven met veel
   vragen tegelijk. Verder bouwen zou betekenen dat eerst allemaal weghalen.
@@ -138,12 +138,12 @@ bestanden met ftp op en leest ze rechtstreeks in. Dat is sneller, vollediger en 
 ZCBS niet. Het inlezen blijft alleen-lezen: er wordt niets aan de bestanden van ZCBS veranderd.
 
 **Test neemt het archief over van productie.** Van elk nieuw lang stuk maakt de AI een samenvatting
-en trefwoorden. Dat kost vragen van het abonnement, en het is zonde om het voor test nog een keer
+en trefwoorden. Dat kost geld bij de aanbieder van de AI, en het is zonde om het voor test nog een keer
 te doen. Daarom leest alleen productie in. Test neemt elke nacht het archief van productie over:
 de stukken, de teksten, de samenvattingen en de trefwoorden.
 
-Om het inlezen of het samenvatten zelf te proberen, bijvoorbeeld met een nieuwe versie van het
-AI-programma, zet de beheerder test om naar zelf inlezen. De AI van test maakt dan de
+Om het inlezen of het samenvatten zelf te proberen, bijvoorbeeld met een ander model of een
+andere opdracht aan de AI, zet de beheerder test om naar zelf inlezen. De AI van test maakt dan de
 samenvattingen, tot een aantal per nacht dat erbij wordt opgegeven. Wordt test weer teruggezet, dan
 neemt het de volgende nacht alles weer over van productie.
 

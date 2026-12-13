@@ -4,7 +4,7 @@
 <rect width="1160" height="730" fill="#ffffff"/>
 <rect x="250" y="40" width="650" height="570" rx="12" fill="#fafbfc" stroke="#9aa5b1" stroke-width="1.5"/>
 <text x="268" y="65" font-size="15" font-weight="700" fill="#1f2933">Nieuwe Windows-server bij de HKH</text>
-<text x="268" y="82" font-size="11.5" fill="#52606d">acht losse containers, met Podman</text>
+<text x="268" y="82" font-size="11.5" fill="#52606d">zes losse containers, met Podman</text>
 <rect x="485" y="95" width="180" height="56" rx="8" fill="#f1f3f5" stroke="#8d99a6" stroke-width="1.5"/>
 <text x="575.0" y="115.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">tunnel</text>
 <text x="575.0" y="131.0" text-anchor="middle" font-size="11" fill="#52606d">verbinding naar buiten</text>
@@ -20,14 +20,6 @@
 <rect x="600" y="340" width="120" height="60" rx="8" fill="#fdf1d8" stroke="#c08a1e" stroke-width="1.5"/>
 <text x="660.0" y="362.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">database</text>
 <text x="660.0" y="378.0" text-anchor="middle" font-size="11" fill="#52606d">test</text>
-<rect x="275" y="480" width="130" height="66" rx="8" fill="#e6f4ea" stroke="#3c8c5a" stroke-width="1.5"/>
-<text x="340.0" y="498.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">AI</text>
-<text x="340.0" y="514.0" text-anchor="middle" font-size="11" fill="#52606d">productie</text>
-<text x="340.0" y="528.0" text-anchor="middle" font-size="11" fill="#52606d">Claude Code</text>
-<rect x="435" y="480" width="130" height="66" rx="8" fill="#fdf1d8" stroke="#c08a1e" stroke-width="1.5"/>
-<text x="500.0" y="498.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">AI</text>
-<text x="500.0" y="514.0" text-anchor="middle" font-size="11" fill="#52606d">test</text>
-<text x="500.0" y="528.0" text-anchor="middle" font-size="11" fill="#52606d">Claude Code</text>
 <rect x="600" y="480" width="150" height="66" rx="8" fill="#e8eef7" stroke="#5b7db1" stroke-width="1.5"/>
 <text x="675.0" y="498.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">bijwerker</text>
 <text x="675.0" y="514.0" text-anchor="middle" font-size="11" fill="#52606d">start en vervangt</text>
@@ -37,10 +29,10 @@
 <text x="690" y="183" text-anchor="start" font-size="11.5" fill="#1f2933">alle aanroepen</text>
 <path d="M490,296 V339" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
 <path d="M660,296 V339" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
-<path d="M415,297 V440 H340 V479" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)" marker-start="url(#q)"/>
-<text x="407" y="385" text-anchor="end" font-size="11.5" fill="#1f2933">vraag stellen;</text>
-<text x="407" y="400" text-anchor="end" font-size="11.5" fill="#1f2933">AI zoekt in archief</text>
-<path d="M599,270 H582 V455 H490 V479" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)" marker-start="url(#q)"/>
+<path d="M420,297 V649" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
+<text x="412" y="545" text-anchor="end" font-size="11.5" fill="#1f2933">aanroep van</text>
+<text x="412" y="560" text-anchor="end" font-size="11.5" fill="#1f2933">een model</text>
+<path d="M599,270 H582 V455 H520 V649" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
 <path d="M735,296 V479" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
 <text x="743" y="400" text-anchor="start" font-size="11.5" fill="#1f2933">opdracht:</text>
 <text x="743" y="415" text-anchor="start" font-size="11.5" fill="#1f2933">bijwerken</text>
@@ -78,9 +70,7 @@
 <path d="M750,513 H949" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
 <text x="850" y="505" text-anchor="middle" font-size="11.5" fill="#1f2933">haalt op</text>
 <rect x="400" y="650" width="150" height="56" rx="8" fill="#f1f3f5" stroke="#8d99a6" stroke-width="1.5"/>
-<text x="475.0" y="670.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">Claude</text>
-<text x="475.0" y="686.0" text-anchor="middle" font-size="11" fill="#52606d">één abonnement</text>
-<path d="M340,546 V628 H440 V649" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
-<path d="M500,546 V649" stroke="#3e4c59" stroke-width="1.6" fill="none" marker-end="url(#p)"/>
-<text x="512" y="634" text-anchor="start" font-size="11.5" fill="#1f2933">buiten de server</text>
+<text x="475.0" y="670.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">OpenRouter</text>
+<text x="475.0" y="686.0" text-anchor="middle" font-size="11" fill="#52606d">de modellen, per aanroep</text>
+<text x="532" y="634" text-anchor="start" font-size="11.5" fill="#1f2933">buiten de server</text>
 </svg>

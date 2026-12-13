@@ -9,7 +9,7 @@ Er is nog niets gebouwd. Het ontwerp staat in de map `docs` en is in de browser 
 | | Als pagina | De bron |
 |---|---|---|
 | **Specs** | [het voorstel en het ontwerp](https://robbertvdzon.github.io/hkh-website/specs/), in hoofdstukken | [docs/specs](docs/specs/README.md): de hoofdstukken als Markdown |
-| **API** | [de API's van `hkh-server` en van `hkh-ai`](https://robbertvdzon.github.io/hkh-website/api/) | [docs/api/bron](docs/api/bron) |
+| **API** | [de API's van `hkh-server`](https://robbertvdzon.github.io/hkh-website/api/) | [docs/api/bron](docs/api/bron) |
 | **Beheer (UX)** | [een klikbaar voorbeeld van het beheerscherm](https://robbertvdzon.github.io/hkh-website/ux/beheer.html) | [docs/ux](docs/ux) |
 | **Mockup van de site** | [losse pagina's zonder werkende knoppen](https://robbertvdzon.github.io/hkh-website/mockup-website/) | [docs/mockup-website](docs/mockup-website) |
 

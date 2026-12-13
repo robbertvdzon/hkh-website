@@ -49,17 +49,20 @@ van het ontwerp, is dit besloten.
 | S21 | **Tien vragen tegelijk, in te stellen tot dertig.** Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken. |
 | S22 | **De server krijgt ten minste 32 GB geheugen.** Wat een vraag aan de AI kost, wordt gemeten voordat de server wordt gekocht; de uitkomst bepaalt de standaard voor het aantal vragen tegelijk. |
 | S23 | **De server:** 32 GB (uit te breiden tot 64), ten minste zes kernen, één SSD van 1 TB zonder spiegeling, een noodvoeding met usb, en Windows 11 Pro. |
-| S24 | Test en productie hebben elk een eigen container van de AI; het abonnement is gezamenlijk. |
+| S24 | Vervallen door S35. (Was: test en productie hebben elk een eigen container van de AI.) |
 | S25 | Test neemt elke nacht het archief van productie over, met de samenvattingen van de AI. Alleen om het inlezen of samenvatten te proberen, wordt test omgezet naar zelf inlezen. |
-| S26 | De container van de AI heet `hkh-ai`; de adressen en tabellen gebruiken `ai` in plaats van `assistant`. Het programma heeft een eigen API, die alleen `hkh-server` aanroept. |
-| S27 | Het verbruik van de AI is te zien: `hkh-ai` meldt na elke opdracht de tokens en het bedrag tegen de losse prijs; het beheer toont het per vraag, per dag en per soort werk (`GET /v1/technical/ai/costs`). |
-| S28 | Bij elke opdracht aan de AI wordt vastgelegd: het harnas, de aanbieder, het model, de tokens (nieuw, tussenopslag, nadenken), de aanroepen, de tijd, het geheugen en het bedrag. Het harnas en de aanbieder zijn te vervangen zonder dat `hkh-server` verandert. |
-| S29 | Een vraag aan de AI loopt in vaste stappen: zoeken, het korte antwoord, de opzet, de hoofdstukken en het geheel. `hkh-ai` bepaalt de stappen, niet het harnas. Elke stap kan een ander model gebruiken. |
+| S26 | De adressen en tabellen gebruiken `ai` in plaats van `assistant`. Het deel over een eigen programma `hkh-ai` met een eigen API is vervallen door S35. |
+| S27 | Het verbruik van de AI is te zien: de server legt na elke aanroep van een model de tokens en het bedrag vast; het beheer toont het per vraag, per dag en per soort werk (`GET /v1/technical/ai/costs`). |
+| S28 | Bij elke stap van de AI wordt vastgelegd: het model, het bedrijf dat het draaide, de tokens (nieuw, tussenopslag, nadenken), de tijd en het bedrag. De aanbieder is te vervangen: de aanroep zit achter één interface. |
+| S29 | Een vraag aan de AI loopt in vaste stappen: zoeken, het korte antwoord, de opzet, de hoofdstukken en het geheel. De code van `hkh-server` bepaalt de stappen, niet een model. Elke stap kan een ander model gebruiken. |
 | S30 | Het antwoord komt in twee delen: eerst het korte antwoord (`PUT …/quick-answer`), daarna het uitgebreide (`PUT …/document`). Er komt altijd een uitgebreid antwoord, tenzij de vraag wordt gestopt; het korte antwoord blijft dan staan. |
 | S31 | Drie sets van modellen (medewerkers, bezoekers, zuinig), elk met een model per stap. Grenzen per vraag: per persoon per 24 uur vanaf de eerste vraag, en voor alle vragen per kalenderdag en per week. Boven een grens geldt de zuinige set; boven de harde bodem gaat de vraagbaak dicht voor bezoekers. |
-| S32 | Eén grens voor alle stappen van de AI samen (`parallelSteps`), met een wachtrij in `hkh-ai` waarin zoeken en het korte antwoord voorgaan. De waarde wordt bepaald na de meting. De wachtrij van vragen blijft in `hkh-server`. |
+| S32 | Eén grens voor alle stappen van de AI samen (`parallelSteps`), met een wachtrij in `hkh-server` waarin zoeken en het korte antwoord voorgaan. De waarde wordt bepaald na de meting. De wachtrij van vragen blijft in `hkh-server`. |
 | S33 | Schrijven in hoofdstukken, met daarna een model dat er één geheel van maakt, is een instelling (`document.mode`). Of het beter werkt dan schrijven in één keer, wordt onderzocht met de proefvragen. |
 | S34 | De voortgang heeft een vaste fase, een zin en bij hoofdstukken een lijst van onderdelen. Het verbruik wordt per stap vastgelegd (`ai_usage_steps`), met een totaal per opdracht. |
+| S35 | Het zoeken met AI is een onderdeel van `hkh-server` (de module `aisearch`), geen eigen container. De modellen worden afgenomen bij OpenRouter en per aanroep betaald; er is geen abonnement. Dit vervangt S24, S26 en het deel van S28 en S32 over `hkh-ai`: de API van `hkh-ai` vervalt, er zijn zes containers. |
+| S36 | Een model heeft geen gereedschappen: de server zoekt zelf in het archief en geeft alleen tekst mee. De regel voor niet-openbare stukken staat op één plek in de code, waar de fragmenten worden gekozen. De Interne API is alleen nog voor de logregels van de bijwerker. |
+| S37 | Het geld heeft drie remmen: de grenzen in vragen, een harde bodem per dag in dollars (`closeAtCostPerDayUsd`), en een limiet op de sleutel bij de aanbieder zelf. Test en productie hebben elk een eigen sleutel. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
@@ -108,7 +111,7 @@ Deze punten zijn in het ontwerp verwerkt.
 | B32 | Geen grens aan het aantal samenvattingen per nacht. Het verbruik is te volgen in het technische beheer. |
 | B33 | Test vullen neemt alles mee, ook inschrijvingen, berichten, accounts en gesprekken. Alleen de inlogs en de nog te versturen e-mails niet (zie deel 3). |
 | C1 | De server verstuurt zelf e-mail, via een gewone SMTP-server met een account. De gegevens daarvan komen in het instellingenbestand; ze worden nog opgezocht. |
-| C2 | Het ontwerp gaat ervan uit dat het abonnement alle vragen toestaat. |
+| C2 | Het ontwerp gaat ervan uit dat de voorwaarden van de aanbieder van de AI gebruik door bezoekers van de site toestaan, ook voor teksten die niet openbaar zijn. Dat wordt nog nagegaan. |
 | C3 | Een stuk is van Heemskring als bij de bronvelden in ZCBS staat: Medium: Heemskring Magazine. |
 
 Zoals het voorstel was: A2 (bezoekers kunnen inloggen met Google), A4 (welke
@@ -134,5 +137,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 151 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 55,
-Workflow 9, Intern 10. Het programma `hkh-ai` heeft daarnaast een eigen API van 6 adressen.
+Het ontwerp heeft 142 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 55,
+Workflow 9, Intern 1.

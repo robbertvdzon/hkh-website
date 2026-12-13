@@ -45,7 +45,7 @@
 <text x="645.0" y="492.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">hkh-server test</text>
 <text x="645.0" y="508.0" text-anchor="middle" font-size="11" fill="#52606d">hetzelfde, met eigen gegevens</text>
 <rect x="530" y="544" width="230" height="48" rx="8" fill="#e8eef7" stroke="#5b7db1" stroke-width="1.5"/>
-<text x="645.0" y="560.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">AI en bijwerker</text>
+<text x="645.0" y="560.0" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2933">bijwerker</text>
 <text x="645.0" y="576.0" text-anchor="middle" font-size="11" fill="#52606d">hoofdstuk 4</text>
 <rect x="830" y="270" width="320" height="215" rx="12" fill="#fafbfc" stroke="#9aa5b1" stroke-width="1.5"/>
 <text x="848" y="295" font-size="15" font-weight="700" fill="#1f2933">Bestaande server</text>

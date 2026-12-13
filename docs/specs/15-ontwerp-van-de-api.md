@@ -47,9 +47,9 @@ precies één soort aanroeper met één regel voor toegang.
 | Redactie | `/v1/editorial` | het functionele beheer | inlog als redacteur, met rechten per onderdeel | 44 |
 | Techniek | `/v1/technical` | het technische beheer | inlog als beheerder | 55 |
 | Workflow | `/v1/workflow` | het programma hkh-workflow | eigen sleutel van het programma | 9 |
-| Intern | `/v1/internal` | de AI en de bijwerker, binnen de server | alleen binnen de server; van buiten niet bereikbaar | 10 |
+| Intern | `/v1/internal` | de bijwerker, binnen de server | alleen binnen de server; van buiten niet bereikbaar | 1 |
 
-Samen 151 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
+Samen 142 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat
 de andere gebruiken.
 
 Wat dit oplevert:
@@ -75,18 +75,12 @@ laat zien wat zijn aanroeper mag zien, en niets meer.
   container bij". Dat is een aanroep de andere kant op. Ze wordt bij het bouwen van de bijwerker
   vastgelegd.
 
-## De API van `hkh-ai`
+## Zoeken met AI heeft geen eigen API
 
-De container van de AI is een eigen programma, `hkh-ai` ([hoofdstuk 16](16-modules-en-uitrollen.md)),
-met een eigen, kleine API van 6 adressen. Alleen `hkh-server` roept die aan, binnen de server:
-een opdracht starten, stoppen en volgen, en vragen of het abonnement werkt. `hkh-ai` voert een
-opdracht uit in stappen, elk met het model dat `hkh-server` meestuurt. Het antwoord op een vraag
-komt niet via die API terug: `hkh-ai` levert het in bij de Interne API van `hkh-server`, eerst het
-korte antwoord en daarna het uitgebreide.
-
-De API staat op dezelfde pagina, onder "Ander programma", met dezelfde opbouw: eerst hoe het werkt
-(wat `hkh-ai` is, een vraag in stappen, de wachtrij van stappen, wat het harnas mag, wat er gebeurt als het misgaat,
-de instellingen van de container), daarna per adres de functionele en de technische uitleg.
+Het zoeken met AI is een onderdeel van `hkh-server` ([hoofdstuk 10](10-zoeken-met-ai.md)). Er is
+geen aparte container en dus ook geen API tussen de server en de AI. De Interne API is daardoor
+klein: alleen de bijwerker gebruikt haar nog, om logregels te melden. Hoe een vraag in stappen
+loopt, staat op de pagina van de API bij Techniek, onder "Hoe het werkt".
 
 ## Wat ten opzichte van het proefmodel is weggelaten
 
@@ -109,7 +103,6 @@ De pagina is één bestand dat zonder server opent. Ze wordt samengesteld uit de
 |---|---|
 | `00-basis.js` | de voorbeelden, de variabelen in adressen, en de uitleg per veld |
 | `10-auth.js` tot en met `60-workflow-internal.js` | de zeven API's: per adres de uitleg, de payload, het antwoord en de codes |
-| `65-hkh-ai.js` | de API van het programma `hkh-ai` |
 | `70-algemeen.js` | afspraken, begrippen, tabellen, taken, bewaartermijnen, e-mail |
 | `80-uitleg.js`, `weergave.js`, `stijl.css`, `pagina.html` | de code die het toont |
 

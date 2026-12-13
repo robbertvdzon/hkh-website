@@ -35,7 +35,7 @@ const problems = new Function(src + `
   // elke tabel die in de technische uitleg wordt genoemd, moet in het overzicht van gegevens staan
   const known = new Set(TABLES.flatMap(t => t.rows.flatMap(r => r[0].split(', '))));
   ALL.forEach(e => e.tech.join(' ').replace(/\`([a-z]+(?:_[a-z]+)+)\`/g, (m, n) => { if (!known.has(n) && !/^[a-z]+_(only|yet|full|closed|registered|cancelled|late|use|editor|technical|ready|running|scheduled|tested|low|registrations|reached|expired|back|progress|confirmation|promoted|message|all)$/.test(n) && !['rolled_back','find_only'].includes(n)) say(e, 'noemt tabel ' + n + ' die niet in het overzicht staat'); }));
-  out.push('--- ' + APIS.filter(a => !a.program).map(a => a.name + ' ' + eps(a).length).join(', ') + ', totaal ' + ALL.filter(e => !e.g.program).length + ' · ' + APIS.filter(a => a.program).map(a => a.name + ' ' + eps(a).length).join(', '));
+  out.push('--- ' + APIS.filter(a => !a.program).map(a => a.name + ' ' + eps(a).length).join(', ') + ', totaal ' + ALL.filter(e => !e.g.program).length);
   return out;
 `)();
 console.log(problems.join('\n'));

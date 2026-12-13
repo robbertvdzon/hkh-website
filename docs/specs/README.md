@@ -24,10 +24,10 @@ Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunt
 | [5. Het programma `hkh-server`](05-hkh-server.md) | de modules, opnieuw beginnen in een nieuwe repository, het archief inlezen, niet-gepubliceerde stukken |
 | [6 tot en met 8. Publiceren, omgevingen en uitrollen](06-08-publiceren-en-omgevingen.md) | publiceren naar de hosting; test, productie en ontwikkelen; uitrollen zonder pijplijn |
 | [9. Verbinding naar buiten](09-verbinding-naar-buiten.md) | de tunnel van Cloudflare en het adres `api.` |
-| [10. Zoeken met AI](10-zoeken-met-ai.md) | Claude op het abonnement, in een eigen container |
+| [10. Zoeken met AI](10-zoeken-met-ai.md) | een onderdeel van `hkh-server`; de modellen via OpenRouter, betaald per aanroep |
 | [11 tot en met 13. Beveiliging, stappen en open punten](11-13-beveiliging-stappen-open-punten.md) | beveiliging en beheer, de volgorde van het werk, wat nog te beslissen is |
 | [14. Ontwerp van het beheer](14-ontwerp-van-het-beheer.md) | de schermen van het functionele en het technische beheer, met een klikbaar voorbeeld |
-| [15. Ontwerp van de API](15-ontwerp-van-de-api.md) | de zeven API's van `hkh-server`, elk met een eigen aanroeper en eigen regels, en de API van `hkh-ai`; volledig uitgewerkt in [api/index.html](../api/index.html), met de nog te nemen besluiten in [api/besluiten-bij-de-api.md](../api/besluiten-bij-de-api.md) |
+| [15. Ontwerp van de API](15-ontwerp-van-de-api.md) | de zeven API's van `hkh-server`, elk met een eigen aanroeper en eigen regels; volledig uitgewerkt in [api/index.html](../api/index.html), met de nog te nemen besluiten in [api/besluiten-bij-de-api.md](../api/besluiten-bij-de-api.md) |
 | [16. De modules en wat er apart wordt uitgerold](16-modules-en-uitrollen.md) | de Maven-modules, de drie images, versies; HTML, sjablonen en JavaScript zonder npm |
 | [Bijlage A. Wat de server moet kunnen](bijlage-a-adressen.md) | inventaris van de REST-adressen van het proefmodel, per groep; geen ontwerp |
 | [Bijlage B. Welke gegevens er zijn](bijlage-b-tabellen.md) | inventaris van de tabellen van het proefmodel; geen ontwerp |
@@ -52,8 +52,7 @@ De plaatjes staan in de map `afbeeldingen`.
 - **WordPress blijft staan** tot ruim na de overgang, maar krijgt dan geen bezoekers meer.
 - **Eén taal aan de serverkant: Kotlin.** Geen Python meer. Eén programma, dat zichzelf
   bijwerkt.
-- **De server is Windows.** Bij de HKH is alleen daar ervaring mee, en Claude wordt er op Windows
-  gebruikt. Er wordt een nieuwe machine voor gekocht.
+- **De server is Windows.** Bij de HKH is alleen daar ervaring mee. Er wordt een nieuwe machine voor gekocht.
 - **Alles in containers.** De nieuwe opzet draait op de server in containers, met Podman. Op
   Windows zelf wordt alleen Podman geïnstalleerd.
 - **Vanaf het begin op de echte hosting.** Tijdens het bouwen wordt de hosting van de HKH al
@@ -64,7 +63,7 @@ De plaatjes staan in de map `afbeeldingen`.
 
 ## 2. Overzicht
 
-![Overzicht: bezoeker en redactie halen pagina's van de webhosting (site, beheer, proefversies en ZCBS) en gegevens via Cloudflare bij de nieuwe Windows-server, waar de tunnel, hkh-server productie en test, de AI en de bijwerker in containers draaien; hkh-workflow blijft op de bestaande server van de HKH](afbeeldingen/overzicht.svg)
+![Overzicht: bezoeker en redactie halen pagina's van de webhosting (site, beheer, proefversies en ZCBS) en gegevens via Cloudflare bij de nieuwe Windows-server, waar de tunnel, hkh-server productie en test en de bijwerker in containers draaien; hkh-workflow blijft op de bestaande server van de HKH](afbeeldingen/overzicht.svg)
 
 Er zijn drie plekken: de webhosting met alle bestanden, een nieuwe Windows-server bij de HKH waar
 alles in containers draait, en de bestaande server van de HKH waar hkh-workflow blijft staan.

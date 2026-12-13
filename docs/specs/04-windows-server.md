@@ -1,8 +1,8 @@
 # 4. De Windows-server
 
 De server is een Windows-machine die nog gekocht wordt. Alles van de nieuwe opzet draait daarop in
-containers, met Podman. Op Windows zelf wordt alleen Podman geïnstalleerd; de programma's, de
-database en de AI zitten in containers.
+containers, met Podman. Op Windows zelf wordt alleen Podman geïnstalleerd; de programma's en de
+database zitten in containers.
 
 | Container | Wat | Gegevens |
 |---|---|---|
@@ -11,34 +11,28 @@ database en de AI zitten in containers.
 | database (productie) | PostgreSQL voor productie | een vaste map op de schijf van de server |
 | database (test) | PostgreSQL voor test, eventueel een nieuwere versie | een eigen vaste map op de schijf van de server |
 | tunnel | de verbinding naar buiten ([hoofdstuk 9](09-verbinding-naar-buiten.md)); een kant-en-klare image van Cloudflare | geen |
-| AI (productie) | het AI-programma dat vragen uitvoert ([hoofdstuk 10](10-zoeken-met-ai.md)) | alleen de inlog van het abonnement |
-| AI (test) | hetzelfde AI-programma, eventueel een nieuwere versie | alleen de inlog van het abonnement |
 | bijwerker | start en vervangt de andere containers, in opdracht van het beheer (zie hieronder) | geen |
 
-![De containers op de Windows-server en wie wie aanroept: de tunnel geeft aanroepen door aan hkh-server productie en test; die gebruiken elk hun eigen database en hun eigen AI, en samen de bijwerker; daarbuiten staan Cloudflare, hkh-workflow op de bestaande server, de webhosting, de images op GitHub en Claude](afbeeldingen/containers.svg)
+![De containers op de Windows-server en wie wie aanroept: de tunnel geeft aanroepen door aan hkh-server productie en test; die gebruiken elk hun eigen database, en samen de bijwerker; daarbuiten staan Cloudflare, hkh-workflow op de bestaande server, de webhosting, de images op GitHub en OpenRouter, waar de modellen van de AI draaien](afbeeldingen/containers.svg)
 
-Alle acht zijn losse containers; ze worden elk apart gestart en bijgewerkt.
+Alle zes zijn losse containers; ze worden elk apart gestart en bijgewerkt.
 
-Test en productie hebben ook elk een eigen container voor de AI. Zo kan een nieuwe versie van het
-AI-programma, of een andere opdracht aan de AI, eerst op test worden geprobeerd. Loopt de AI van
-test vast, dan merkt productie daar niets van.
+De AI heeft geen eigen container. Het zoeken met AI is een onderdeel van `hkh-server`, dat de
+modellen aanroept bij een aanbieder buiten de server ([hoofdstuk 10](10-zoeken-met-ai.md)).
 
 Test en productie hebben elk een eigen container voor de database. Zo kan een nieuwe versie van
 PostgreSQL eerst op test worden geprobeerd, en kan test productie ook via de database niet raken.
 
-De pijlen wijzen van wie aanroept naar wie wordt aangeroepen. Tussen `hkh-server` en de AI loopt
-het twee kanten op: `hkh-server` geeft een vraag door, en de AI zoekt tijdens het werk zelf in het
-archief via `hkh-server`.
+De pijlen wijzen van wie aanroept naar wie wordt aangeroepen.
 
 Waarom containers:
 
-- **Windows blijft schoon.** Geen Java, geen database en geen AI-programma op Windows zelf. Wie de
+- **Windows blijft schoon.** Geen Java en geen database op Windows zelf. Wie de
   server beheert, ziet een gewone Windows-machine met één programma erop.
 - **Overal hetzelfde.** Dezelfde containers draaien op de computer van de ontwikkelaar en op de
   server. "Bij mij werkt het wel" komt dan niet voor.
-- **De AI zit opgesloten.** Een AI-programma kan bestanden lezen en opdrachten uitvoeren. In een
-  eigen container kan het alleen bij wat die container bevat: niet bij de rest van de server en
-  niet bij de database of de wachtwoorden van `hkh-server`.
+- **Elk onderdeel zit opgesloten.** Een container kan alleen bij wat hij zelf bevat. De database
+  van test kan niet bij die van productie, en alleen de bijwerker mag Podman aanspreken.
 - **Terugdraaien is eenvoudig.** Elke versie is een image met een nummer. Terug naar de vorige
   versie is de vorige image starten.
 
@@ -94,8 +88,8 @@ midden in een herstart vallen.
 ### Eerst proberen
 
 Vóór de aankoop wordt de opzet op een willekeurige Windows-computer
-geprobeerd: Podman installeren, een container met het AI-programma starten met de inlog van het
-abonnement, en nagaan dat alles vanzelf terugkomt na een herstart. Lukt dat niet, dan wordt dan
+geprobeerd: Podman installeren, de containers starten, en nagaan dat alles vanzelf terugkomt na
+een herstart. Lukt dat niet, dan wordt dan
 bekeken hoe verder.
 
 De documentatie van Podman is geschreven voor gewone Windows. De server krijgt Windows 11 Pro
@@ -177,7 +171,7 @@ Wat hierbij hoort:
   geen willekeurig programma laten starten.
 - **Alleen de technisch beheerder** mag bijwerken, en elke opdracht komt in het logboek met wie hem
   gaf.
-- **Instellingen en geheimen** (wachtwoorden, de inlog van het abonnement) staan niet in de images.
+- **Instellingen en geheimen** (wachtwoorden, de sleutel van de aanbieder van de AI) staan niet in de images.
   Die staan op de server en worden één keer met de hand neergezet.
 - **Een nieuwe versie van PostgreSQL** gaat eerst naar de database van test. Werkt alles daar, dan
   volgt productie. Een nieuwe hoofdversie vraagt een overzetting van de gegevens; dat gebeurt met de

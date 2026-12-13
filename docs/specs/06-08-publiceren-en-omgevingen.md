@@ -134,7 +134,7 @@ erbij voor hkh-workflow. Er is geen Windows-server, geen echte hosting en geen t
 | `hkh-server` | op de MacBook, uit de IDE of als container | `http://localhost:8080` |
 | het beheer | uitgeleverd door `hkh-server` | `http://localhost:8080/beheer/` |
 | de database | container op de MacBook | alleen door `hkh-server` |
-| de AI | container op de MacBook, met de inlog van het abonnement | alleen door `hkh-server` |
+| de AI | onderdeel van `hkh-server`; de modellen bij de aanbieder, met een eigen sleutel voor ontwikkelen | uitgaande aanroepen |
 | de bijwerker | container op de MacBook | alleen door `hkh-server` |
 | de nagemaakte hosting | de bestaande container `zcbs` uit hkh-workflow (`tools/docker/zcbs`) | de site op `http://localhost:8081`, ftp op poort 2121 |
 | hkh-workflow | de Windows-testlaptop | meldt zich bij `http://<adres van de MacBook>:8080` |
@@ -154,7 +154,7 @@ thuisnetwerk, en hkh-workflow krijgt als adres van de server het adres van de Ma
 **Starten.**
 
 1. de nagemaakte hosting: `docker compose up -d` in `tools/docker/zcbs` van hkh-workflow;
-2. de containers van deze repository: de database, de AI en de bijwerker, met één opdracht;
+2. de containers van deze repository: de database en de bijwerker, met één opdracht;
 3. `hkh-server` uit de IDE, met de instellingen voor ontwikkelen;
 4. op de Windows-laptop hkh-workflow, als die meedoet.
 
@@ -168,7 +168,7 @@ hier te staan.
 | Inloggen met Google | een eigen nummer bij Google voor `localhost` | één per omgeving |
 | Sturen naar de hosting | ftp naar de container | FTPS naar de hoster |
 | E-mail | wordt niet verstuurd; het beheer toont wat er verstuurd zou zijn | via de SMTP-server |
-| De AI | hetzelfde abonnement; vragen tellen mee voor de limiet | hetzelfde |
+| De AI | een eigen sleutel bij de aanbieder, met een lage limiet | een sleutel per omgeving |
 | Back-up | naar een map op de MacBook | naar de netwerkschijf en de hosting |
 
 **Wat lokaal niet te testen is:** Podman op Windows, vanzelf starten na een herstart, BitLocker en

@@ -19,7 +19,7 @@ function auth(e) {
   if (g.id === 'technical') return e.stats ? { c: 'login', short: 'beheerder of statistieken', long: 'Inlog als beheerder (het recht `admin`), of met het recht Statistieken (`statistics`).' } : { c: 'login', short: 'beheerder', long: 'Inlog als beheerder (het recht `admin`). Het recht Statistieken is hier niet genoeg.' };
   if (g.id === 'hkhai') return e.open ? { c: 'open', short: 'geen sleutel', long: 'Geen sleutel nodig. Alleen binnen de server bereikbaar.' } : { c: 'key', short: 'sleutel hkh-server', long: 'De sleutel van `hkh-server` van dezelfde omgeving. Alleen binnen de server bereikbaar.' };
   if (g.id === 'workflow') return { c: 'key', short: 'sleutel hkh-workflow', long: 'De eigen sleutel van het programma hkh-workflow. Geen inlog van een persoon.' };
-  return { c: 'key', short: 'alleen binnen de server', long: 'De sleutel van de container van de AI of van de bijwerker. Van buiten niet bereikbaar.' };
+  return { c: 'key', short: 'alleen binnen de server', long: 'De sleutel van de bijwerker. Van buiten niet bereikbaar.' };
 }
 
 // ---- JSON met kleur
@@ -92,7 +92,7 @@ function overview() {
     '<tr class="link" onclick="location.hash=\'' + g.id + '\'"><td><span style="display:flex;gap:8px;align-items:center"><span class="dot c-' + g.color + '"></span><a href="#' + g.id + '"><b>' + g.name + '</b></a></span></td><td class="mono">' + g.base + '</td><td>' + md(g.who) + '</td><td>' + accessShort(g) + '</td><td>' + eps(g).length + '</td></tr>').join('') + '</table>';
   h += '<div class="legend"><span><span class="dot c-g"></span>voor bezoekers</span><span><span class="dot c-a"></span>voor het beheer, na inloggen</span><span><span class="dot c-n"></span>voor programma\'s</span><span><span class="dot c-w"></span>gedeeld</span></div>';
   h += '<h3>Wat elke API doet, en wat niet</h3><table><tr><th>API</th><th>Doet</th><th>Doet niet</th></tr>' + own.map(g => '<tr><td><a href="#' + g.id + '"><b>' + g.name + '</b></a></td><td>' + md(g.does) + '</td><td>' + md(g.doesnt) + '</td></tr>').join('') + '</table>';
-  h += '<h3>Het andere programma: hkh-ai</h3><p class="sec-intro">De container van de AI is een eigen programma met een eigen, kleine API. Alleen <code>hkh-server</code> roept die aan, binnen de server. Omgekeerd roept <code>hkh-ai</code> de Interne API van <code>hkh-server</code> aan.</p>' +
+  if (other.length) h += '<h3>Het andere programma: hkh-ai</h3><p class="sec-intro">De container van de AI is een eigen programma met een eigen, kleine API. Alleen <code>hkh-server</code> roept die aan, binnen de server. Omgekeerd roept <code>hkh-ai</code> de Interne API van <code>hkh-server</code> aan.</p>' +
     '<table><tr><th>Programma</th><th>Adres</th><th>Wie roept aan</th><th>Doet</th><th>Adressen</th></tr>' + other.map(g => '<tr class="link" onclick="location.hash=\'' + g.id + '\'"><td><span style="display:flex;gap:8px;align-items:center"><span class="dot c-' + g.color + '"></span><a href="#' + g.id + '"><b>' + g.name + '</b></a></span></td><td class="mono">' + g.host + g.base + '</td><td>' + md(g.who) + '</td><td>' + md(g.does) + '</td><td>' + eps(g).length + '</td></tr>').join('') + '</table>';
   h += '<h3>Wat de afbakening oplevert</h3><table>' + [
     ['De toegang is aan het adres te zien', 'De beveiliging is één regel per API, niet een regel per adres. Een vergeten controle op één adres kan daardoor niet voorkomen.'],
