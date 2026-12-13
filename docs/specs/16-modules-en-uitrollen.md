@@ -12,7 +12,7 @@ module is gedeelde code en wordt niet uitgerold.
 | Maven-module | Wat het is | Wordt een image | Draait als container |
 |---|---|---|---|
 | `hkh-server` | de hele API, het beheerscherm, de sjablonen en het opbouwen van de site | ja | `hkh-server-production` en `hkh-server-test` |
-| `hkh-ai` | het programma om de AI heen: neemt een vraag aan, start Claude Code, levert het antwoord in | ja | `ai-production` en `ai-test` |
+| `hkh-ai` | het programma om de AI heen: neemt een vraag aan, voert haar uit in stappen met Claude Code, levert het antwoord in | ja | `ai-production` en `ai-test` |
 | `hkh-updater` | de bijwerker: start en vervangt de andere containers, en zet een back-up terug | ja | `updater` |
 | `hkh-contracts` | de afspraken tussen de drie: de vorm van de berichten die ze elkaar sturen | nee | zit in de andere drie |
 
@@ -75,8 +75,10 @@ Een klein programma in Kotlin, met Claude Code in dezelfde image. Het doet drie 
 
 - het neemt van `hkh-server` de opdracht aan om een vraag te beantwoorden, of een samenvatting te
   maken;
-- het start per vraag Claude Code als eigen programma, met alleen de gereedschappen om in het
-  archief te zoeken en het antwoord in te leveren ([hoofdstuk 10](10-zoeken-met-ai.md));
+- het verdeelt een vraag in stappen (zoeken, kort antwoord, opzet, hoofdstukken, geheel) en start
+  per stap Claude Code als eigen programma, met het model van die stap en alleen de gereedschappen
+  om in het archief te zoeken ([hoofdstuk 10](10-zoeken-met-ai.md));
+- het houdt een wachtrij van stappen bij, met één grens voor alle stappen samen;
 - het meldt de voortgang, breekt af als de server dat vraagt, en vertelt of de inlog van het
   abonnement nog werkt.
 

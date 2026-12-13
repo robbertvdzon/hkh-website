@@ -54,6 +54,12 @@ van het ontwerp, is dit besloten.
 | S26 | De container van de AI heet `hkh-ai`; de adressen en tabellen gebruiken `ai` in plaats van `assistant`. Het programma heeft een eigen API, die alleen `hkh-server` aanroept. |
 | S27 | Het verbruik van de AI is te zien: `hkh-ai` meldt na elke opdracht de tokens en het bedrag tegen de losse prijs; het beheer toont het per vraag, per dag en per soort werk (`GET /v1/technical/ai/costs`). |
 | S28 | Bij elke opdracht aan de AI wordt vastgelegd: het harnas, de aanbieder, het model, de tokens (nieuw, tussenopslag, nadenken), de aanroepen, de tijd, het geheugen en het bedrag. Het harnas en de aanbieder zijn te vervangen zonder dat `hkh-server` verandert. |
+| S29 | Een vraag aan de AI loopt in vaste stappen: zoeken, het korte antwoord, de opzet, de hoofdstukken en het geheel. `hkh-ai` bepaalt de stappen, niet het harnas. Elke stap kan een ander model gebruiken. |
+| S30 | Het antwoord komt in twee delen: eerst het korte antwoord (`PUT …/quick-answer`), daarna het uitgebreide (`PUT …/document`). Er komt altijd een uitgebreid antwoord, tenzij de vraag wordt gestopt; het korte antwoord blijft dan staan. |
+| S31 | Drie sets van modellen (medewerkers, bezoekers, zuinig), elk met een model per stap. Grenzen per vraag: per persoon per 24 uur vanaf de eerste vraag, en voor alle vragen per kalenderdag en per week. Boven een grens geldt de zuinige set; boven de harde bodem gaat de vraagbaak dicht voor bezoekers. |
+| S32 | Eén grens voor alle stappen van de AI samen (`parallelSteps`), met een wachtrij in `hkh-ai` waarin zoeken en het korte antwoord voorgaan. De waarde wordt bepaald na de meting. De wachtrij van vragen blijft in `hkh-server`. |
+| S33 | Schrijven in hoofdstukken, met daarna een model dat er één geheel van maakt, is een instelling (`document.mode`). Of het beter werkt dan schrijven in één keer, wordt onderzocht met de proefvragen. |
+| S34 | De voortgang heeft een vaste fase, een zin en bij hoofdstukken een lijst van onderdelen. Het verbruik wordt per stap vastgelegd (`ai_usage_steps`), met een totaal per opdracht. |
 | S13 | **Het beheerscherm staat op de server, niet op de hosting.** `hkh-server` levert het uit op `/beheer/`. Op de hosting staat alleen de publieke site. Dit vervangt M8. |
 
 Het adres `/archief/` bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom
@@ -128,5 +134,5 @@ Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanva
 
 ## Aantallen
 
-Het ontwerp heeft 150 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 55,
-Workflow 9, Intern 9. Het programma `hkh-ai` heeft daarnaast een eigen API van 6 adressen.
+Het ontwerp heeft 151 adressen: Inloggen 4, Publiek 20, Account 9, Redactie 44, Techniek 55,
+Workflow 9, Intern 10. Het programma `hkh-ai` heeft daarnaast een eigen API van 6 adressen.

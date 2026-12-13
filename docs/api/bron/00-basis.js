@@ -14,11 +14,29 @@ const itemFull = { collection: 'beeldbank', number: 10432, title: 'Dorpsgezicht 
   fields: [{ label: 'Vervaardiger', value: 'onbekend' }, { label: 'Trefwoorden', value: 'kerk; dorpskern' }],
   images: [{ small: SITE + '/beeldbank/small/10432.jpg', large: SITE + '/beeldbank/large/10432.jpg' }],
   pdfUrl: null };
-const answer = { id: 'ans_77', text: 'De veiling werd opgericht in **1911** …',
+const answer = { id: 'ans_77', quick: 'De veiling werd opgericht in **1911**, door een groep tuinders uit Heemskerk.', document: '## De oprichting in 1911\n\nIn het voorjaar van 1911 …', documentStatus: 'ready',
   sources: [{ collection: 'artikelen', number: 318, title: 'Honderd jaar veiling', date: '2011', public: true }], notPublicSources: 1 };
 const question = { id: 'qst_2', text: 'Wanneer is de veiling opgericht?', askedAt: '2027-03-12T11:02:10+01:00',
-  status: 'answered', queuePosition: null, progress: null, error: null, answer };
-const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, answer: null });
+  status: 'answered', queuePosition: null, progress: null, error: null, reducedModel: false, fullModelFrom: null, answer };
+const queued = (id, text, at) => ({ id, text, askedAt: at, status: 'queued', queuePosition: 1, progress: null, error: null, reducedModel: false, fullModelFrom: null, answer: null });
+const aiProgress = { phase: 'chapters', text: 'Schrijft hoofdstuk 2 van 3', parts: [{ title: 'De oprichting in 1911', status: 'done' }, { title: 'De eerste jaren', status: 'running' }, { title: 'De veiling na de oorlog', status: 'waiting' }] };
+// het verbruik van de AI: het totaal van een opdracht, en één stap daaruit
+const pre = (p, d) => Object.fromEntries(Object.entries(d).map(([k, v]) => [p + k, v]));
+const aiModels = { search: 'claude-haiku-5-5', quick: 'claude-sonnet-5-5', document: 'claude-opus-5-5', chapter: 'claude-sonnet-5-5', merge: 'claude-opus-5-5' };
+const aiTotal = { inputTokens: 21400, cacheReadTokens: 96000, cacheWriteTokens: 7200, outputTokens: 9100, reasoningTokens: 2300, modelCalls: 31, toolCalls: 14, costUsd: 0.86, costSource: 'harness' };
+const aiStep = { step: 'chapter', part: 'De oprichting in 1911', model: 'claude-sonnet-5-5', upstreamProvider: null, status: 'done', waitSeconds: 2, seconds: 22, modelSeconds: 19, memoryMb: 310,
+  inputTokens: 3100, cacheReadTokens: 12400, cacheWriteTokens: 900, outputTokens: 1450, reasoningTokens: 300, modelCalls: 3, toolCalls: 2, stopReason: 'end', costUsd: 0.09 };
+const aiTokensF = {
+  inputTokens: 'het aantal tokens naar het model dat niet uit de tussenopslag kwam', cacheReadTokens: 'het aantal tokens naar het model dat uit de tussenopslag van de aanbieder kwam; die zijn veel goedkoper. `null` als het harnas dat niet meldt',
+  cacheWriteTokens: 'het aantal tokens dat in de tussenopslag is gezet; `null` als het harnas dat niet meldt', outputTokens: 'het aantal tokens dat het model schreef, met het nadenken erbij', reasoningTokens: 'hoeveel daarvan nadenken was; `null` als het harnas dat niet meldt',
+  modelCalls: 'hoe vaak het model is aangeroepen', toolCalls: 'hoe vaak een gereedschap is gebruikt: zoeken of lezen', costUsd: 'het bedrag in dollars; `null` als het niet bekend is' };
+const aiTotalF = Object.assign({}, aiTokensF, { costSource: 'waar het bedrag vandaan komt: `harness` (door het harnas uitgerekend tegen de losse prijs; op het abonnement niet in rekening gebracht) of `provider` (door de aanbieder werkelijk in rekening gebracht)' });
+const aiStepF = Object.assign({
+  step: 'de soort stap: `search` (zoeken en lezen in het archief), `quick` (het korte antwoord), `document` (de opzet van het uitgebreide antwoord, of het hele document als er niet in hoofdstukken wordt gewerkt), `chapter` (één hoofdstuk), `merge` (van de hoofdstukken één geheel maken) of `summary` (een samenvatting van een stuk)',
+  part: 'bij `chapter`: de titel van het hoofdstuk; anders `null`', model: 'de precieze naam van het model voor deze stap, zoals de aanbieder hem teruggeeft', upstreamProvider: 'bij een tussenpersoon als OpenRouter: het bedrijf dat het model werkelijk heeft gedraaid; anders `null`',
+  status: '`waiting` (wacht op een vrije plek), `running`, `done`, `stopped` of `failed`', waitSeconds: 'hoe lang de stap op een vrije plek heeft gewacht', seconds: 'hoe lang de stap liep', modelSeconds: 'hoeveel daarvan wachten op het model was',
+  memoryMb: 'het hoogste geheugen van het programma van deze stap, in MB', stopReason: 'waarom de stap eindigde: `end` (klaar), `stopped` (afgebroken), `timeout`, `limit` (de limiet of het tegoed is op) of `error`; `null` zolang hij loopt' }, aiTokensF);
+const aiUsageHeadF = { harness: 'het harnas: het programma dat het model aanstuurt en de gereedschappen aanbiedt, bijvoorbeeld `claude-code`', harnessVersion: 'de versie van het harnas', provider: 'bij wie de modellen zijn afgenomen: `anthropic` (het abonnement) of bijvoorbeeld `openrouter`' };
 const conversation = { id: 'cnv_9f3k2b7d1m4x8q0z', createdAt: '2027-03-12T11:02:10+01:00', revision: 14, questions: [question] };
 const pageContent = { intro: 'De geschiedenis van Heemskerk …', openingHours: 'Dinsdag 10.00 – 12.00 uur', address: 'Voorbeeldstraat 1, Heemskerk',
   phone: '0251 000 000', heroMediaId: 'med_88' };
@@ -79,7 +97,9 @@ const backup = { id: 'bck_20270312', status: 'done', trigger: 'schedule', starte
   contains: ['database-production', 'database-test', 'uploads'], onDisk: true, onHosting: true, error: null };
 const restore = { id: 'rst_4', backupId: 'bck_20270312', target: 'test', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:00:00+01:00', finishedAt: '2027-03-12T20:03:00+01:00', error: null };
 const refresh = { id: 'rfr_3', status: 'done', by: 'M. Jansen', startedAt: '2027-03-12T20:50:00+01:00', finishedAt: '2027-03-12T20:53:00+01:00', error: null };
-const aiSettings = { model: 'large', concurrent: 10, maxSeconds: 600, perAddressPerQuarter: 10, shortAnswerFirst: true, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
+const aiSettings = { profiles: { staff: Object.assign({}, aiModels, { quick: 'claude-opus-5-5', chapter: 'claude-opus-5-5' }), visitors: aiModels, budget: { search: 'claude-haiku-5-5', quick: 'claude-haiku-5-5', document: 'claude-sonnet-5-5', chapter: 'claude-haiku-5-5', merge: 'claude-sonnet-5-5' } },
+  limits: { visitorsPerPersonPerDay: 15, staffPerPersonPerDay: null, totalPerDay: 200, totalPerWeek: 1000, closeAtPerDay: 400 }, document: { mode: 'chapters', maxChapters: 6 },
+  concurrent: 10, parallelSteps: 10, maxSeconds: 600, perAddressPerQuarter: 10, unpublishedHeemskring: 'find_only', enabledForVisitors: true };
 
 // ---------- antwoordcodes die vaak terugkomen
 const C = {
@@ -168,13 +188,16 @@ const T = {
   },
   question: {
     id: 'het nummer van de vraag', text: 'de vraag, zoals gesteld', askedAt: 'wanneer de vraag is gesteld',
-    status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig), `answered`, `cancelled` (afgebroken) of `failed` (mislukt)',
+    status: '`queued` (wacht op zijn beurt), `running` (de AI is bezig; het korte antwoord kan er al zijn), `answered` (klaar), `cancelled` (afgebroken voordat er een antwoord was) of `failed` (mislukt)',
     queuePosition: 'alleen bij `queued`: de plaats in de wachtrij, vanaf 1; anders `null`. De site toont daarmee “Het is druk. Er zijn nog 3 vragen voor u.”',
-    progress: 'alleen bij `running`: in gewone woorden wat de AI nu doet, bijvoorbeeld “Zoekt in de beeldbank…”; anders `null`',
+    progress: 'alleen bij `running`: wat de AI nu doet; anders `null`', 'progress.phase': 'de fase: `searching` (zoeken en lezen in het archief), `quick` (het korte antwoord schrijven), `document` (de opzet van het uitgebreide antwoord maken, of het in één keer schrijven), `chapters` (de hoofdstukken schrijven) of `merging` (van de hoofdstukken één geheel maken)',
+    'progress.text': 'in gewone woorden wat de AI nu doet, bijvoorbeeld “Leest drie artikelen over de veiling”', 'progress.parts': 'bij `chapters`: de hoofdstukken, met hoe ver elk is; anders leeg', 'parts[].title': 'de titel van het hoofdstuk', 'parts[].status': '`waiting`, `running` of `done`',
+    reducedModel: '`true` als deze vraag met de zuinige set modellen is beantwoord, omdat een grens was bereikt. De site zet dat bij het antwoord', fullModelFrom: 'bij `reducedModel`: vanaf wanneer deze bezoeker weer de gewone modellen krijgt; anders `null`',
     error: 'alleen bij `failed`: wat er misging, in gewone woorden; anders `null`',
-    answer: 'het antwoord; `null` zolang de vraag niet is beantwoord',
-    'answer.id': 'het nummer van het antwoord; nodig om de bronnen op te vragen of het antwoord te delen', 'answer.text': 'het antwoord, als Markdown',
-    'answer.sources': 'de stukken waarop het antwoord steunt, voor zover ze openbaar zijn of genoemd mogen worden',
+    answer: 'het antwoord; `null` zolang er nog niets is. Zodra het korte antwoord er is, staat het hier, ook als de vraag nog loopt',
+    'answer.id': 'het nummer van het antwoord; nodig om de bronnen op te vragen of het antwoord te delen', 'answer.quick': 'het korte antwoord, als Markdown. Komt als eerste',
+    'answer.document': 'het uitgebreide antwoord, als Markdown met koppen; `null` zolang het wordt geschreven, en als de vraag daarvoor is gestopt', 'answer.documentStatus': '`writing` (wordt geschreven), `ready`, `stopped` (de bezoeker heeft de vraag gestopt na het korte antwoord) of `failed`',
+    'answer.sources': 'de stukken waarop het antwoord steunt, voor zover ze openbaar zijn of genoemd mogen worden. Eerst die van het korte antwoord; de lijst groeit als het uitgebreide antwoord klaar is',
     'sources[].collection': 'de collectie van het stuk', 'sources[].number': 'het nummer van het stuk', 'sources[].title': 'de titel van het stuk', 'sources[].date': 'de datering van het stuk',
     'sources[].public': '`true` als iedereen het stuk kan openen; `false` bij een nummer van Heemskring dat nog niet vrij is: openen kan dan alleen een medewerker',
     'answer.notPublicSources': 'het aantal gebruikte bronnen dat niet getoond wordt'
@@ -302,9 +325,15 @@ const T = {
     
   },
   aiSettings: {
-    model: '`large` (het beste model) of `small` (sneller en zuiniger)', concurrent: 'hoeveel vragen er tegelijk mogen lopen; de rest wacht. Standaard 10; in te stellen van 1 tot 30. Elke lopende vraag is een eigen programma in de container van de AI en gebruikt geheugen, en alle vragen delen de limiet van het abonnement', maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Een vraag duurt meestal een halve tot enkele minuten; de grens is er alleen voor een vraag die blijft hangen',
+    profiles: 'de sets van modellen. Elke set kiest per soort stap een model', 'profiles.staff': 'de set voor medewerkers', 'profiles.visitors': 'de set voor bezoekers', 'profiles.budget': 'de zuinige set: voor wie over een grens is',
+    ...(() => { const M = { search: 'het model dat bepaalt wat er in het archief wordt opgezocht, en de stukken uitkiest', quick: 'het model voor het korte antwoord', document: 'het model dat de opzet van het uitgebreide antwoord maakt; schrijft het hele document als er niet in hoofdstukken wordt gewerkt', chapter: 'het model dat een hoofdstuk schrijft', merge: 'het model dat van de losse hoofdstukken één geheel maakt' }; return Object.assign({}, pre('staff.', M), pre('visitors.', M), pre('budget.', M), pre('models.', M)); })(),
+    limits: 'de grenzen. Er wordt per vraag geteld. `null` is: geen grens', 'limits.visitorsPerPersonPerDay': 'zoveel vragen per bezoeker met de gewone set; daarna de zuinige. De 24 uur beginnen bij de eerste vraag. Wie is ingelogd, wordt geteld per account; anders per internetadres',
+    'limits.staffPerPersonPerDay': 'hetzelfde voor een medewerker; `null` is: een medewerker wordt nooit afgeschaald', 'limits.totalPerDay': 'alle vragen samen op een kalenderdag; daarboven krijgen bezoekers de zuinige set. Vragen van medewerkers tellen mee, maar medewerkers worden hierdoor niet afgeschaald',
+    'limits.totalPerWeek': 'hetzelfde per week, van maandag tot maandag', 'limits.closeAtPerDay': 'de harde bodem: boven dit aantal vragen op een dag gaat de vraagbaak voor bezoekers dicht tot middernacht, met een uitleg',
+    'document': 'hoe het uitgebreide antwoord wordt gemaakt', 'document.mode': '`single` (één model schrijft het hele document) of `chapters` (eerst de opzet, dan elk hoofdstuk apart en tegelijk, en daarna maakt een model er één geheel van)', 'document.maxChapters': 'bij `chapters`: het grootste aantal hoofdstukken; 2 tot 10',
+    concurrent: 'hoeveel vragen er tegelijk in behandeling mogen zijn; de rest wacht in de wachtrij van de server. Standaard 10; in te stellen van 1 tot 30', parallelSteps: 'hoeveel stappen van de AI er tegelijk mogen lopen, over alle vragen samen. Elke lopende stap is een eigen programma in de container van de AI. Wat er meer is, wacht in de wachtrij van `hkh-ai`. De waarde wordt bepaald na de meting; in te stellen van 1 tot 30',
+    maxSeconds: 'na hoeveel seconden een vraag wordt afgebroken. Standaard 600 (tien minuten); in te stellen van 60 tot 1800. Is het korte antwoord er dan al, dan blijft dat staan',
     perAddressPerQuarter: 'hoeveel vragen er per kwartier van één internetadres mogen komen; bedoeld tegen robots, niet als grens voor gewone bezoekers',
-    shortAnswerFirst: 'of de AI eerst een kort antwoord geeft en daarna de toelichting',
     unpublishedHeemskring: 'wat de AI voor een gewone bezoeker mag met nummers van Heemskring die nog niet vrij zijn (voor een medewerker mag de AI ze altijd vrij gebruiken): `off` (niet gebruiken), `find_only` (gebruiken om iets te vinden en kort te noemen, niet citeren) of `free` (vrij gebruiken)',
     enabledForVisitors: '`false` zet de vraagbaak uit voor bezoekers'
   }
