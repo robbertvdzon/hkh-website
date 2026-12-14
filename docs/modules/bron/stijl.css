@@ -1,0 +1,15 @@
+
+/* ---- alleen voor de modules */
+main p,main li{max-width:860px}
+main ul{margin:6px 0 14px;padding-left:24px}
+main li{margin:4px 0}
+main code{background:var(--sage);padding:1px 5px;border-radius:4px;font-size:.92em}
+main pre code{background:none;padding:0}
+main pre{max-height:none;white-space:pre;overflow-x:auto;margin:8px 0 16px}
+pre .c{color:#8fa399}pre .kw{color:#9fd4b3}
+.fig{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0 18px;overflow-x:auto}
+.fig svg{display:block;min-width:900px;width:100%;height:auto}
+.ctl{margin:18px 0 6px;font-weight:600}
+.ctl code{font-size:15px}
+.ctl small{font-weight:400;color:var(--sub);margin-left:8px}
+.note{color:var(--sub);font-size:14px;margin:4px 0 10px}

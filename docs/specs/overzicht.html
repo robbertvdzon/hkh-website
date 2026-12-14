@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Voorstel: de HKH-site in productie, zonder cluster</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a></p>
+<article>
+<h1>Voorstel: de HKH-site in productie, zonder cluster</h1>
+<p>Status: voorstel ter bespreking, 11 december 2026. Er is nog niets van gebouwd.</p>
+<p>Wat er nu in deze repository staat (statische site, redactie in Python, backend in Kotlin, alles op OpenShift) is het proefmodel. De HKH heeft toestemming gegeven om het echt te doen. Dit stuk beschrijft hoe dat technisch kan, met de middelen die de HKH heeft.</p>
+<p>De nieuwe site wordt opnieuw opgezet in een nieuwe repository, <code>hkh-website</code>. Het proefmodel in deze repository blijft bestaan en blijft draaien, om na te lezen en om mee te vergelijken.</p>
+<h2>Inhoud</h2>
+<p>Dit voorstel is ook als één pagina te lezen: open <code>index.html</code> in deze map in een browser. Die pagina wordt uit deze bestanden gemaakt met <code>python3 bouw.py</code>. De hoofdstukken zelf zijn html-bestanden en zijn ook los te openen.</p>
+<p>Het voorstel is verdeeld over losse bestanden. Dit bestand bevat de uitgangspunten en het overzicht (hoofdstuk 1 en 2). De nummers van de hoofdstukken staan in de bestandsnamen.</p>
+<div class="tw"><table>
+<tr><th>Bestand</th><th>Waar het over gaat</th></tr>
+<tr><td><a href="03-hosting.html">3. De hosting</a></td><td>de subdomeinen voor de site, waar het beheer staat, de ftp-accounts, de wissel van <code>www</code></td></tr>
+<tr><td><a href="04-windows-server.html">4. De Windows-server</a></td><td>de containers, Podman, de machine, bijwerken op afstand, hkh-workflow, de opslag</td></tr>
+<tr><td><a href="05-hkh-server.html">5. Het programma <code>hkh-server</code></a></td><td>de modules, opnieuw beginnen in een nieuwe repository, het archief inlezen, niet-gepubliceerde stukken</td></tr>
+<tr><td><a href="06-08-publiceren-en-omgevingen.html">6 tot en met 8. Publiceren, omgevingen en uitrollen</a></td><td>publiceren naar de hosting; test, productie en ontwikkelen; uitrollen zonder pijplijn</td></tr>
+<tr><td><a href="09-verbinding-naar-buiten.html">9. Verbinding naar buiten</a></td><td>de tunnel van Cloudflare en het adres <code>api.</code></td></tr>
+<tr><td><a href="10-zoeken-met-ai.html">10. Zoeken met AI</a></td><td>een onderdeel van <code>hkh-server</code>; de modellen via OpenRouter, betaald per aanroep</td></tr>
+<tr><td><a href="11-13-beveiliging-stappen-open-punten.html">11 tot en met 13. Beveiliging, stappen en open punten</a></td><td>beveiliging en beheer, de volgorde van het werk, wat nog te beslissen is</td></tr>
+<tr><td><a href="14-ontwerp-van-het-beheer.html">14. Ontwerp van het beheer</a></td><td>de schermen van het functionele en het technische beheer, met een klikbaar voorbeeld</td></tr>
+<tr><td><a href="15-ontwerp-van-de-api.html">15. Ontwerp van de API</a></td><td>de zeven API's van <code>hkh-server</code>, elk met een eigen aanroeper en eigen regels; volledig uitgewerkt in <a href="../api/index.html">api/index.html</a>, met de nog te nemen besluiten in <a href="../api/besluiten-bij-de-api.html">api/besluiten-bij-de-api.md</a></td></tr>
+<tr><td><a href="16-modules-en-uitrollen.html">16. De modules en wat er apart wordt uitgerold</a></td><td>de Maven-modules, de drie images, versies; HTML, sjablonen en JavaScript zonder npm</td></tr>
+<tr><td><a href="bijlage-a-adressen.html">Bijlage A. Wat de server moet kunnen</a></td><td>inventaris van de REST-adressen van het proefmodel, per groep; geen ontwerp</td></tr>
+<tr><td><a href="bijlage-b-tabellen.html">Bijlage B. Welke gegevens er zijn</a></td><td>inventaris van de tabellen van het proefmodel; geen ontwerp</td></tr>
+<tr><td><a href="bijlage-c-machine.html">Bijlage C. De keuze voor de machine</a></td><td>twee uitvoeringen, welke Windows, geschatte kosten, het lijstje voor de winkel</td></tr>
+<tr><td><a href="bijlage-d-verbinding.html">Bijlage D. De keuze voor de verbinding naar buiten</a></td><td>waarom Cloudflare, een apart domein als tweede keus, NetBird als optie, wat is afgevallen</td></tr>
+</table></div>
+<p>De plaatjes staan in de map <code>afbeeldingen</code>.</p>
+<p>Naast deze hoofdstukken staan: <a href="../api/index.html">het ontwerp van de API</a>, <a href="../modules/index.html">het ontwerp van de modules</a> (met de diagrammen van de modules en van de tabellen), <a href="../adr/index.html">de ADR's</a> (de besluiten over de opbouw van de code) en <a href="../skills/index.html">de AI-skills</a> (de vaste werkwijze voor een AI die aan de code werkt).</p>
+<h2>1. Uitgangspunten</h2>
+<ul>
+<li><b>Twee plekken, meer niet.</b> De webhosting van de HKH en een Windows-server binnen de HKH (daar kan alles op draaien; van buiten is hij alleen via de verbinding uit <a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a> te bereiken). Het cluster thuis is na de overgang nergens meer voor nodig.</li>
+<li><b>Op de hosting staan van ons alleen bestanden.</b> HTML, stijl, JavaScript en afbeeldingen, er met ftp neergezet. De hosting kan ook PHP, Perl en MySQL draaien; dat gebruiken WordPress en ZCBS, maar de nieuwe site niet. Er draait daar dus geen programma van ons.</li>
+<li><b>De leesbare site blijft werken als de server uit staat.</b> Pagina's, nieuws, agenda en zoeken binnen de site zijn bestanden op de hosting. Alleen inschrijven, inloggen en zoeken in het archief hebben de Windows-server nodig.</li>
+<li><b>ZCBS blijft precies zoals het is.</b> De cgi-bin-scripts en de statische pagina's van ZCBS worden niet verplaatst en niet aangeraakt.</li>
+<li><b>WordPress blijft staan</b> tot ruim na de overgang, maar krijgt dan geen bezoekers meer.</li>
+<li><b>Eén taal aan de serverkant: Kotlin.</b> Geen Python meer. Eén programma, dat zichzelf bijwerkt.</li>
+<li><b>De server is Windows.</b> Bij de HKH is alleen daar ervaring mee. Er wordt een nieuwe machine voor gekocht.</li>
+<li><b>Alles in containers.</b> De nieuwe opzet draait op de server in containers, met Podman. Op Windows zelf wordt alleen Podman geïnstalleerd.</li>
+<li><b>Vanaf het begin op de echte hosting.</b> Tijdens het bouwen wordt de hosting van de HKH al gebruikt, in een eigen afgeschermde map.</li>
+<li><b>De redactie werkt ook thuis.</b> Het beheer moet dus van buiten bereikbaar zijn.</li>
+<li><b>Testen los van productie.</b> Een testomgeving met een kopie van de echte inhoud, waar je vrij in kunt proberen en die je kunt terugzetten.</li>
+</ul>
+<h2>2. Overzicht</h2>
+<p class="fig"><img src="afbeeldingen/overzicht.svg" alt="Overzicht: bezoeker en redactie halen pagina's van de webhosting (site, beheer, proefversies en ZCBS) en gegevens via Cloudflare bij de nieuwe Windows-server, waar de tunnel, hkh-server productie en test en de bijwerker in containers draaien; hkh-workflow blijft op de bestaande server van de HKH"></p>
+<p>Er zijn drie plekken: de webhosting met alle bestanden, een nieuwe Windows-server bij de HKH waar alles in containers draait, en de bestaande server van de HKH waar hkh-workflow blijft staan.</p>
+<h3>Wat de browser waar ophaalt</h3>
+<p>De browser praat met twee plekken. De pagina's van de site komen altijd van de hosting. Alleen waar gegevens nodig zijn die niet vooraf in een bestand kunnen staan, vraagt het JavaScript van de pagina die op bij de API op de Windows-server. Het beheer komt in zijn geheel van de Windows-server, op een eigen adres (<a href="03-hosting.html">hoofdstuk 3</a>). Die API is één programma, <code>hkh-server</code>, voor de site en voor het beheer (<a href="05-hkh-server.html">hoofdstuk 5</a>).</p>
+<p class="fig"><img src="afbeeldingen/browser.svg" alt="Wat de browser waar ophaalt: pagina's, nieuws, agenda en zoeken in de site komen als bestanden van de hosting; inschrijven, archief en zoeken met AI halen hun gegevens bij de API op de Windows-server"></p>
+</article>
+</main>
+</body>
+</html>

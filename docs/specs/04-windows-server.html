@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 4. De Windows-server</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>4. De Windows-server</h1>
+<p>De server is een Windows-machine die nog gekocht wordt. Alles van de nieuwe opzet draait daarop in containers, met Podman. Op Windows zelf wordt alleen Podman geïnstalleerd; de programma's en de database zitten in containers.</p>
+<div class="tw"><table>
+<tr><th>Container</th><th>Wat</th><th>Gegevens</th></tr>
+<tr><td><code>hkh-server</code> (productie)</td><td>de API: redactie, publiceren, formulieren, archief, logboek</td><td>eigen database en eigen map voor uploads</td></tr>
+<tr><td><code>hkh-server</code> (test)</td><td>hetzelfde programma, eventueel een nieuwere versie</td><td>eigen database en eigen map voor uploads</td></tr>
+<tr><td>database (productie)</td><td>PostgreSQL voor productie</td><td>een vaste map op de schijf van de server</td></tr>
+<tr><td>database (test)</td><td>PostgreSQL voor test, eventueel een nieuwere versie</td><td>een eigen vaste map op de schijf van de server</td></tr>
+<tr><td>tunnel</td><td>de verbinding naar buiten (<a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a>); een kant-en-klare image van Cloudflare</td><td>geen</td></tr>
+<tr><td>bijwerker</td><td>start en vervangt de andere containers, in opdracht van het beheer (zie hieronder)</td><td>geen</td></tr>
+</table></div>
+<p class="fig"><img src="afbeeldingen/containers.svg" alt="De containers op de Windows-server en wie wie aanroept: de tunnel geeft aanroepen door aan hkh-server productie en test; die gebruiken elk hun eigen database, en samen de bijwerker; daarbuiten staan Cloudflare, hkh-workflow op de bestaande server, de webhosting, de images op GitHub en OpenRouter, waar de modellen van de AI draaien"></p>
+<p>Alle zes zijn losse containers; ze worden elk apart gestart en bijgewerkt.</p>
+<p>De AI heeft geen eigen container. Het zoeken met AI is een onderdeel van <code>hkh-server</code>, dat de modellen aanroept bij een aanbieder buiten de server (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>).</p>
+<p>Test en productie hebben elk een eigen container voor de database. Zo kan een nieuwe versie van PostgreSQL eerst op test worden geprobeerd, en kan test productie ook via de database niet raken.</p>
+<p>De pijlen wijzen van wie aanroept naar wie wordt aangeroepen.</p>
+<p>Waarom containers:</p>
+<ul>
+<li><b>Windows blijft schoon.</b> Geen Java en geen database op Windows zelf. Wie de server beheert, ziet een gewone Windows-machine met één programma erop.</li>
+<li><b>Overal hetzelfde.</b> Dezelfde containers draaien op de computer van de ontwikkelaar en op de server. "Bij mij werkt het wel" komt dan niet voor.</li>
+<li><b>Elk onderdeel zit opgesloten.</b> Een container kan alleen bij wat hij zelf bevat. De database van test kan niet bij die van productie, en alleen de bijwerker mag Podman aanspreken.</li>
+<li><b>Terugdraaien is eenvoudig.</b> Elke versie is een image met een nummer. Terug naar de vorige versie is de vorige image starten.</li>
+</ul>
+<p>Test en productie zijn twee keer dezelfde image, elk met eigen instellingen, een eigen database en een eigen map voor uploads. Een fout in de testversie kan productie niet raken, en test kan een nieuwere versie draaien.</p>
+<h2>Podman, geïnstalleerd via Windows</h2>
+<p>Podman doet hetzelfde als Docker en gebruikt dezelfde images. Het is open source en gratis, zonder licentievoorwaarden om op te letten.</p>
+<p>De containers zijn Linux-containers, en Windows kan die niet zelf draaien. Podman regelt daarvoor zelf een kleine Linux-laag (WSL 2) en beheert die ook. Alles wordt vanuit Windows bediend; in die Linux-laag hoeft niemand in te loggen. Er is dus geen tweede besturingssysteem om te onderhouden.</p>
+<p>Wat er eenmalig wordt ingericht:</p>
+<ul>
+<li><b>Een vast Windows-account</b> waaronder Podman draait. Niet het persoonlijke account van een vrijwilliger.</li>
+<li><b>Een geplande taak in Windows</b> die Podman start als de server opstart, ook als er niemand inlogt.</li>
+<li><b>Per container de instelling "altijd opnieuw starten"</b>, zodat een container na een crash vanzelf terugkomt.</li>
+</ul>
+<h2>De machine</h2>
+<p>De server wordt nog gekocht. Het idee is hem door een lokale computerwinkel te laten bouwen: een gewone torenkast, geen rekmodel. Een kant-en-klare torenserver van een merk is nagekeken en valt af: die beginnen ruim boven de tweeduizend euro.</p>
+<p>Wat de opzet van de machine vraagt:</p>
+<ul>
+<li>een echte machine, geen virtuele, zodat de Linux-laag van Podman zonder meer werkt;</li>
+<li>virtualisatie aan in de instellingen van het moederbord, voor WSL 2;</li>
+<li>vanzelf opstarten als de stroom terugkomt;</li>
+<li>bekabeld netwerk.</li>
+</ul>
+<p><b>De keuze in het kort.</b> Een pc met 32 GB geheugen (uit te breiden tot 64), een processor met ten minste zes kernen, één SSD van 1 TB, een noodvoeding en Windows 11 Pro: naar schatting 1.350 tot 1.450 euro met btw. De eisen, de keuze voor Windows en de opgezochte prijzen staan in <a href="bijlage-c-machine.html">bijlage C</a>.</p>
+<h3>Bijwerken van Windows</h3>
+<p>Windows werkt zichzelf elke nacht bij, op een vast tijdstip: 03:00. Dat is één instelling in het groepsbeleid. Ongeveer één keer per maand volgt daar een herstart op; de server is dan een paar minuten weg. De containers komen daarna vanzelf terug.</p>
+<p>Niet om 00:00, want dan werkt hkh-workflow zichzelf bij, en de back-up van de database moet niet midden in een herstart vallen.</p>
+<h3>Eerst proberen</h3>
+<p>Vóór de aankoop wordt de opzet op een willekeurige Windows-computer geprobeerd: Podman installeren, de containers starten, en nagaan dat alles vanzelf terugkomt na een herstart. Lukt dat niet, dan wordt dan bekeken hoe verder.</p>
+<p>De documentatie van Podman is geschreven voor gewone Windows. De server krijgt Windows 11 Pro (<a href="bijlage-c-machine.html">bijlage C</a>), dus de proef kan op elke computer met Windows 11.</p>
+<h2>Bijwerken op afstand</h2>
+<p>Bijwerken gebeurt vanuit het technische deel van het beheer. Dat is via de verbinding naar buiten (<a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a>) vanaf elke plek te bereiken.</p>
+<p><b>Wat het scherm toont.</b> Per container:</p>
+<div class="tw"><table>
+<tr><th>Container</th><th>Draait nu</th><th>Sinds</th><th>Beschikbaar</th><th>Laatste keer bijwerken</th></tr>
+<tr><td><code>hkh-server</code> productie</td><td><code>2027.03.1</code></td><td>4 maart</td><td><code>2027.03.2</code></td><td>gelukt</td></tr>
+<tr><td><code>hkh-server</code> test</td><td><code>2027.03.2</code></td><td>9 maart</td><td></td><td>gelukt</td></tr>
+<tr><td>AI</td><td>…</td><td></td><td></td><td></td></tr>
+<tr><td>tunnel</td><td>…</td><td></td><td></td><td></td></tr>
+<tr><td>database productie</td><td>…</td><td></td><td></td><td></td></tr>
+<tr><td>database test</td><td>…</td><td></td><td></td><td></td></tr>
+<tr><td>bijwerker</td><td>…</td><td></td><td></td><td></td></tr>
+</table></div>
+<p>Bij elke container staat een knop om een andere versie te kiezen uit de versies die klaarstaan, en een knop om terug te gaan naar de vorige.</p>
+<p><b>Wie het uitvoert.</b> <code>hkh-server</code> mag Podman niet zelf bedienen. Het is het enige programma dat via internet te bereiken is; als daar een lek in zit, zou een aanvaller anders alle containers in handen hebben. Daarom is er een aparte kleine container, de bijwerker. Die is de enige die Podman mag bedienen, en hij is alleen binnen de server te bereiken, niet van buiten.</p>
+<p>Zo loopt een opdracht:</p>
+<ol>
+<li>de beheerder kiest in het scherm een versie;</li>
+<li><code>hkh-server</code> geeft de opdracht door aan de bijwerker;</li>
+<li>de bijwerker haalt de image op en start die;</li>
+<li>hij controleert of de nieuwe versie gezond is, en zet anders de vorige terug;</li>
+<li>de uitkomst komt in het scherm en in het logboek.</li>
+</ol>
+<p><b><code>hkh-server</code> zelf bijwerken</b> kan ook vanuit dit scherm, al valt het scherm tijdens het wisselen even weg. De bijwerker maakt het af en zet de vorige versie terug als de nieuwe niet gezond wordt.</p>
+<h3>Terugzetten via de andere omgeving</h3>
+<p>Productie en test zijn twee losse programma's, elk met een eigen beheer. Beide kunnen de bijwerker opdrachten geven, voor alle containers. Daardoor is er altijd een tweede ingang als één van de twee vastloopt:</p>
+<div class="tw"><table>
+<tr><th>Wat loopt vast</th><th>Hoe het wordt teruggezet</th></tr>
+<tr><td>Test start niet meer na een nieuwe versie</td><td>in het beheer van productie test terugzetten naar de vorige versie</td></tr>
+<tr><td>Productie start niet meer na een nieuwe versie</td><td>in het beheer van test productie terugzetten naar de vorige versie</td></tr>
+</table></div>
+<p>De gewone volgorde is daarom: eerst test bijwerken en daar kijken of alles werkt, daarna productie. Gaat het bij test mis, dan heeft geen bezoeker er last van en staat het met een paar klikken terug.</p>
+<p>Waar dit op rust:</p>
+<ul>
+<li><b>De twee worden nooit tegelijk bijgewerkt.</b> Er moet er altijd één draaien om de ander terug te kunnen zetten.</li>
+<li><b>Test moet dus blijven draaien,</b> ook in weken dat er niets te testen valt. Het is de tweede ingang voor productie.</li>
+<li><b>Alleen de technisch beheerder</b> kan dit, in beide omgevingen. Test heeft eigen accounts; de technisch beheerder heeft er in allebei een.</li>
+<li><b>Een oudere versie moet met de database van nu kunnen werken.</b> Een nieuwe versie past bij het starten soms de tabellen aan. Die aanpassingen worden zo gemaakt dat de vorige versie er nog mee werkt: wel een kolom of tabel erbij, niet in dezelfde versie iets weghalen. Kan dat een keer niet, dan staat dat bij de versie en gaat er eerst een back-up van de database aan vooraf.</li>
+</ul>
+<p>Dit is de enige plek waar test iets aan productie kan doen. De gegevens, de database en de bestanden op de hosting van productie blijven voor test onbereikbaar.</p>
+<p>Wat hierbij hoort:</p>
+<ul>
+<li><b>De images</b> staan in de opslag voor images van GitHub. Die is voor een openbare repository gratis, en de server kan ze zonder wachtwoord ophalen. In een image staan geen geheimen.</li>
+<li><b>Alleen eigen images.</b> De bijwerker accepteert alleen versies uit de eigen opslag, en voor de tunnel en de database de vaste images van hun makers. Wie het beheer zou binnendringen, kan dus geen willekeurig programma laten starten.</li>
+<li><b>Alleen de technisch beheerder</b> mag bijwerken, en elke opdracht komt in het logboek met wie hem gaf.</li>
+<li><b>Instellingen en geheimen</b> (wachtwoorden, de sleutel van de aanbieder van de AI) staan niet in de images. Die staan op de server en worden één keer met de hand neergezet.</li>
+<li><b>Een nieuwe versie van PostgreSQL</b> gaat eerst naar de database van test. Werkt alles daar, dan volgt productie. Een nieuwe hoofdversie vraagt een overzetting van de gegevens; dat gebeurt met de hand, na een back-up.</li>
+<li><b>Geen rolling updates.</b> Bijwerken is stoppen en starten; <code>hkh-server</code> is dan ongeveer twintig seconden weg. De site zelf blijft bereikbaar, want die staat op de hosting.</li>
+<li><b>De noodweg:</b> als ook de bijwerker niet meer werkt, wordt er op de server ingelogd zoals de HKH dat voor beheer op afstand regelt.</li>
+</ul>
+<p>Op Windows is hiervoor geen gewoon programma nodig. Daar staan alleen Podman en de geplande taak die Podman start.</p>
+<h2>hkh-workflow blijft waar het is</h2>
+<p>hkh-workflow komt niet op de nieuwe server. Het blijft als Windows-service draaien op de bestaande server van de HKH, waar ook de netwerkschijven op staan. Daar zijn drie redenen voor:</p>
+<ul>
+<li><b>Het start Windows-programma's.</b> hkh-workflow roept de programma's van ZCBS aan (<code>images.exe</code> en <code>pdf2zcbs.exe</code>). Die draaien niet in een container van Podman, want dat zijn Linux-containers.</li>
+<li><b>De schijven staan op die server.</b> hkh-workflow werkt daar met lokale mappen, zonder omweg over het netwerk en zonder extra rechten.</li>
+<li><b>Het werkt al.</b> De vrijwilligers openen het vanaf de pc's in het gebouw, via de naam van die server. Van buiten is het niet bereikbaar, en dat blijft zo.</li>
+</ul>
+<p>De regel wordt daarmee eenvoudig: op de nieuwe server draait alles in containers; hkh-workflow staat ernaast op de bestaande server.</p>
+<p>Het hoort wel bij de rest in het technisch beheer:</p>
+<ul>
+<li><b>Volgen.</b> hkh-workflow meldt elke inlog en elke doorloop bij het logboek van <code>hkh-server</code>. Het adres waar het zich meldt, staat nu vast op het cluster; dat wordt <code>api.historischekringheemskerk.nl</code>.</li>
+<li><b>Bijwerken op afstand.</b> hkh-workflow haalt zelf zijn opdrachten op bij <code>hkh-server</code>. De nieuwe server hoeft daarvoor niet bij de bestaande server te kunnen. In het technisch beheer staat een opdracht klaar, hkh-workflow haalt hem op en werkt zichzelf bij vanaf GitHub. Dat mechanisme bestaat al.</li>
+</ul>
+<h2>De opslag: alles in PostgreSQL</h2>
+<p>Alle gegevens staan in PostgreSQL: de inhoud van de site, de inschrijvingen en wachtlijsten, de gebruikers, het archief en de zoekindex. Elke omgeving heeft zijn eigen database in een eigen container. De bestaande code en het zoeken in het archief blijven daarmee zoals ze zijn, en op Windows zelf hoeft er niets voor te worden geïnstalleerd.</p>
+<p>Er zijn twee soorten gegevens:</p>
+<ul>
+<li><b>Wat niet opnieuw te maken is:</b> de inhoud van de site (pagina's, nieuws, agenda), de inschrijvingen en wachtlijsten, en de gebruikers met hun rechten. Dit is weinig, maar het mag niet verloren gaan.</li>
+<li><b>Wat opnieuw op te bouwen is:</b> het archief met ruim 5.000 stukken en de zoekindex. Dit is veel, maar het kan altijd opnieuw worden ingelezen.</li>
+</ul>
+<p>Van het eerste soort gaat er een kopie naar de hosting, zodat een nieuwe of herstelde Windows-server zichzelf kan vullen:</p>
+<ul>
+<li>de inhoud van de site, bij elke publicatie, als bestand naast de site;</li>
+<li>alles met persoonsgegevens (inschrijvingen, gebruikers) versleuteld, elke nacht of na elke wijziging. De sleutel staat niet op de hosting. Op hetzelfde hostingaccount draait de oude WordPress, en een lek daarin kan alle bestanden van het account lezen.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

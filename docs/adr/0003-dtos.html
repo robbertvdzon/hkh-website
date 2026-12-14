@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0003. DTO&#x27;s op elke grens</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0003. DTO's op elke grens</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Aanvaard</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p>Wat de API teruggeeft, wat modules elkaar doorgeven en wat in de database staat, zijn drie verschillende dingen. Als ze dezelfde klasse delen, verandert een wijziging in een tabel ongemerkt de API.</p>
+<h2>Het besluit</h2>
+<ul>
+<li>Over een grens gaan alleen DTO's: eenvoudige, onveranderlijke gegevens (<code>data class</code> met <code>val</code>).</li>
+<li>Er zijn twee grenzen. Tussen een controller en de buitenwereld: de DTO's volgen het ontwerp van de API, veld voor veld. Tussen modules: de DTO's staan in het opengestelde deel van de module.</li>
+<li>De klasse die een rij uit de database voorstelt, komt de module niet uit.</li>
+<li>Nummers krijgen een eigen type (<code>UserId</code>, <code>ActivityId</code>), zodat ze niet door elkaar te halen zijn.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>Een tabel kan veranderen zonder dat de API of een andere module het merkt.</li>
+<li>Er is omzetcode nodig tussen rij en DTO. Die is saai, en dat is de bedoeling.</li>
+<li>Gevoelige kolommen (een vingerafdruk van een code, een e-mailadres) komen niet per ongeluk in een antwoord.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

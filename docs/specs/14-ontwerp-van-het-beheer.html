@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 14. Ontwerp van het beheer</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>14. Ontwerp van het beheer</h1>
+<p>Dit is het ontwerp van de schermen van het beheer: wat een redacteur en de technisch beheerder te zien krijgen. Het gaat niet over de website zelf.</p>
+<p>Het ontwerp is nieuw opgezet. De onderdelen komen uit wat het proefmodel kan, maar de indeling, de navigatie en de werkwijze zijn opnieuw bedacht. Het is een klikbaar voorbeeld, geen werkend beheer: alle gegevens zijn verzonnen en de knoppen doen niets.</p>
+<p><b>Openen:</b> <a href="../ux/beheer.html">ux/beheer.html</a> in een browser. Links staat het menu; bovenaan een balk waarmee te wisselen is tussen productie en test, en tussen redacteur en technisch beheerder.</p>
+<h2>De opzet</h2>
+<ul>
+<li><b>Eén beheer, twee delen.</b> Het menu heeft een functioneel en een technisch deel. Een redacteur ziet alleen het functionele deel, en daarvan alleen de onderdelen waar hij rechten voor heeft.</li>
+<li><b>Altijd zichtbaar in welke omgeving je zit.</b> Productie heeft een groene rand en het woord "Productie"; test een gele rand en het woord "Test".</li>
+<li><b>Opslaan is niet publiceren.</b> Wat een redacteur opslaat, is een concept. Op de site komt het pas via het scherm Publiceren, waar alles wat klaarstaat bij elkaar staat.</li>
+<li><b>Gemaakt voor mensen die het af en toe doen.</b> Grote letters, grote knoppen, gewone woorden, en bij elke handeling staat wat er gaat gebeuren.</li>
+</ul>
+<h2>De schermen van het functionele deel</h2>
+<div class="tw"><table>
+<tr><th>Scherm</th><th>Wat je er doet</th></tr>
+<tr><td>Start</td><td>zien wat er open staat: niet-gepubliceerde wijzigingen, nieuwe inschrijvingen, berichten</td></tr>
+<tr><td>Homepage</td><td>de tekst, de hoofdfoto en de praktische informatie van de voorpagina</td></tr>
+<tr><td>Nieuws</td><td>de lijst met berichten; een bericht schrijven of aanpassen</td></tr>
+<tr><td>Agenda</td><td>de lijst met activiteiten; een activiteit maken, met of zonder inschrijven</td></tr>
+<tr><td>Inschrijvingen</td><td>per activiteit de deelnemers, de wachtlijst en wie zich heeft afgemeld</td></tr>
+<tr><td>Pagina's</td><td>de vaste pagina's van de site</td></tr>
+<tr><td>Foto's en documenten</td><td>uploaden, en zien waar een foto wordt gebruikt</td></tr>
+<tr><td>Berichten</td><td>wat via de formulieren binnenkomt: contact en aanmeldingen als lid</td></tr>
+<tr><td>Publiceren</td><td>alles wat klaarstaat met één knop op de site zetten; wat eerder is gepubliceerd</td></tr>
+<tr><td>Redacteuren</td><td>wie mag inloggen en wat ieder mag</td></tr>
+</table></div>
+<h2>De schermen van het technische deel</h2>
+<div class="tw"><table>
+<tr><th>Scherm</th><th>Wat je er doet</th></tr>
+<tr><td>Status</td><td>alles wat draait in één oogopslag, en wat aandacht vraagt</td></tr>
+<tr><td>Bijwerken</td><td>per container de versie; bijwerken of terugzetten (<a href="04-windows-server.html">hoofdstuk 4</a>)</td></tr>
+<tr><td>Naar de hosting</td><td>de site opnieuw sturen; een grote update met onderhoudsmelding en inplannen (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 6</a>)</td></tr>
+<tr><td>Archief</td><td>het inlezen uit de bestanden van ZCBS, en de stukken die nog niet gepubliceerd zijn (<a href="05-hkh-server.html">hoofdstuk 5</a>)</td></tr>
+<tr><td>Zoeken met AI</td><td>het tegoed bij de aanbieder, het geld per week en per maand, de aantallen per profiel, gestelde vragen met hun kosten, de correcties na de controle, de profielen en de grenzen (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>)</td></tr>
+<tr><td>hkh-workflow</td><td>doorlopen, inlogpogingen, logregels, opdrachten op afstand, bestanden opvragen</td></tr>
+<tr><td>Logboek</td><td>gebeurtenissen, aanroepen van de server en handelingen in het beheer</td></tr>
+<tr><td>Back-up</td><td>de laatste back-ups, de kopie buiten het gebouw, terugzetten</td></tr>
+<tr><td>Test vullen</td><td>test vullen met een kopie van productie; alleen in het beheer van test (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 7</a>)</td></tr>
+</table></div>
+<h2>Een paar schermen</h2>
+<p>Start:</p>
+<p class="fig"><img src="../ux/scherm-start.png" alt="Het startscherm van het beheer, met wat er open staat"></p>
+<p>Een activiteit bewerken, met de instellingen voor inschrijven ernaast:</p>
+<p class="fig"><img src="../ux/scherm-agenda-bewerken.png" alt="Het scherm om een activiteit te bewerken"></p>
+<p>Publiceren:</p>
+<p class="fig"><img src="../ux/scherm-publiceren.png" alt="Het scherm Publiceren, met wat klaarstaat"></p>
+<p>Bijwerken van de containers:</p>
+<p class="fig"><img src="../ux/scherm-bijwerken.png" alt="Het scherm Bijwerken, met per container de versie"></p>
+<p>De site naar de hosting sturen:</p>
+<p class="fig"><img src="../ux/scherm-hosting.png" alt="Het scherm Naar de hosting, met de grote update"></p>
+<p>hkh-workflow volgen:</p>
+<p class="fig"><img src="../ux/scherm-workflow.png" alt="Het scherm hkh-workflow, met de doorlopen"></p>
+<h2>Wat nog niet is uitgewerkt</h2>
+<ul>
+<li>het inlogscherm, en wat iemand ziet die geen rechten heeft;</li>
+<li>de schermen op een telefoon; het ontwerp past zich aan, maar is alleen op een breed scherm bekeken;</li>
+<li>foutmeldingen, bijvoorbeeld als de server niet bereikbaar is;</li>
+<li>de editor voor de tekst van een bericht: hier staat alleen een eenvoudige knoppenbalk;</li>
+<li>of de indeling klopt met hoe de redactie werkt. Dat moet met de redactie worden doorgenomen.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Bijlage C. De keuze voor de machine</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>Bijlage C. De keuze voor de machine</h1>
+<p><a href="04-windows-server.html">Hoofdstuk 4</a> beschrijft wat de opzet van de machine vraagt. Deze bijlage werkt de keuze uit: de eisen, welke Windows, en wat het naar schatting kost.</p>
+<h2>C1. De eisen</h2>
+<div class="tw"><table>
+<tr><th>Onderdeel</th><th>Eis</th><th>Waarom</th></tr>
+<tr><td>Geheugen</td><td>32 GB als 2 × 16 GB, met twee plekken vrij</td><td>uit te breiden tot 64 GB zonder iets weg te gooien</td></tr>
+<tr><td>Processor</td><td>modern, ten minste 6 kernen</td><td>er draaien veel containers tegelijk; meer kernen helpt daar meer dan snellere kernen</td></tr>
+<tr><td></td><td>geschikt voor Windows 11</td><td>daar hoort de beveiligingschip (TPM 2.0) bij, die ook voor BitLocker nodig is</td></tr>
+<tr><td></td><td>geschikt voor virtualisatie</td><td>nodig voor Podman of Docker</td></tr>
+<tr><td></td><td>met ingebouwde videokaart</td><td>minder onderdelen die kapot kunnen gaan</td></tr>
+<tr><td></td><td>bij voorkeur zuinig in rust</td><td>de pc staat dag en nacht aan en doet een groot deel van de tijd weinig</td></tr>
+<tr><td>Opslag</td><td>één SSD van 1 TB, van een goed merk</td><td>ruim genoeg; de schatting komt uit op 100 tot 250 GB</td></tr>
+<tr><td></td><td>een vrije plek voor een tweede SSD</td><td>houdt uitbreiden of spiegelen later mogelijk</td></tr>
+<tr><td>Windows</td><td>Windows 11 Pro, niet Home</td><td>zie C2</td></tr>
+<tr><td>Noodvoeding (UPS)</td><td>met usb-aansluiting naar de pc</td><td>de pc sluit zichzelf netjes af bij een lange stroomstoring</td></tr>
+<tr><td>Instelling</td><td>vanzelf opstarten als de stroom terugkomt</td><td>anders blijft de server uit na een storing</td></tr>
+</table></div>
+<p><b>Geheugen.</b> Er draaien zes containers: twee keer het programma, twee keer de database, de tunnel en de bijwerker. De AI draait niet op de server: de modellen staan bij een aanbieder, en een aanroep kost naar verwachting weinig geheugen (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>). Dat wordt gemeten voordat de server wordt gekocht; valt het mee, dan is minder geheugen ook genoeg.</p>
+<p><b>Eén SSD, geen spiegeling.</b> Twee SSD's in spiegeling zijn overwogen en afgevallen:</p>
+<ul>
+<li>de site blijft in de lucht als de server uitvalt, want die staat als bestanden op de hosting;</li>
+<li>een spiegeling is geen back-up: een fout of een verwijdering staat meteen op beide schijven;</li>
+<li>de schijf waar Windows zelf op staat, is alleen via het moederbord te spiegelen, en vervangen vraagt dan handwerk.</li>
+</ul>
+<p>Gaat de SSD stuk, dan is het: een nieuwe SSD, Windows en Podman installeren, en de back-up van de afgelopen nacht terugzetten. Dat terugzetten wordt één keer echt geoefend.</p>
+<p><b>De noodvoeding</b> is een los kastje met een accu, tussen het stopcontact en de pc. Bij een korte storing draait de pc door; bij een lange meldt het kastje via de usb-kabel dat de accu leeg raakt, en sluit Windows netjes af. De accu gaat drie tot vijf jaar mee en is los te vervangen.</p>
+<h2>C2. Welke Windows</h2>
+<p><b>Windows 11 Pro.</b> Home valt af; Windows Server is niet nodig.</p>
+<div class="tw"><table>
+<tr><th></th><th>Windows 11 Home</th><th>Windows 11 Pro</th><th>Windows Server Standard</th></tr>
+<tr><td>Updates plannen op een vast tijdstip in de nacht</td><td>nee</td><td>ja</td><td>ja</td></tr>
+<tr><td>De schijf versleutelen met BitLocker</td><td>nee</td><td>ja</td><td>ja</td></tr>
+<tr><td>Op afstand inloggen, voor als er iets vastloopt</td><td>nee</td><td>ja</td><td>ja</td></tr>
+<tr><td>Active Directory en veel gebruikers</td><td>nee</td><td>nee</td><td>ja, maar hier niet nodig</td></tr>
+<tr><td>Prijs</td><td></td><td>ongeveer 150 tot 175 euro</td><td>ongeveer 1.100 euro; via TechSoup ongeveer 620</td></tr>
+</table></div>
+<p>Op de pc draait geen Active Directory, en er werkt niemand aan. Alleen de beheerder logt er op afstand op in als het nodig is.</p>
+<p><b>Waar rekening mee te houden is.</b> Windows 11 Pro krijgt elk jaar of twee een grote vernieuwing. Die duurt langer dan een gewone update en kan instellingen terugzetten. Na zo'n vernieuwing wordt daarom nagekeken of de containers vanzelf zijn teruggekomen; het beheer meldt het ook als dat niet zo is. Windows Server kent die vernieuwing niet, en dat was de reden om het eerder te overwegen.</p>
+<p>Via TechSoup Nederland krijgen organisaties zonder winstoogmerk korting op software. Windows 11 Pro kost daar ongeveer 65 euro. Of de HKH in aanmerking komt, is nog niet nagevraagd.</p>
+<h2>C3. Geschatte kosten</h2>
+<p>Bedragen in euro's, met btw. De prijzen zijn op 12 december 2026 opgezocht bij Nederlandse winkels en prijsvergelijkers. Het is geen offerte, en de onderdelen zijn voorbeelden, geen keuze.</p>
+<div class="tw"><table>
+<tr><th>Onderdeel</th><th>Voorbeeld</th><th>Prijs</th></tr>
+<tr><td>Processor, 6 kernen, met ingebouwde videokaart en koeler</td><td>AMD Ryzen 5 8600G</td><td>ongeveer 170</td></tr>
+<tr><td>Moederbord met vier plekken voor geheugen en twee voor een SSD</td><td>een B650-bord, micro-ATX</td><td>ongeveer 130</td></tr>
+<tr><td>Geheugen, 2 × 16 GB DDR5</td><td>Corsair Vengeance</td><td>ongeveer 450</td></tr>
+<tr><td>SSD van 1 TB</td><td>Samsung 990 EVO Plus</td><td>ongeveer 200</td></tr>
+<tr><td>Kast en voeding</td><td>van een goed merk</td><td>ongeveer 130 (niet opgezocht)</td></tr>
+<tr><td>Noodvoeding met usb</td><td>APC Back-UPS 700VA</td><td>ongeveer 100</td></tr>
+<tr><td>Bouwen en Windows installeren</td><td>door de winkel</td><td>ongeveer 100 (niet opgezocht)</td></tr>
+<tr><td><b>De computer, zonder Windows</b></td><td></td><td><b>ongeveer 1.280</b></td></tr>
+<tr><td>Windows 11 Pro</td><td></td><td>ongeveer 150, via TechSoup ongeveer 65</td></tr>
+<tr><td><b>Samen</b></td><td></td><td><b>ongeveer 1.350 tot 1.450</b></td></tr>
+</table></div>
+<p>Wat opvalt:</p>
+<ul>
+<li><b>Het geheugen is het duurste onderdeel</b>, ruim een derde van het geheel. Geheugen is in 2026 sterk in prijs gestegen, en de prijzen lopen uiteen: dezelfde 32 GB staat bij winkels voor 430 tot bijna 600 euro. Dit bedrag kan dus het meest afwijken.</li>
+<li><b>De SSD</b> loopt van ongeveer 170 tot 210 euro, afhankelijk van de winkel.</li>
+<li><b>Een zwaardere noodvoeding</b> (850VA) kost ongeveer 135 euro en houdt het langer vol.</li>
+<li><b>Kan de HKH de btw terugvragen,</b> dan wordt alles ongeveer een zesde goedkoper.</li>
+</ul>
+<h2>C4. Wat de winkel moet weten</h2>
+<ul>
+<li>Er komt Windows 11 Pro op, niet Home.</li>
+<li>Geheugen als 2 × 16 GB, zodat er twee plekken vrij blijven.</li>
+<li>Een processor met ingebouwde videokaart; bij AMD hebben niet alle modellen dat.</li>
+<li>Een vrije plek voor een tweede SSD.</li>
+<li>De noodvoeding met usb-aansluiting, aangesloten op de pc.</li>
+<li>Vanzelf opstarten als de stroom terugkomt.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

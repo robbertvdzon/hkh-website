@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0001. Eén programma, ingedeeld in modules met Spring Modulith</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0001. Eén programma, ingedeeld in modules met Spring Modulith</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Aanvaard</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p><code>hkh-server</code> doet veel: de inhoud van de site, het archief, de vraagbaak, het beheer. Het is klein genoeg voor één programma en één database, maar zonder grenzen groeit zulke code dicht.</p>
+<p>Het proefmodel en hkh-workflow gebruiken Spring Modulith al.</p>
+<h2>Het besluit</h2>
+<ul>
+<li><code>hkh-server</code> is één Spring Boot-programma in Kotlin, ingedeeld in modules met Spring Modulith. Elke module is een eigen pakket onder het hoofdpakket.</li>
+<li>Een module biedt een paar interfaces aan. Al het andere in de module is afgeschermd (<code>internal</code>, of in een onderpakket dat niet wordt opengesteld).</li>
+<li>Een test controleert bij elke bouw de grenzen (<code>ApplicationModules.verify()</code>). Een module die een afgeschermd deel van een andere gebruikt, laat het bouwen mislukken.</li>
+<li>De modules staan in <a href="../modules/index.html">het ontwerp van de modules</a>.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>De grenzen zijn afgedwongen en niet alleen afgesproken.</li>
+<li>Eén image en één database: eenvoudig uit te rollen en terug te zetten.</li>
+<li>Later een module afsplitsen blijft mogelijk, omdat de ingangen al smal zijn.</li>
+<li>Een nieuwe module vraagt een bewuste keuze: wat biedt hij aan, en van wie hangt hij af.</li>
+</ul>
+<h2>Wat is afgevallen</h2>
+<ul>
+<li>Losse programma's per onderdeel: meer om uit te rollen en te bewaken, voor een paar redacteuren en een bescheiden aantal bezoekers.</li>
+<li>Een Maven-module per onderdeel: meer bestanden en langere bouwtijden, terwijl alles toch samen wordt uitgerold.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

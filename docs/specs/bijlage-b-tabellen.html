@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Bijlage B. Welke gegevens er zijn: de tabellen van het proefmodel</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>Bijlage B. Welke gegevens er zijn: de tabellen van het proefmodel</h1>
+<p>Ook dit is een inventaris van het proefmodel, geen ontwerp. Het laat zien welke gegevens de nieuwe database moet kunnen bevatten. De tabellen zelf worden opnieuw ontworpen: het proefmodel heeft 44 opeenvolgende wijzigingen van de database, de nieuwe begint met één schema dat in één keer klopt. De namen en de indeling hieronder hoeven dus niet terug te komen.</p>
+<p>De kolom Onvervangbaar zegt of de gegevens verloren zijn als de tabel wegvalt. Dat bepaalt wat in de back-up moet (<a href="04-windows-server.html">hoofdstuk 4</a>).</p>
+<h2>B1. De site en de redactie</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>web_page</code></td><td>elke pagina, elk nieuwsbericht en elke activiteit: het concept, de gepubliceerde versie en een versienummer</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>web_permission</code></td><td>welke redacteur welke onderdelen mag bewerken</td><td>ja</td><td>e-mailadres</td></tr>
+<tr><td><code>web_submission</code></td><td>wat via formulieren binnenkomt: inschrijvingen, wachtlijst, afmeldingen, aanvragen</td><td>ja</td><td>ja</td></tr>
+<tr><td><code>web_research</code></td><td>onderzoeken van medewerkers door het hele archief</td><td>ja</td><td>e-mailadres</td></tr>
+<tr><td><code>web_research_text</code>, <code>web_research_hit</code>, <code>web_research_lead</code>, <code>web_research_pending</code></td><td>de tussenstand en de vondsten van zo'n onderzoek</td><td>ja, zolang het onderzoek loopt</td><td>nee</td></tr>
+</table></div>
+<h2>B2. Accounts</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>app_user</code></td><td>wie een account heeft, en met welke rol</td><td>ja</td><td>ja</td></tr>
+<tr><td><code>user_session</code></td><td>wie nu is ingelogd</td><td>nee; iedereen logt opnieuw in</td><td>ja</td></tr>
+</table></div>
+<h2>B3. Het archief</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>collection_item</code></td><td>alle archiefstukken zoals ingelezen uit ZCBS, met de zoekindex; krijgt een kenmerk gepubliceerd</td><td>nee; opnieuw in te lezen</td><td>ook stukken die nog niet openbaar zijn</td></tr>
+<tr><td><code>scrape_run</code></td><td>wanneer het archief is ingelezen en hoe dat ging</td><td>nee</td><td>nee</td></tr>
+<tr><td><code>document_card</code>, <code>document_card_replaced</code></td><td>per lang stuk een samenvatting, gemaakt door de AI</td><td>nee, maar opnieuw maken kost veel AI-tijd</td><td>zoals in het openbare archief</td></tr>
+<tr><td><code>keyword</code>, <code>keyword_mention</code>, <code>keyword_mention_replaced</code></td><td>trefwoorden en waar ze voorkomen</td><td>nee, maar opnieuw maken kost veel AI-tijd</td><td>zoals in het openbare archief</td></tr>
+</table></div>
+<p>De samenvattingen en trefwoorden zijn in het proefmodel in twee lange AI-runs gemaakt. Ze zijn dus wel opnieuw te maken, maar niet gratis. Ze horen daarom toch in de back-up.</p>
+<h2>B4. Zoeken met AI</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>ai_search_session</code></td><td>gesprekken van bezoekers</td><td>ja</td><td>de vragen zelf, en bij ingelogde bezoekers het account</td></tr>
+<tr><td><code>ai_search_turn</code></td><td>elke vraag met het antwoord en het verloop</td><td>ja</td><td>zoals hierboven</td></tr>
+<tr><td><code>ai_search_found_source</code></td><td>welke stukken bij een vraag zijn gevonden</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>ai_answer_share</code></td><td>gedeelde antwoorden en hun code</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>ai_benchmark_question</code></td><td>de vaste proefvragen</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>ai_capacity_campaign</code>, <code>_run</code>, <code>_phase</code>, <code>_event</code>, <code>_checkpoint</code>, <code>_dataset</code>, <code>_limit</code></td><td>proeven met veel vragen tegelijk</td><td>nee</td><td>nee</td></tr>
+</table></div>
+<h2>B5. Het logboek van hkh-workflow</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>workflow_session</code>, <code>workflow_session_event</code></td><td>elke doorloop en de stappen daarin</td><td>ja</td><td>naam van de medewerker</td></tr>
+<tr><td><code>workflow_login</code></td><td>wie wanneer inlogde in hkh-workflow</td><td>ja</td><td>ja</td></tr>
+<tr><td><code>workflow_app_log</code>, <code>workflow_app_log_chunk</code></td><td>de logregels van de app</td><td>ja</td><td>mogelijk</td></tr>
+<tr><td><code>workflow_settings_change</code>, <code>workflow_version_change</code></td><td>gewijzigde instellingen en nieuwe versies</td><td>ja</td><td>naam van de medewerker</td></tr>
+<tr><td><code>workflow_command</code></td><td>opdrachten op afstand en hun uitkomst</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>workflow_file_request</code>, <code>workflow_file_upload</code></td><td>opgevraagde bestanden en de bestanden zelf</td><td>nee</td><td>mogelijk</td></tr>
+</table></div>
+<h2>B6. Algemeen</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Wat erin staat</th><th>Onvervangbaar</th><th>Persoonsgegevens</th></tr>
+<tr><td><code>app_setting</code></td><td>instellingen die in het beheer te wijzigen zijn</td><td>ja</td><td>nee</td></tr>
+<tr><td><code>application_metadata</code></td><td>gegevens over de toepassing zelf</td><td>nee</td><td>nee</td></tr>
+<tr><td><code>request_log</code></td><td>logboek van aanroepen van de server</td><td>nee</td><td>mogelijk</td></tr>
+</table></div>
+<h2>B7. Vervalt</h2>
+<div class="tw"><table>
+<tr><th>Tabel</th><th>Waarom</th></tr>
+<tr><td><code>dossier</code>, <code>dossier_member</code>, <code>article</code>, <code>article_version</code></td><td>horen bij dossiers en artikelen (<a href="bijlage-a-adressen.html">bijlage A7</a>)</td></tr>
+<tr><td><code>latest_news</code></td><td>korte berichten voor de onderzoeksapp; het nieuws van de site staat in <code>web_page</code></td></tr>
+<tr><td><code>preview_seed_history</code></td><td>hoorde bij de proefomgevingen op het cluster</td></tr>
+</table></div>
+<h2>Wat nieuw is</h2>
+<p>Voor het publiceren naar de hosting en voor de back-up komt er een tabel bij met per keer: wanneer, door wie, hoeveel bestanden en of het lukte. Bij het kopiëren van productie naar test gaan de tabellen met persoonsgegevens niet mee of worden ze onherkenbaar gemaakt (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 7</a>).</p>
+</article>
+</main>
+</body>
+</html>

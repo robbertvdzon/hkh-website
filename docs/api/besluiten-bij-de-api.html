@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Besluiten bij het ontwerp van de API</title>
+<link rel="stylesheet" href="bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten bij de API</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a class="on" href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Terug naar het ontwerp van de API</a></p>
+<article>
+<h1>Besluiten bij het ontwerp van de API</h1>
+<p>Het ontwerp in <a href="index.html">index.html</a> is volledig uitgeschreven. Om dat te kunnen, is op een aantal punten een keuze gemaakt. Dit document houdt bij welke daarvan zijn bevestigd en welke nog niet.</p>
+<p><b>Stand: 12 december 2026, na de tweede ronde antwoorden en de vergelijking met de mockup. Alle punten zijn besloten; er staat niets meer open.</b></p>
+<h2>0. Besloten na vergelijking met de mockup</h2>
+<p>De mockup van de site staat in <a href="../mockup-website/index.html">../mockup-website</a>. Waar die afweek van het ontwerp, is dit besloten.</p>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Besluit</th></tr>
+<tr><td>M1</td><td>Een voorbije activiteit blijft op de site staan, onder "Eerdere activiteiten". Dit vervangt B10.</td></tr>
+<tr><td>M2</td><td>Een afgelopen expositie blijft staan, onder "Eerdere exposities".</td></tr>
+<tr><td>M3</td><td>Handmatig zoeken in het archief krijgt "titel bevat", "beschrijving bevat", vier zoekwijzen en sorteren op titel, nieuwste of oudste eerst, of inventarisnummer.</td></tr>
+<tr><td>M4</td><td>"Zoek op de site" werkt zonder de server: bij elke publicatie gaat een zoeklijst mee naar de hosting.</td></tr>
+<tr><td>M5</td><td>De link om af te melden staat na het inschrijven ook op het scherm, niet alleen in de e-mail.</td></tr>
+<tr><td>M6</td><td>Verdiepend archiefonderzoek voor medewerkers komt er niet; het is uit de mockup gehaald.</td></tr>
+<tr><td>M7</td><td>Het Geheugen van Heemskerk is een afgesloten verzameling en staat als vaste inhoud in de sjablonen.</td></tr>
+<tr><td>M8</td><td>Het beheer staat niet op de site en er wordt niet naar gelinkt; het heeft een eigen adres.</td></tr>
+</table></div>
+<h2>0b. Besloten na het nalopen van de beveiliging</h2>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Besluit</th></tr>
+<tr><td>S1</td><td><b>Geen rollen, alleen rechten.</b> Een account zonder rechten is een gewone bezoeker. Zes rechten, los toe te kennen: Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, Medewerker, Statistieken en Beheerder. De beheerder mag alles. Dit vervangt R1, R2 en R5.</td></tr>
+<tr><td>S2</td><td><b>Statistieken in plaats van Meekijken.</b> Wie dit recht heeft, ziet alleen de cijfers: bezoek, gebruik van de AI en de gestelde vragen.</td></tr>
+<tr><td>S3</td><td><b>Test wordt even streng beveiligd als productie.</b> Alles wordt eerst lokaal getest. Test krijgt dus echte gegevens bij het vullen.</td></tr>
+<tr><td>S4</td><td><b>Een inlog blijft drie maanden geldig, ook voor de beheerder.</b> Het risico van een gestolen inlog is aanvaard.</td></tr>
+<tr><td>S5</td><td>Een link in een tekst mag alleen met <code>https:</code>, <code>http:</code> of <code>mailto:</code> beginnen.</td></tr>
+<tr><td>S6</td><td>Inschrijven kent een grens per e-mailadres en per activiteit, tegen robots.</td></tr>
+<tr><td>S7</td><td>De back-up wordt versleuteld voordat hij de server verlaat, ook naar de netwerkschijf.</td></tr>
+<tr><td>S8</td><td>De schijf van de Windows-server wordt versleuteld (BitLocker).</td></tr>
+<tr><td>S9</td><td>Codes in links staan achter een <code>#</code>, zodat ze niet in het logboek van de hosting komen.</td></tr>
+<tr><td>S10</td><td>Op een gedeeld antwoord staat dat het door AI is gemaakt; de beheerder kan het intrekken.</td></tr>
+<tr><td>S11</td><td>Sturen naar de hosting gaat versleuteld (FTPS). Het account bij GitHub krijgt tweestapsinlog en een beschermde hoofdtak.</td></tr>
+<tr><td>S12</td><td>Geen cookies: de inlog gaat alleen als kopregel mee.</td></tr>
+<tr><td>S14</td><td><b>Een voorbeeld is alleen de pagina van het bericht of de activiteit zelf</b>, niet de hele site. Er wordt niets voor bewaard. Dit vervangt B16.</td></tr>
+<tr><td>S15</td><td>Geen aparte tabel voor waar een foto wordt gebruikt; de server zoekt dat op het moment zelf op.</td></tr>
+<tr><td>S16</td><td><b>De AI kan geen opdrachten uitvoeren en geen bestanden lezen</b>, alleen zoeken in het archief. De server kijkt elk antwoord na op iets dat op een sleutel lijkt.</td></tr>
+<tr><td>S17</td><td><b>Eerdere versies blijven bewaard.</b> Elke gepubliceerde versie van een bericht of activiteit is terug te kijken en terug te halen.</td></tr>
+<tr><td>S18</td><td><b>Een vervolgvraag blijft mogelijk.</b> De lezer kan op elk afgerond antwoord of op de verdieping doorvragen. Alleen verzenden telt als één extra vraag binnen het gesprek. Het aantal verdiepingen blijft gelijk.</td></tr>
+<tr><td>S19</td><td>Bij het recht Statistieken hoort ook de lijst met gestelde vragen, zonder namen.</td></tr>
+<tr><td>S20</td><td><b>De stand van een vraag komt met een wachtende aanroep.</b> De server antwoordt pas als er iets verandert, of na 25 seconden. Gewoon herhaald opvragen blijft ook werken. In het beheer blijft het herhaald opvragen.</td></tr>
+<tr><td>S21</td><td><b>Tien vragen tegelijk, in te stellen tot dertig.</b> Wie moet wachten, ziet dat het druk is en hoeveel vragen er voor zijn. De beheerder ziet per uur of dag hoe lang de wachtrij was. Een vraag wordt na tien minuten afgebroken.</td></tr>
+<tr><td>S22</td><td><b>De server krijgt ten minste 32 GB geheugen.</b> Wat een vraag aan de AI kost, wordt gemeten voordat de server wordt gekocht; de uitkomst bepaalt de standaard voor het aantal vragen tegelijk.</td></tr>
+<tr><td>S23</td><td><b>De server:</b> 32 GB (uit te breiden tot 64), ten minste zes kernen, één SSD van 1 TB zonder spiegeling, een noodvoeding met usb, en Windows 11 Pro.</td></tr>
+<tr><td>S24</td><td>Vervallen door S35. (Was: test en productie hebben elk een eigen container van de AI.)</td></tr>
+<tr><td>S25</td><td>Test neemt elke nacht het archief van productie over, met de samenvattingen van de AI. Alleen om het inlezen of samenvatten te proberen, wordt test omgezet naar zelf inlezen.</td></tr>
+<tr><td>S26</td><td>De adressen en tabellen gebruiken <code>ai</code> in plaats van <code>assistant</code>. Het deel over een eigen programma <code>hkh-ai</code> met een eigen API is vervallen door S35.</td></tr>
+<tr><td>S27</td><td>Het verbruik van de AI is te zien: de server legt na elke aanroep van een model de tokens en het bedrag vast; het beheer toont het per vraag, per dag en per soort werk (<code>GET /v1/technical/ai/costs</code>).</td></tr>
+<tr><td>S28</td><td>Bij elke stap van de AI wordt vastgelegd: het model, het bedrijf dat het draaide, de tokens (nieuw, tussenopslag, nadenken), de tijd en het bedrag. De aanbieder is te vervangen: de aanroep zit achter één interface.</td></tr>
+<tr><td>S29</td><td>Een vraag aan de AI loopt in vaste stappen: zoeken, het korte antwoord, de opzet, de hoofdstukken en het geheel. De code van <code>hkh-server</code> bepaalt de stappen, niet een model. Elke stap kan een ander model gebruiken.</td></tr>
+<tr><td>S30</td><td>Het antwoord komt in twee delen: eerst het korte antwoord (<code>PUT …/quick-answer</code>), daarna het uitgebreide (<code>PUT …/document</code>). Er komt altijd een uitgebreid antwoord, tenzij de vraag wordt gestopt; het korte antwoord blijft dan staan.</td></tr>
+<tr><td>S31</td><td>Drie sets van modellen (medewerkers, bezoekers, zuinig), elk met een model per stap. Grenzen per vraag: per persoon per 24 uur vanaf de eerste vraag, en voor alle vragen per kalenderdag en per week. Boven een grens geldt de zuinige set; boven de harde bodem gaat de vraagbaak dicht voor bezoekers.</td></tr>
+<tr><td>S32</td><td>Eén grens voor alle stappen van de AI samen (<code>parallelSteps</code>), met een wachtrij in <code>hkh-server</code> waarin zoeken en het korte antwoord voorgaan. De waarde wordt bepaald na de meting. De wachtrij van vragen blijft in <code>hkh-server</code>.</td></tr>
+<tr><td>S33</td><td>Schrijven in hoofdstukken, met daarna een model dat er één geheel van maakt, is een instelling (<code>document.mode</code>). Of het beter werkt dan schrijven in één keer, wordt onderzocht met de proefvragen.</td></tr>
+<tr><td>S34</td><td>De voortgang heeft een vaste fase, een zin en bij hoofdstukken een lijst van onderdelen. Het verbruik wordt per stap vastgelegd (<code>ai_usage_steps</code>), met een totaal per opdracht.</td></tr>
+<tr><td>S35</td><td>Het zoeken met AI is een onderdeel van <code>hkh-server</code> (de module <code>aisearch</code>), geen eigen container. De modellen worden afgenomen bij OpenRouter en per aanroep betaald; er is geen abonnement. Dit vervangt S24, S26 en het deel van S28 en S32 over <code>hkh-ai</code>: de API van <code>hkh-ai</code> vervalt, er zijn zes containers.</td></tr>
+<tr><td>S36</td><td>Een model heeft geen gereedschappen: de server zoekt zelf in het archief en geeft alleen tekst mee. De regel voor niet-openbare stukken staat op één plek in de code, waar de fragmenten worden gekozen. De Interne API is alleen nog voor de logregels van de bijwerker.</td></tr>
+<tr><td>S37</td><td>Het geld heeft drie remmen: de grenzen in vragen, een harde bodem per dag in dollars (<code>closeAtCostPerDayUsd</code>), en een limiet op de sleutel bij de aanbieder zelf. Test en productie hebben elk een eigen sleutel.</td></tr>
+<tr><td>S38</td><td>Uit de proeven van 13 december 2026: één schrijver in plaats van losse hoofdstukken, en één kort antwoord van één zin. De stappen zijn zoekplan, kort antwoord, onderzoekers (parallel), schrijver, broncontrole en toets van correcties. Dit vervangt de stappen uit S29 en de instelling uit S33.</td></tr>
+<tr><td>S39</td><td>De server kiest het profiel: gewoon, zuinig of gratis, in die volgorde, met grenzen per bezoeker per dag en gezamenlijk per dag en per week. Het profiel voor medewerkers staat bij de start uit. Dit vervangt de drie sets uit S31.</td></tr>
+<tr><td>S40</td><td>Grenzen in geld: een bedrag per week in dollars (met de toeslag) en per maand in euro. Het geraamde bedrag wordt vooraf gereserveerd, in één transactie met de controle van de grenzen. Is een grens bereikt, dan is alleen het gratis profiel nog mogelijk. Dit vervangt de harde bodem per dag uit S37.</td></tr>
+<tr><td>S41</td><td>Verdieping: op verzoek een tweede, zelfstandig artikel bij een afgerond antwoord, één keer, met een eigen grens (<code>POST …/deepening</code>). Het eerste antwoord blijft staan.</td></tr>
+<tr><td>S42</td><td>Alleen aantoonbare fouten worden na een tweede toets automatisch verbeterd; oud, nieuw, reden en bewijs worden bewaard. Wat onzeker blijft, staat bij de passage. Het beheer toont de correcties (<code>GET /v1/technical/ai/questions/{id}/review</code>).</td></tr>
+<tr><td>S43</td><td>Een vraag krijgt een aanvraagsleutel (<code>requestId</code>), zodat een dubbele klik geen tweede vraag begint. <code>GET /ai</code> geeft het volgende profiel, de reden en wat de bezoeker nog over heeft.</td></tr>
+<tr><td>S13</td><td><b>Het beheerscherm staat op de server, niet op de hosting.</b> <code>hkh-server</code> levert het uit op <code>/beheer/</code>. Op de hosting staat alleen de publieke site. Dit vervangt M8.</td></tr>
+</table></div>
+<p>Het adres <code>/archief/</code> bestaat al op de hosting. Het onderdeel Archief van de nieuwe site heeft daarom het adres <code>/collectie/</code>; in het menu heet het Archief.</p>
+<h2>1. Besloten in de tweede ronde</h2>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Besluit</th></tr>
+<tr><td>A1</td><td>Engels in de adressen en veldnamen.</td></tr>
+<tr><td>B14</td><td>Het adres van een bericht of activiteit op de site wordt uit de titel gemaakt en blijft daarna vast.</td></tr>
+<tr><td>B16</td><td>Een voorbeeld van de site blijft staan. Het verdwijnt pas als dezelfde redacteur een nieuw voorbeeld maakt.</td></tr>
+<tr><td>B18</td><td>Inschrijvingen blijven een jaar na de activiteit bewaard; de tellingen blijven daarna.</td></tr>
+<tr><td>B19</td><td>Een afgehandeld bericht blijft een jaar bewaard.</td></tr>
+<tr><td>B20</td><td>Een gesprek met de AI blijft bewaard, ook zonder account.</td></tr>
+<tr><td>B24</td><td>Een inlog verloopt na drie maanden niet gebruiken. Wie de site tussendoor gebruikt, blijft ingelogd.</td></tr>
+<tr><td>B27</td><td>Tegen spam: een onzichtbaar veld en een grens per uur. Cloudflare Turnstile komt erbij als er spam komt.</td></tr>
+<tr><td>C4</td><td>De back-up gaat elke nacht naar een netwerkschijf van de andere server (waar ook hkh-workflow draait) en blijft daar een maand. Eén keer per week gaat hij ook versleuteld naar de hosting; daar blijven de laatste drie staan.</td></tr>
+<tr><td>R1</td><td><b>Vier rechten:</b> Nieuws en nieuwsbrieven, Agenda en exposities, Berichten, en Meekijken. Een recht is het hele onderdeel: wie Agenda en exposities heeft, mag ook publiceren en de deelnemerslijsten en wachtlijsten zien. De losse rechten Publiceren, Inschrijvingen, Pagina's en Redacteuren zijn vervallen.</td></tr>
+<tr><td>R5</td><td><b>Twee niveaus in het technische beheer.</b> De beheerder mag alles. Wie het recht Meekijken heeft, ziet de status, de statistieken, de logboeken en de back-ups, maar kan niets wijzigen of in gang zetten.</td></tr>
+<tr><td>R2</td><td><b>Alleen de beheerder</b> (de rol <code>technical</code>) voegt redacteuren en medewerkers toe en kent rechten toe.</td></tr>
+<tr><td>R3</td><td><b>In het beheer staan alleen nieuws, nieuwsbrieven, agenda en exposities.</b> Al het andere (homepage, vaste pagina's, menu, openingstijden, adres) staat in de sjablonen in de code. Het onderdeel Pagina's is uit de API gehaald.</td></tr>
+<tr><td>R4</td><td>Nieuwsbrieven en exposities krijgen op de site een eigen pagina in het menu en een plek op de homepage. Een nieuwsbrief is een bericht van de soort <code>newsletter</code>; een expositie is een activiteit van de soort <code>exhibition</code>.</td></tr>
+</table></div>
+<p>De punten D1 tot en met D10 hieronder zijn aanvaard ("gebruik het voorstel"), met één wijziging: D1 is vervangen door R2.</p>
+<h2>2. Besloten in de eerste ronde</h2>
+<p>Deze punten zijn in het ontwerp verwerkt.</p>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Besluit</th></tr>
+<tr><td>A3</td><td><b>Medewerkers en Heemskring.</b> De redactie houdt in het beheer een lijst van medewerkers bij. Stelt een medewerker een vraag, dan mag de AI nummers van Heemskring gebruiken die nog niet vrij zijn: lezen, citeren en als bron noemen. Opent hij de bron, dan ziet hij het stuk met de melding dat het nog niet openbaar is. Stuurt hij het antwoord door aan iemand die geen medewerker is, dan ziet die de geciteerde passages, maar krijgt hij bij het openen van de bron de melding dat het stuk alleen voor medewerkers is. Voor gewone bezoekers blijft de instelling met drie standen gelden.</td></tr>
+<tr><td>A5</td><td>In de server is tekst Markdown. In het beheer werkt de redacteur in een gewone tekstverwerker (wysiwyg), zoals nu.</td></tr>
+<tr><td>A6</td><td>Een antwoord van de AI is als pdf te downloaden. De server maakt de pdf zelf. Niet terug uit het proefmodel: bijsturen van een antwoord, onderzoeken van medewerkers, en de dossiers.</td></tr>
+<tr><td>B3</td><td><b>De wachtlijst schuift niet door.</b> Komt er plaats vrij, dan krijgt iedereen op de wachtlijst een e-mail. Wie het eerst opnieuw inschrijft, heeft de plaats. Stond hetzelfde e-mailadres op de wachtlijst met hetzelfde aantal personen, dan vervalt die inschrijving; bij een ander aantal blijft ze staan.</td></tr>
+<tr><td>B4</td><td>Hetzelfde e-mailadres mag zich vaker inschrijven, bijvoorbeeld eerst met twee personen en later nog één. In de bevestiging staat wat er al stond en wat erbij kwam.</td></tr>
+<tr><td>B8</td><td>Een afgelaste activiteit blijft op de site staan met een balk "Afgelast" en de mededeling, tot de datum voorbij is. Iedereen met een plaats of op de wachtlijst krijgt een e-mail.</td></tr>
+<tr><td>B21</td><td>Het technische beheer ziet alle gestelde vragen, zonder einddatum en zonder wie ze stelde. Eén uitzondering uit de AVG: verwijdert iemand zijn gesprek of account, dan gaat de tekst van zijn vragen ook daar weg.</td></tr>
+<tr><td>B22</td><td>Het eigen account verwijderen volgt de AVG. Bij het adres staat precies wat weggaat, wat niet vanzelf weggaat (inschrijvingen en berichten: op verzoek door de redactie) en wat tijdelijk in back-ups blijft.</td></tr>
+<tr><td>B26</td><td>Geen grens aan het aantal vragen per dag. Alleen een grens tegen robots: een aantal vragen per kwartier per internetadres, in te stellen (nu 10).</td></tr>
+<tr><td>B28</td><td>Een foto tot 50 MB, een pdf tot 150 MB. Alleen redacteuren kunnen uploaden.</td></tr>
+<tr><td>B29</td><td>Productie bijwerken hoeft niet eerst op test. Het beheer laat wel zien of een versie op test draait.</td></tr>
+<tr><td>B30</td><td>Een back-up terugzetten op productie hoeft niet eerst op test. Het beheer vraagt één keer om bevestiging.</td></tr>
+<tr><td>B32</td><td>Geen grens aan het aantal samenvattingen per nacht. Het verbruik is te volgen in het technische beheer.</td></tr>
+<tr><td>B33</td><td>Test vullen neemt alles mee, ook inschrijvingen, berichten, accounts en gesprekken. Alleen de inlogs en de nog te versturen e-mails niet (zie deel 3).</td></tr>
+<tr><td>C1</td><td>De server verstuurt zelf e-mail, via een gewone SMTP-server met een account. De gegevens daarvan komen in het instellingenbestand; ze worden nog opgezocht.</td></tr>
+<tr><td>C2</td><td>Het ontwerp gaat ervan uit dat de voorwaarden van de aanbieder van de AI gebruik door bezoekers van de site toestaan, ook voor teksten die niet openbaar zijn. Dat wordt nog nagegaan.</td></tr>
+<tr><td>C3</td><td>Een stuk is van Heemskring als bij de bronvelden in ZCBS staat: Medium: Heemskring Magazine.</td></tr>
+</table></div>
+<p>Zoals het voorstel was: A2 (bezoekers kunnen inloggen met Google), A4 (welke e-mail de server verstuurt), B1, B2, B5 tot en met B7, B9 tot en met B13, B15, B17, B23, B31 en B34. Ze staan beschreven in de pagina zelf.</p>
+<h2>3. Wat bij het verwerken is ingevuld</h2>
+<p>Bij het uitwerken van de besluiten kwamen nieuwe kleine keuzes op. Ze zijn aanvaard.</p>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Zo staat het nu</th></tr>
+<tr><td>D1</td><td>Vervangen door R2. Een redacteur en de beheerder zijn vanzelf ook medewerker.</td></tr>
+<tr><td>D2</td><td>Een medewerker moet zijn ingelogd om als medewerker te tellen. Wie niet is ingelogd, is een gewone bezoeker.</td></tr>
+<tr><td>D3</td><td>Een medewerker kan een nummer van Heemskring dat nog niet vrij is alleen openen vanuit een bron. Zoeken in die nummers kan hij niet.</td></tr>
+<tr><td>D4</td><td>Elke keer dat een medewerker zo'n nummer opent, komt in het logboek.</td></tr>
+<tr><td>D5</td><td>Of een vraag van een medewerker kwam, wordt bij de vraag vastgelegd. Gaat iemand later van de lijst, dan blijven zijn oude antwoorden zoals ze waren.</td></tr>
+<tr><td>D6</td><td>Een gesprek van een account kan alleen ingelogd worden voortgezet. Anders zou iemand zonder inlog kunnen doorvragen in een gesprek van een medewerker.</td></tr>
+<tr><td>D7</td><td>Bij test vullen gaan de inlogs niet mee: anders is iedereen die op productie is ingelogd, ongemerkt ook op test ingelogd. De nog te versturen e-mails gaan niet mee: anders verstuurt test ze nog een keer.</td></tr>
+<tr><td>D8</td><td>Na test vullen staan er echte persoonsgegevens op test. E-mail van test gaat daarom altijd naar één vast testadres.</td></tr>
+<tr><td>D9</td><td>In het antwoord op een inschrijving staat niet of het adres al was ingeschreven; dat staat alleen in de e-mail. Anders kan iedereen nagaan of een ander zich heeft opgegeven.</td></tr>
+<tr><td>D10</td><td>Direct mailen vanaf een eigen server komt vaak in de spam terecht. Het ontwerp gaat daarom uit van versturen via een bestaande mailserver met een account (bijvoorbeeld die van de hosting); welke, is een instelling.</td></tr>
+</table></div>
+<h2>Aantallen</h2>
+<p>Het ontwerp heeft 145 adressen: Inloggen 4, Publiek 21, Account 10, Redactie 44, Techniek 56, Workflow 9, Intern 1.</p>
+</article>
+</main>
+</body>
+</html>

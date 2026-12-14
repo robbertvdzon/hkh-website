@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0004. Een module is eigenaar van zijn tabellen</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0004. Een module is eigenaar van zijn tabellen</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Voorstel</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p>Er is één database. Zonder afspraak gaat elke module in elke tabel lezen, en zijn de modules alleen op papier gescheiden.</p>
+<h2>Het besluit</h2>
+<ul>
+<li>Elke tabel is van één module. Alleen die module leest en schrijft de tabel.</li>
+<li>Een andere module vraagt de gegevens via een interface van de eigenaar.</li>
+<li>Binnen een module verwijzen tabellen naar elkaar met een sleutel die de database controleert. Naar een tabel van een andere module verwijst alleen een nummer, zonder controle door de database.</li>
+<li>Welke tabel van welke module is, staat in <a href="../modules/index.html">het ontwerp van de modules</a> en wordt daar gecontroleerd.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>Een module kan zijn tabellen aanpassen zonder de andere te raken.</li>
+<li>Geen query die tabellen van twee modules koppelt. Een overzicht over meerdere modules wordt in de code samengesteld.</li>
+<li>Een nummer naar een andere module kan verwijzen naar iets dat is verwijderd; de code moet daar tegen kunnen.</li>
+</ul>
+<h2>Wat is afgevallen</h2>
+<ul>
+<li>Eén gedeeld datamodel met sleutels tussen alle tabellen: eenvoudiger opvragen, maar de modules zitten dan via de database aan elkaar vast.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

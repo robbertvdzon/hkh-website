@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 15. Ontwerp van de API</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>15. Ontwerp van de API</h1>
+<p>Dit is het ontwerp van de nieuwe API's van <code>hkh-server</code>. Het is nieuw opgezet en hoeft niet te passen op het proefmodel. <a href="bijlage-a-adressen.html">Bijlage A</a> is alleen gebruikt als lijst van wat de server moet kunnen.</p>
+<p>Het is een ontwerp: er is nog niets van gebouwd.</p>
+<h2>Waar het ontwerp staat</h2>
+<p><b>Openen:</b> <a href="../api/index.html">api/index.html</a> in een browser. Dat is het ontwerp zelf; dit hoofdstuk is alleen de inleiding erop. De pagina staat op zichzelf: wie haar leest, hoeft de rest van het voorstel er niet bij te hebben.</p>
+<p>Wat erin staat:</p>
+<ul>
+<li><b>Overzicht:</b> de zeven API's, met wat elke API doet en niet doet.</li>
+<li><b>Per API "Hoe het werkt":</b> de begrippen en de gang van zaken, met de adressen als stappen. Bijvoorbeeld: opslaan, klaarzetten en publiceren; of inschrijven, de wachtlijst en afmelden.</li>
+<li><b>Per adres:</b> wat het doet en welke regels gelden, de toegang, elke variabele in het adres (wat het is en waar je het vandaan haalt), elk veld van de payload en van het antwoord, en de antwoordcodes.</li>
+<li><b>Per adres, ingeklapt:</b> wat er in de server gebeurt. Welke gegevens hij leest en schrijft, wat hij in gang zet, en wat er gebeurt als het misgaat.</li>
+<li><b>Begrippen:</b> de woorden die steeds terugkomen.</li>
+<li><b>Afspraken:</b> wat voor alle adressen geldt, zoals de vorm van een fout.</li>
+<li><b>Gegevens en taken:</b> wat de server bewaart, wat vanzelf gaat, hoe lang iets bewaard blijft, en welke e-mail hij verstuurt. Dit is het uitgangspunt voor het schema van de database.</li>
+<li><b>Alle adressen</b> op één bladzijde, en een zoekveld.</li>
+</ul>
+<p><b>Wat nog bevestigd moet worden</b> staat apart, in <a href="../api/besluiten-bij-de-api.html">de besluiten bij de API</a>. Om het ontwerp volledig te kunnen uitschrijven, zijn daar keuzes gemaakt die nog niet zijn genomen.</p>
+<h2>De hoofdregel: één API, één soort aanroeper</h2>
+<p><code>hkh-server</code> heeft zeven API's. Elke API heeft een eigen begin van het adres, en bij elke API hoort precies één soort aanroeper met één regel voor toegang.</p>
+<p class="fig"><img src="afbeeldingen/api.svg" alt="De zeven API's van hkh-server en wie ze aanroept"></p>
+<div class="tw"><table>
+<tr><th>API</th><th>Adres begint met</th><th>Wie roept aan</th><th>Toegang</th><th>Adressen</th></tr>
+<tr><td>Inloggen</td><td><code>/v1/auth</code></td><td>de site en het beheer</td><td>geen; hier krijg je de inlog</td><td>4</td></tr>
+<tr><td>Publiek</td><td><code>/v1/public</code></td><td>de site, voor elke bezoeker</td><td>geen inlog</td><td>21</td></tr>
+<tr><td>Account</td><td><code>/v1/account</code></td><td>de site, voor een ingelogde bezoeker</td><td>inlog; alleen eigen gegevens</td><td>10</td></tr>
+<tr><td>Redactie</td><td><code>/v1/editorial</code></td><td>het functionele beheer</td><td>inlog als redacteur, met rechten per onderdeel</td><td>44</td></tr>
+<tr><td>Techniek</td><td><code>/v1/technical</code></td><td>het technische beheer</td><td>inlog als beheerder</td><td>56</td></tr>
+<tr><td>Workflow</td><td><code>/v1/workflow</code></td><td>het programma hkh-workflow</td><td>eigen sleutel van het programma</td><td>9</td></tr>
+<tr><td>Intern</td><td><code>/v1/internal</code></td><td>de bijwerker, binnen de server</td><td>alleen binnen de server; van buiten niet bereikbaar</td><td>1</td></tr>
+</table></div>
+<p>Samen 145 adressen. Inloggen is geen API met een eigen aanroeper, maar het gedeelde onderdeel dat de andere gebruiken.</p>
+<p>Wat dit oplevert:</p>
+<ul>
+<li><b>De toegang is aan het adres te zien.</b> De beveiliging is één regel per API, niet een regel per adres. Een vergeten controle op één adres kan daardoor niet voorkomen.</li>
+<li><b>Een API kan niet buiten zijn gebied.</b> Wat <code>/v1/public</code> teruggeeft, bevat nooit persoonsgegevens van een ander en nooit iets dat niet gepubliceerd is, wat er ook wordt gevraagd.</li>
+<li><b>De tunnel kan een API afsluiten.</b> <code>/v1/internal</code> wordt door de tunnel niet doorgegeven.</li>
+<li><b>Elk scherm gebruikt één API.</b> De site gebruikt <code>public</code> en <code>account</code>, het functionele beheer <code>editorial</code>, het technische beheer <code>technical</code>. Alleen inloggen delen ze.</li>
+</ul>
+<p>Dezelfde gegevens komen daardoor soms in twee API's voor. Een activiteit is in <code>public</code> alleen de vrije plaatsen, en in <code>editorial</code> het hele ding met de deelnemerslijst. Dat is zo bedoeld: elke API laat zien wat zijn aanroeper mag zien, en niets meer.</p>
+<h2>Wat geen deel van deze API's is</h2>
+<ul>
+<li><b>Afbeeldingen en pdf's van het archief.</b> Die haalt de browser rechtstreeks van de hosting. De API geeft alleen het adres.</li>
+<li><b>De site zelf.</b> Pagina's, nieuws en agenda zijn bestanden op de hosting.</li>
+<li><b>De ingang van de bijwerker.</b> <code>hkh-server</code> roept de bijwerker aan, binnen de server: "werk deze container bij". Dat is een aanroep de andere kant op. Ze wordt bij het bouwen van de bijwerker vastgelegd.</li>
+</ul>
+<h2>Zoeken met AI heeft geen eigen API</h2>
+<p>Het zoeken met AI is een onderdeel van <code>hkh-server</code> (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>). Er is geen aparte container en dus ook geen API tussen de server en de AI. De Interne API is daardoor klein: alleen de bijwerker gebruikt haar nog, om logregels te melden. Hoe een vraag in stappen loopt, staat op de pagina van de API bij Techniek, onder "Hoe het werkt".</p>
+<h3>Doorvragen binnen een gesprek</h3>
+<p>De Publieke API en de Account-API gebruiken dezelfde velden. Bij een vervolgvraag stuurt de site met <code>POST …/conversations/{id}/questions</code> de tekst, <code>requestId</code> en <code>followUpTo</code> mee. Dat laatste is het nummer van het gekozen antwoord of de verdieping binnen dit gesprek. De server haalt de tekst zelf op, controleert de leesrechten en bewaart de koppeling. De suggesties staan in <code>answer.suggestions</code> of <code>deepening.suggestions</code>. De knop voor een verdieping gebruikt apart <code>POST …/questions/{question}/deepening</code> en een eigen teller.</p>
+<h2>Wat ten opzichte van het proefmodel is weggelaten</h2>
+<div class="tw"><table>
+<tr><th>Weggelaten</th><th>Waarom</th></tr>
+<tr><td>Dossiers en artikelen</td><td>vervalt; staat geparkeerd</td></tr>
+<tr><td>Proeven met veel vragen tegelijk</td><td>gemaakt voor de Agent Runtime op het cluster</td></tr>
+<tr><td>Testgegevens voor proefomgevingen van het cluster</td><td>er is geen cluster meer</td></tr>
+<tr><td>Bijsturen tijdens een vraag, een antwoord laten uitbreiden, er een artikel van maken</td><td>niet nodig voor een eerste versie</td></tr>
+<tr><td>Onderzoeken van medewerkers door het hele archief</td><td>niet nodig voor een eerste versie</td></tr>
+</table></div>
+<p>Een antwoord als pdf downloaden is wel overgenomen.</p>
+<h2>Hoe de pagina wordt gemaakt</h2>
+<p>De pagina is één bestand dat zonder server opent. Ze wordt samengesteld uit de bestanden in <code>api/bron/</code>:</p>
+<div class="tw"><table>
+<tr><th>Bestand</th><th>Wat erin staat</th></tr>
+<tr><td><code>00-basis.js</code></td><td>de voorbeelden, de variabelen in adressen, en de uitleg per veld</td></tr>
+<tr><td><code>10-auth.js</code> tot en met <code>60-workflow-internal.js</code></td><td>de zeven API's: per adres de uitleg, de payload, het antwoord en de codes</td></tr>
+<tr><td><code>70-algemeen.js</code></td><td>afspraken, begrippen, tabellen, taken, bewaartermijnen, e-mail</td></tr>
+<tr><td><code>80-uitleg.js</code>, <code>weergave.js</code>, <code>stijl.css</code>, <code>pagina.html</code></td><td>de code die het toont</td></tr>
+</table></div>
+<p>Na een wijziging:</p>
+<pre>node docs/api/bron/controle.js</pre>
+<pre>python3 docs/api/bouw.py</pre>
+<p>De controle meldt wat ontbreekt: een adres zonder uitleg, een veld zonder omschrijving, een variabele in een adres die niet is beschreven, een ontbrekende antwoordcode, of een tabel die wordt genoemd maar niet in het overzicht staat.</p>
+</article>
+</main>
+</body>
+</html>

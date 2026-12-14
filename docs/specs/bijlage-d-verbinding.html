@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Bijlage D. De keuze voor de verbinding naar buiten</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>Bijlage D. De keuze voor de verbinding naar buiten</h1>
+<p><a href="09-verbinding-naar-buiten.html">Hoofdstuk 9</a> beschrijft de gekozen opzet: een tunnel van Cloudflare, met de regels van de domeinnaam (de DNS) bij Cloudflare. Deze bijlage geeft de afweging.</p>
+<h2>D1. Cloudflare: waarom, en waar op te letten</h2>
+<p>Waar rekening mee te houden is:</p>
+<ul>
+<li><b>Cloudflare is een Amerikaans bedrijf.</b> Alle aanroepen van de API lopen erdoorheen, en het ziet de naamvragen voor het hele domein. De site zelf (de bestanden op de hosting) en de mail lopen er niet doorheen.</li>
+<li><b>De regels van de domeinnaam staan op een andere plek dan de hosting.</b> Wie een subdomein of een postvak aanmaakt, moet weten dat de regel bij Cloudflare moet komen.</li>
+<li><b>De overstap moet in de goede volgorde</b>, vooral rond DNSSEC; zie hoofdstuk 9.</li>
+<li><b>Het account moet van de HKH zijn</b>, niet van één persoon, met twee beheerders.</li>
+</ul>
+<p>Waarom Cloudflare: de tunnel is daar een product dat al jaren door veel sites wordt gebruikt, het is gratis en het vraagt geen onderhoud. Cloudflare is ook een van de grootste aanbieders van DNS ter wereld. Europese diensten die DNS aanbieden, zijn er wel; een Europese dienst met een volwassen tunnel erbij is niet gevonden.</p>
+<h2>D2. Een Europese optie: NetBird</h2>
+<p>NetBird is een Duits bedrijf met een dienst die hetzelfde doet. De regels van de domeinnaam kunnen dan bij de hoster blijven: er komt alleen een verwijzing voor <code>api</code> bij.</p>
+<p>De functie is nog in beta. Hij bestaat sinds februari 2026, en er zijn nog weinig ervaringen van anderen te vinden. Daarom is het nu niet de keuze. Het blijft een optie om later te proberen: overstappen is de regel <code>api</code> aanpassen en een andere tunnel starten, zonder dat de site of <code>hkh-server</code> verandert.</p>
+<h2>D3. Andere Europese diensten</h2>
+<p>Er is gezocht naar andere Europese diensten die hetzelfde doen. Een volwassen dienst is niet gevonden. Wat er is, is gemaakt voor ontwikkelaars die tijdelijk iets willen laten zien, niet voor een site die dag en nacht bereikbaar moet zijn. De reden: weinig organisaties hebben een tunnel nodig, en Cloudflare geeft hem gratis weg. Wie het zonder Amerikaans bedrijf wil, huurt meestal zelf een kleine server in Europa als doorgeefluik; dat is hier afgevallen vanwege het onderhoud.</p>
+<h2>D4. Tweede keus: een apart domein voor de tunnel</h2>
+<p>Wil het bestuur de regels van de domeinnaam niet verhuizen, dan kan het zo:</p>
+<ol>
+<li>De HKH vraagt een tweede domein aan (ongeveer tien euro per jaar) en zet dat bij Cloudflare. De tunnel hangt daaraan.</li>
+<li>Bij de hoster komt een verwijzing voor <code>api</code> naar dat domein, met een controleregel.</li>
+<li>Cloudflare neemt het adres <code>api.historischekringheemskerk.nl</code> aan en stuurt het door de tunnel.</li>
+</ol>
+<p>Bezoekers zien het tweede domein niet. De nadelen: het moet elk jaar verlengd worden (verloopt het, dan werkt <code>api</code> niet meer), en het aannemen van een adres van een ander domein is nog niet geprobeerd. Volgens de documentatie zit het in het gratis pakket.</p>
+<p>Een tussenvorm, alleen <code>api</code> bij Cloudflare en de rest bij de hoster, zit alleen in een duur pakket.</p>
+<h2>D5. Afgevallen</h2>
+<div class="tw"><table>
+<tr><th>Mogelijkheid</th><th>Waarom niet</th></tr>
+<tr><td>Een php-script op de hosting dat aanroepen doorstuurt</td><td>tijdslimieten en grenzen aan uploads van de hosting; elke aanroep bezet daar een proces; en de tunnel heeft dan nog steeds een adres nodig</td></tr>
+<tr><td>Een tijdelijk adres van Cloudflare zonder domein</td><td>verandert bij elke herstart en is alleen bedoeld om te proberen</td></tr>
+<tr><td>De API op een heel ander domein</td><td>bezoekers zouden een vreemd adres zien</td></tr>
+<tr><td>Een domein van de ontwikkelaar onder de tunnel</td><td>de HKH moet niet van de ontwikkelaar afhangen</td></tr>
+<tr><td>Een huurserver als doorgeefluik</td><td>een tweede server om te onderhouden en te beveiligen</td></tr>
+<tr><td>Een poort openzetten bij de HKH</td><td>het netwerk van de HKH komt dan aan internet te hangen</td></tr>
+<tr><td>Alles onder <code>www</code>, met <code>/api</code> naar de server</td><td>al het verkeer van de site zou dan via Cloudflare moeten</td></tr>
+</table></div>
+</article>
+</main>
+</body>
+</html>

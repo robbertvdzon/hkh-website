@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0015. De documentatie is html</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0015. De documentatie is html</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Aanvaard</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p>Het ontwerp wordt gelezen in de browser, via de startpagina. Markdown moest eerst worden omgezet en had beperkingen in de opmaak.</p>
+<h2>Het besluit</h2>
+<ul>
+<li>Alle documentatie is html en is te bereiken vanaf <code>docs/index.html</code>.</li>
+<li>De hoofdstukken van de specs zijn html-bestanden die ook los te openen zijn; <code>python3 docs/specs/bouw.py</code> maakt er één pagina van.</li>
+<li>De API en de modules worden gemaakt uit gegevens in JavaScript, met <code>bouw.py</code> in hun map.</li>
+<li>Twee uitzonderingen: de <code>README.md</code> in de hoofdmap, en de <code>SKILL.md</code>-bestanden, omdat een AI-programma die naam en die vorm verwacht.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>Eén plek om te lezen.</li>
+<li>Html met de hand schrijven is meer werk dan Markdown.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

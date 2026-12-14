@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · de AI-skills</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · de AI-skills</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a class="on" href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<article>
+<h1>De AI-skills</h1>
+<p>Aan de code wordt gewerkt met een AI (Claude Code). Een skill is een vaste werkwijze die de AI volgt bij een bepaald soort werk. De skills staan in de repository, in de map <code>.claude/skills</code>; de AI leest ze vanzelf als hij in deze repository werkt.</p>
+<p>Deze pagina beschrijft voor mensen wat erin staat. De skills zelf zijn de bron: verandert een werkwijze, dan wordt de skill aangepast en deze pagina erbij.</p>
+<div class="tw"><table>
+<tr><th>Skill</th><th>Wanneer</th><th>Wat de AI doet</th></tr>
+<tr><td><a href="https://github.com/robbertvdzon/hkh-website/blob/main/.claude/skills/nieuwe-functie/SKILL.md"><code>nieuwe-functie</code></a></td><td>aan het begin van elk stuk werk aan de code</td><td>leest eerst het ontwerp en de ADR's, kiest de juiste module, volgt de regels voor modules, DTO's en tabellen, en meldt een botsing met een bestaande functie</td></tr>
+<tr><td><a href="https://github.com/robbertvdzon/hkh-website/blob/main/.claude/skills/voor-het-mergen/SKILL.md"><code>voor-het-mergen</code></a></td><td>voordat een branch in <code>main</code> gaat</td><td>de vaste controle hieronder, met een verslag aan het eind</td></tr>
+<tr><td><a href="https://github.com/robbertvdzon/hkh-website/blob/main/.claude/skills/specs-bijwerken/SKILL.md"><code>specs-bijwerken</code></a></td><td>bij elke wijziging aan de API, de modules, de tabellen, de hoofdstukken of de ADR's</td><td>werkt de juiste bron bij, draait de controles en bouwt de pagina's opnieuw</td></tr>
+<tr><td><a href="https://github.com/robbertvdzon/hkh-website/blob/main/.claude/skills/afhankelijkheden-en-beveiliging/SKILL.md"><code>afhankelijkheden-en-beveiliging</code></a></td><td>voor elke merge, en op verzoek</td><td>loopt de wijziging na met de OWASP Top 10, controleert de afhankelijkheden op bekende lekken, verhoogt versies in Maven, en kijkt of Spring bij is</td></tr>
+</table></div>
+
+<h2>Voordat een branch in main gaat</h2>
+<p>Dit is de skill <code>voor-het-mergen</code>. Een branch gaat niet in <code>main</code> zolang een stap een probleem laat zien dat niet is opgelost of door Robbert is geaccepteerd.</p>
+<ol>
+<li><b>De documentatie klopt met de code.</b> De adressen van de API, de interfaces van de modules, de tabellen en de hoofdstukken worden naast de wijziging gelegd en bijgewerkt. De controles van het ontwerp moeten slagen en de pagina's worden opnieuw gebouwd.</li>
+<li><b>Beveiliging van de wijziging.</b> De wijziging wordt nagelopen met de OWASP Top 10 als lijst: toegang, invoer, SQL, geheimen, persoonsgegevens, uploads, aanroepen naar buiten, en de regel voor stukken die nog niet openbaar zijn.</li>
+<li><b>Bekende lekken in afhankelijkheden.</b> Met OWASP Dependency-Check. Een lek van het niveau hoog of kritiek houdt de merge tegen.</li>
+<li><b>Versies in Maven.</b> Er wordt gekeken welke afhankelijkheden naar een nieuwere versie kunnen; kleine en tussentijdse versies worden verhoogd.</li>
+<li><b>Altijd de laatste Spring.</b> Bij een nieuwe hoofdversie van Spring werkt de AI niet zelf bij, maar meldt hij het aan Robbert, in de sessie waarin de functie wordt ontwikkeld.</li>
+<li><b>Botsende functies.</b> Botst de nieuwe functie met een bestaande functie, een ADR of een eerder besluit, dan stopt de AI en meldt hij het aan Robbert, met wat er botst en welke mogelijkheden er zijn.</li>
+<li><b>De tests.</b> Alles groen, ook de test op de grenzen tussen de modules.</li>
+</ol>
+
+<h2>Waar wat staat</h2>
+<div class="tw"><table>
+<tr><th>Wat</th><th>Waar</th></tr>
+<tr><td>de skills zelf</td><td><code>.claude/skills/&lt;naam&gt;/SKILL.md</code></td></tr>
+<tr><td>de besluiten waar de skills op steunen</td><td><a href="../adr/index.html">de ADR's</a>, vooral 0007 (de laatste Spring), 0009 (documentatie gelijk met de code), 0013 (beveiliging bij elke merge) en 0016 (botsende functies)</td></tr>
+<tr><td>de modules en hun regels</td><td><a href="../modules/index.html">het ontwerp van de modules</a></td></tr>
+</table></div>
+<p>De skills zijn Markdown en geen html, omdat het AI-programma een bestand met de naam <code>SKILL.md</code> in die vorm verwacht. Dat is, met de <code>README.md</code> in de hoofdmap, de enige uitzondering op de regel dat de documentatie html is.</p>
+<p>De opdrachten voor Maven in de skills gelden zodra het Maven-project er staat. Er is nog geen code.</p>
+</article>
+</main>
+</body>
+</html>

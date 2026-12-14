@@ -107,7 +107,7 @@ function overview() {
     ['Technisch, als je het wilt weten', 'Onder elk adres staat ingeklapt wat de server doet: welke gegevens hij leest en schrijft, wat hij in gang zet, en wat er gebeurt als het misgaat.'],
     ['Wat overal geldt', 'Onder Afspraken. Onder Begrippen staan de woorden die steeds terugkomen. Onder Gegevens en taken staat wat de server bewaart, wat vanzelf gaat, hoe lang iets bewaard blijft en welke e-mail hij verstuurt.']
   ].map(r => '<tr><td style="width:30%"><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</table>';
-  h += '<p class="lead" style="margin-top:18px">Dit is een ontwerp: er is nog niets gebouwd. De keuzes die nog bevestigd moeten worden, staan in het document <code>besluiten-bij-de-api.md</code>, naast deze pagina.</p>';
+  h += '<p class="lead" style="margin-top:18px">Dit is een ontwerp: er is nog niets gebouwd. De keuzes die nog bevestigd moeten worden, staan in <a href="besluiten-bij-de-api.html">de besluiten bij de API</a>.</p>';
   return h;
 }
 function conventions() {

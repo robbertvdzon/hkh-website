@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · besluiten over de opbouw (ADR's)</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<article>
+<h1>Besluiten over de opbouw (ADR's)</h1>
+<p>Een ADR (architecture decision record) legt één besluit over de opbouw van de code vast: waarom het speelt, wat er is besloten en wat dat betekent. Zo is later na te gaan waarom iets is zoals het is.</p>
+<p>De status is <b>Aanvaard</b> als Robbert het heeft besloten, en <b>Voorstel</b> als het is opgeschreven bij het uitwerken van de modules en nog bevestigd moet worden. Een besluit wordt niet herschreven: verandert het, dan komt er een nieuwe ADR die de oude vervangt.</p>
+<div class="tw"><table>
+<tr><th>Nr</th><th>Besluit</th><th>Status</th></tr>
+<tr><td>0001</td><td><a href="0001-spring-modulith.html">Eén programma, ingedeeld in modules met Spring Modulith</a></td><td>Aanvaard</td></tr>
+<tr><td>0002</td><td><a href="0002-een-verantwoordelijkheid.html">Eén verantwoordelijkheid per module en per klasse</a></td><td>Aanvaard</td></tr>
+<tr><td>0003</td><td><a href="0003-dtos.html">DTO's op elke grens</a></td><td>Aanvaard</td></tr>
+<tr><td>0004</td><td><a href="0004-eigen-tabellen.html">Een module is eigenaar van zijn tabellen</a></td><td>Voorstel</td></tr>
+<tr><td>0005</td><td><a href="0005-geen-kringen.html">Geen kringen: gebeurtenissen en omgekeerde afhankelijkheid</a></td><td>Voorstel</td></tr>
+<tr><td>0006</td><td><a href="0006-controller-bij-de-module.html">Een controller hoort bij de module die het werk doet</a></td><td>Voorstel</td></tr>
+<tr><td>0007</td><td><a href="0007-kotlin-spring-maven.html">Kotlin, Spring Boot en Maven; altijd de laatste Spring</a></td><td>Aanvaard</td></tr>
+<tr><td>0008</td><td><a href="0008-database.html">PostgreSQL met SQL in de code, het schema met Flyway</a></td><td>Voorstel</td></tr>
+<tr><td>0009</td><td><a href="0009-documentatie-gelijk-met-code.html">De documentatie loopt gelijk met de code</a></td><td>Aanvaard</td></tr>
+<tr><td>0010</td><td><a href="0010-ai-achter-een-interface.html">De AI achter één interface; een model heeft geen gereedschappen</a></td><td>Aanvaard</td></tr>
+<tr><td>0011</td><td><a href="0011-geen-npm.html">Geen npm en geen JavaScript-bibliotheken</a></td><td>Aanvaard</td></tr>
+<tr><td>0012</td><td><a href="0012-inloggen-zonder-cookies.html">Inloggen met Google en een code per aanroep, zonder cookies</a></td><td>Aanvaard</td></tr>
+<tr><td>0013</td><td><a href="0013-beveiliging-bij-elke-merge.html">Beveiliging bij elke merge: OWASP en afhankelijkheden</a></td><td>Aanvaard</td></tr>
+<tr><td>0014</td><td><a href="0014-tests.html">Tests per module, op de grenzen en in de browser</a></td><td>Voorstel</td></tr>
+<tr><td>0015</td><td><a href="0015-documentatie-in-html.html">De documentatie is html</a></td><td>Aanvaard</td></tr>
+<tr><td>0016</td><td><a href="0016-botsende-functies.html">Bij een botsing tussen functies beslist Robbert</a></td><td>Aanvaard</td></tr>
+</table></div>
+<h2>Een ADR toevoegen</h2>
+<ul>
+<li>Kopieer een bestaand bestand, geef het het volgende nummer en een korte naam.</li>
+<li>Houd de vier koppen aan: waarom dit speelt, het besluit, wat het betekent, wat is afgevallen.</li>
+<li>Zet een regel in de tabel hierboven.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

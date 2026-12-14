@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0007. Kotlin, Spring Boot en Maven; altijd de laatste Spring</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0007. Kotlin, Spring Boot en Maven; altijd de laatste Spring</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Aanvaard</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p>Het proefmodel en hkh-workflow zijn in Kotlin met Spring Boot en Maven. Achterlopen op versies maakt bijwerken steeds duurder en laat bekende lekken open.</p>
+<h2>Het besluit</h2>
+<ul>
+<li>De taal is Kotlin, het raamwerk Spring Boot, het bouwen gaat met Maven.</li>
+<li>De code gebruikt altijd de laatste uitgebrachte versie van Spring Boot en Spring Modulith. Kleine en tussentijdse versies worden meegenomen bij de controle voor een merge.</li>
+<li>Bij een nieuwe hoofdversie van Spring wordt niet stilzwijgend bijgewerkt. Wie het ziet, meldt het aan Robbert, in de sessie waarin de wijziging wordt gemaakt. Hij beslist wanneer de overstap komt.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>De achterstand blijft klein.</li>
+<li>Een hoofdversie is een eigen stuk werk, met een eigen besluit.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 3. De hosting</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>3. De hosting</h1>
+<p>Op de hosting komen drie subdomeinen bij, elk met een eigen map. Op de hosting staat alleen de publieke site. Het beheer staat er niet: dat levert <code>hkh-server</code> zelf uit (zie hieronder).</p>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Map</th><th>Inhoud</th><th>Wie schrijft erin</th></tr>
+<tr><td><code>www</code></td><td>hoofdmap</td><td>nu WordPress en ZCBS</td><td>niemand van ons, tot de wissel</td></tr>
+<tr><td><code>new</code></td><td>eigen map</td><td>de nieuwe site, met de echte inhoud</td><td>hkh-server productie</td></tr>
+<tr><td><code>test</code></td><td>eigen map</td><td>de testsite</td><td>hkh-server test</td></tr>
+<tr><td><code>dev</code></td><td>eigen map</td><td>proefinhoud tijdens het bouwen</td><td>de ontwikkelaar, vanaf de eigen computer</td></tr>
+</table></div>
+<p>Een subdomein en geen submap, omdat alle links in de site bij de hoofdmap beginnen (<code>/assets/…</code>, <code>/nieuws/…</code>). <code>test</code> krijgt een wachtwoord via de hosting. Alle subdomeinen zeggen tegen zoekmachines dat ze niet geïndexeerd mogen worden, tot de wissel.</p>
+<p>Bij de wissel wordt <code>new</code> de site op <code>www</code>.</p>
+<h2>Het beheer staat niet op de hosting</h2>
+<p>Het beheerscherm wordt uitgeleverd door <code>hkh-server</code> zelf, via de verbinding naar buiten (<a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a>): <code>api.historischekringheemskerk.nl/beheer/</code> voor productie en <code>api-test.historischekringheemskerk.nl/beheer/</code> voor test. Tijdens het bouwen draait het op de computer van de ontwikkelaar.</p>
+<p>De reden is beveiliging. Op de hosting draait ook het oude WordPress, en bestanden gaan er met ftp heen. Wie op de hosting een bestand van het beheerscherm zou kunnen wijzigen, kan de inlog van de beheerder opvangen en daarmee de Windows-server bedienen. Staat het scherm op de server, dan kan de hosting hooguit de publieke site raken.</p>
+<ul>
+<li><b>De site en het beheer zitten voor de browser in aparte hokjes.</b> De inlog wordt bewaard bij het adres van de server. Een fout in een pagina van de site kan daar niet bij.</li>
+<li><b>Scherm en server passen altijd bij elkaar.</b> Het scherm zit in dezelfde image als de server en wordt dus tegelijk bijgewerkt.</li>
+<li><b>Als de server uit staat, is er geen beheer.</b> Dat is geen verlies: zonder server valt er ook niets te beheren. Terugzetten kan dan via het beheer van de andere omgeving (<a href="04-windows-server.html">hoofdstuk 4</a>).</li>
+</ul>
+<p>Het beheer heeft twee delen, op hetzelfde adres:</p>
+<div class="tw"><table>
+<tr><th>Deel</th><th>Voor wie</th><th>Wat</th></tr>
+<tr><td>Functioneel</td><td>wie een recht voor de inhoud heeft</td><td>agenda, nieuws, foto's, inschrijvingen en wachtlijsten, publiceren</td></tr>
+<tr><td>Technisch</td><td>de beheerder</td><td>het logboek, de containers bijwerken, de site opnieuw naar de hosting sturen, back-up, het archief inlezen, en alles van hkh-workflow: doorlopen, logregels, opdrachten op afstand, bestanden opvragen</td></tr>
+</table></div>
+<p>Wie geen beheerder is, ziet het technische deel niet. Het deel voor hkh-workflow krijgt geen eigen adres: het is één onderdeel van het technische beheer, voor dezelfde persoon.</p>
+<h2>Drie ftp-accounts, elk met een eigen map</h2>
+<p>Elke omgeving krijgt een eigen ftp-account dat alleen in zijn eigen map kan:</p>
+<div class="tw"><table>
+<tr><th>Account</th><th>Kan alleen in</th><th>Wie gebruikt het</th></tr>
+<tr><td><code>new</code></td><td>de map van productie</td><td>hkh-server productie</td></tr>
+<tr><td><code>test</code></td><td>de map van test</td><td>hkh-server test</td></tr>
+<tr><td><code>dev</code></td><td>de map van ontwikkelen</td><td>de ontwikkelaar, vanaf de eigen computer</td></tr>
+</table></div>
+<p>Zo kan geen omgeving een andere raken. Een fout op test of tijdens het bouwen kan de echte site niet overschrijven, en geen van de drie accounts kan bij <code>www</code> of bij ZCBS.</p>
+<p>De hosting zet een ftp-account vast op één map; elk subdomein wijst naar de map van zijn omgeving.</p>
+<p><b>De bestanden van ZCBS</b> vallen buiten deze drie accounts. Om het archief in te lezen moet <code>hkh-server</code> productie die bestanden kunnen ophalen. Daarvoor gebruikt het een tweede account: het bestaande account voor ZCBS, waarmee het alleen leest. Een alleen-lezen account kan de hosting niet maken; dat het bij lezen blijft, zit dus in het programma. Test en ontwikkelen krijgen dit account niet: zij werken met een kopie van de ingelezen gegevens.</p>
+<h2>Een eigen map voor het ontwikkelen</h2>
+<p>Tijdens het bouwen wordt meteen de echte hosting van de HKH gebruikt, zodat er niets is dat pas bij de overgang voor het eerst wordt geprobeerd. Daarvoor komt er een derde plek bij, naast <code>new</code> en <code>test</code>: een subdomein <code>dev</code> met een eigen map.</p>
+<ul>
+<li><b>Niemand ziet het zomaar.</b> Er is geen link naartoe en zoekmachines krijgen te horen dat ze het niet mogen opnemen. Een wachtwoord is niet nodig: er staat alleen proefinhoud, en wie het adres niet kent, komt er niet.</li>
+<li><b>Het eigen ftp-account <code>dev</code>,</b> dat alleen in de map van ontwikkelen kan. De computer van de ontwikkelaar krijgt alleen dat account. Een fout tijdens het bouwen kan dan <code>www</code>, <code>new</code>, <code>test</code> en ZCBS niet raken.</li>
+<li><b>Het archief inlezen</b> gebeurt uit de bestanden van ZCBS, en daar kan dit account niet bij. Voor het ontwikkelen wordt daarom één keer een kopie van die bestanden in de eigen map gezet, of lokaal bewaard.</li>
+</ul>
+<p>Het wachtwoord van dit account staat alleen in een instellingenbestand op de computer van de ontwikkelaar, niet in de repository.</p>
+<h2>De wissel van <code>www</code></h2>
+<p>De nieuwe site is geen los startbestand maar honderden bestanden in mappen. De wissel gaat daarom met een regel in de serverinstelling van de hoofdmap (<code>.htaccess</code>):</p>
+<ul>
+<li>alles wat van ZCBS is (cgi-bin en zijn eigen mappen) blijft uit de hoofdmap komen;</li>
+<li>al het andere komt voortaan uit de map van de nieuwe site;</li>
+<li>oude adressen van WordPress worden doorgestuurd naar de nieuwe pagina (de tabel oud → nieuw staat al in <code>docs/website-vernieuwing/03-voorstel-nieuwe-structuur.md</code>).</li>
+</ul>
+<p><b>Adressen die in drukwerk staan, moeten blijven werken.</b> Een verwijzing op de site is aan te passen, een affiche niet. Deze adressen worden bij de wissel doorgestuurd en na de wissel getest:</p>
+<div class="tw"><table>
+<tr><th>Oud adres</th><th>Waar het staat</th><th>Gaat naar</th></tr>
+<tr><td><code>/contact-en-links/lid-worden/</code></td><td>de QR-code "Meteen lid worden" op affiches en in vitrines</td><td>de pagina Lid worden, met het formulier</td></tr>
+</table></div>
+<p>Komt er nog drukwerk met een adres of QR-code boven water, dan komt het in deze tabel.</p>
+<p>Terugdraaien is de oude <code>.htaccess</code> terugzetten. WordPress en zijn database blijven onaangeroerd staan.</p>
+<p><b>Eén naam botste.</b> Het onderdeel Archief zou het adres <code>/archief/</code> krijgen, maar op de hosting bestaat al een map met die naam (het adres geeft nu 403). De andere namen van de nieuwe site zijn vrij: <code>agenda</code>, <code>assets</code>, <code>educatie</code>, <code>geheugen</code>, <code>media</code>, <code>ontdek</code> en <code>vereniging</code> bestaan niet; <code>nieuws</code> en <code>exposities</code> zijn nu alleen doorverwijzingen van WordPress. Het onderdeel heeft daarom het adres <code>/collectie/</code>. In het menu heet het gewoon Archief.</p>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 16. De modules en wat er apart wordt uitgerold</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>16. De modules en wat er apart wordt uitgerold</h1>
+<p>Dit hoofdstuk zegt welke onderdelen er gebouwd worden, hoe ze in de repository staan, en welke daarvan een eigen image krijgen die los wordt uitgerold. Het tweede deel gaat over de HTML, de sjablonen en het JavaScript.</p>
+<h2>Het overzicht</h2>
+<p>Er worden twee programma's gebouwd. Elk is een Maven-module en wordt een eigen image. Een derde module is gedeelde code en wordt niet uitgerold.</p>
+<div class="tw"><table>
+<tr><th>Maven-module</th><th>Wat het is</th><th>Wordt een image</th><th>Draait als container</th></tr>
+<tr><td><code>hkh-server</code></td><td>de hele API, het beheerscherm, de sjablonen, het opbouwen van de site en het zoeken met AI</td><td>ja</td><td><code>hkh-server-production</code> en <code>hkh-server-test</code></td></tr>
+<tr><td><code>hkh-updater</code></td><td>de bijwerker: start en vervangt de andere containers, en zet een back-up terug</td><td>ja</td><td><code>updater</code></td></tr>
+<tr><td><code>hkh-contracts</code></td><td>de afspraken tussen de twee: de vorm van de berichten die ze elkaar sturen</td><td>nee</td><td>zit in de andere twee</td></tr>
+</table></div>
+<p>Alle drie staan in de repository <code>hkh-website</code>, onder één bovenliggend Maven-project. Maven is gekozen omdat hkh-workflow en het proefmodel het ook gebruiken.</p>
+<p>Twee containers zijn niet van ons en worden dus niet gebouwd: de database (de image van PostgreSQL) en de tunnel (de image van Cloudflare). Daar wordt alleen een versie van gekozen.</p>
+<p>Buiten deze repository blijven:</p>
+<ul>
+<li><b>hkh-workflow.</b> Dat blijft een eigen repository en een eigen programma op de bestaande server, met zijn eigen manier van bijwerken (<a href="04-windows-server.html">hoofdstuk 4</a>).</li>
+<li><b>De site zelf.</b> Die wordt niet gebouwd en uitgerold als programma. <code>hkh-server</code> maakt de bestanden en stuurt ze naar de hosting; dat is publiceren (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 6</a>).</li>
+</ul>
+<h2>De indeling van de repository</h2>
+<pre>hkh-website/
+  pom.xml                     het bovenliggende Maven-project
+  hkh-contracts/              gedeelde code, geen image
+  hkh-server/
+    src/main/kotlin/          het programma, met de modules van hoofdstuk 5
+    src/main/resources/
+      templates/              de sjablonen van de site (Pebble)
+      site-assets/            de CSS, het JavaScript en de plaatjes van de site
+      beheer/                 het beheerscherm: HTML, CSS en JavaScript
+      db/                     het schema van de database
+    Containerfile
+  hkh-updater/
+    src/main/kotlin/
+    Containerfile
+  tests-browser/              tests die de site en het beheer in een echte browser doorlopen
+  lokaal/                     de containers voor de eigen computer, met één opdracht te starten
+  docs/                       dit ontwerp</pre>
+<h2>Per module</h2>
+<h3><code>hkh-server</code></h3>
+<p>Eén Spring Boot-programma in Kotlin. De vijftien modules van <a href="05-hkh-server.html">hoofdstuk 5</a>, uitgewerkt in <a href="../modules/index.html">het ontwerp van de modules</a>, zijn onderdelen binnen dit ene programma, geen Maven-modules. Spring Modulith controleert bij het bouwen dat ze elkaar alleen via de afgesproken ingangen gebruiken.</p>
+<p>Ze zijn bewust geen aparte Maven-modules: ze worden altijd samen uitgerold en delen één database. Vijftien losse Maven-modules zouden vooral meer bestanden en langere bouwtijden geven.</p>
+<p>In de image zitten ook de sjablonen, de bestanden van de site en het beheerscherm. Een wijziging in een sjabloon of in het beheer is dus een nieuwe versie van <code>hkh-server</code>.</p>
+<p><b>Het zoeken met AI zit hierin</b>, als de module <code>aisearch</code>. Het is geen eigen programma: de modellen draaien bij een aanbieder, en de server roept ze aan. Een model heeft geen gereedschappen en kan niet bij de database; de server zoekt zelf en geeft alleen tekst mee (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>). De aanroep van de aanbieder zit achter één interface, zodat de aanbieder te vervangen is zonder de rest te raken.</p>
+<h3><code>hkh-updater</code></h3>
+<p>Een klein programma in Kotlin. Het is de enige container die Podman mag aanspreken. Het haalt images op, start en stopt containers, controleert of een nieuwe versie gezond is en zet anders de vorige terug. Het zet ook een back-up terug; maken doet <code>hkh-server</code> zelf (<a href="04-windows-server.html">hoofdstuk 4</a>).</p>
+<p>Het is een eigen image omdat het moet blijven werken als <code>hkh-server</code> niet start. Het wordt zelden gewijzigd.</p>
+<h3><code>hkh-contracts</code></h3>
+<p>Gedeelde code, geen programma. Hierin staat de vorm van de berichten tussen de twee: de opdracht om een container bij te werken, en de logregels van de bijwerker. Zo kunnen server en bijwerker niet ongemerkt verschillende dingen verwachten: past het niet, dan mislukt het bouwen.</p>
+<h2>Versies en uitrollen</h2>
+<ul>
+<li><b>Eén nummer voor alles.</b> "Versie maken" (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 8</a>) draait alle tests en bouwt de twee images, beide met hetzelfde versienummer. Zo is altijd na te gaan welke code er draait.</li>
+<li><b>Los uitrollen.</b> In het technische beheer wordt per container een versie gekozen. Je kunt dus alleen <code>hkh-server</code> van test naar een nieuwe versie brengen en de rest laten staan.</li>
+<li><b>Eerst test.</b> De gewone volgorde is: de container van test, kijken of het werkt, dan die van productie.</li>
+<li><b>Niet elke combinatie past.</b> Verandert een bericht tussen de server en de bijwerker, dan moeten die twee samen naar de nieuwe versie. Het beheer laat bij een versie zien of dat zo is, net als bij een versie die de database aanpast.</li>
+</ul>
+<h2>HTML, sjablonen en JavaScript: zonder npm en zonder bibliotheken</h2>
+<p>Er komt geen npm en geen aparte bouwstap voor de HTML en het JavaScript. Alles zijn gewone bestanden in de map <code>resources</code> van <code>hkh-server</code>, en Maven neemt ze mee in de image.</p>
+<div class="tw"><table>
+<tr><th>Wat</th><th>Waar het staat</th><th>Hoe het bij de bezoeker komt</th></tr>
+<tr><td>de sjablonen van de site (Pebble)</td><td><code>templates/</code></td><td><code>hkh-server</code> maakt er bij het publiceren HTML-bestanden van en stuurt die naar de hosting</td></tr>
+<tr><td>CSS, JavaScript en plaatjes van de site</td><td><code>site-assets/</code></td><td>gaan bij het publiceren ongewijzigd mee naar de hosting</td></tr>
+<tr><td>het beheerscherm</td><td><code>beheer/</code></td><td><code>hkh-server</code> levert het zelf uit op <code>/beheer/</code></td></tr>
+</table></div>
+<p><b>De sjablonen</b> zijn Pebble. Dat is een bibliotheek voor Kotlin en Java en komt mee via Maven; er is niets anders voor nodig. Tijdens het ontwikkelen leest de server een sjabloon bij elke aanroep opnieuw, dus een wijziging is meteen te zien.</p>
+<p><b>Het JavaScript</b> is gewoon JavaScript, zoals de browser het leest: losse bestanden, zonder omzetten, samenvoegen of verkleinen. Zo is het in het proefmodel ook: het beheerscherm daar is drie bestanden van samen ruim 2.600 regels, zonder npm.</p>
+<p><b>Geen bibliotheken.</b> Er wordt geen jQuery en geen andere JavaScript-bibliotheek gebruikt. Wat daar vroeger voor nodig was, zit nu in elke browser: gegevens ophalen (<code>fetch</code>), elementen zoeken en aanpassen (<code>querySelector</code>), code verdelen over bestanden (<code>import</code>) en datums en getallen op zijn Nederlands (<code>Intl</code>). Het proefmodel laadt ook geen enkel bestand van buiten.</p>
+<p>Daarmee is er aan de kant van het JavaScript niets te beheren. Het beheer van bibliotheken zit aan de kant van Kotlin, en dat doet Maven: de versies staan in de <code>pom.xml</code>.</p>
+<p><b>Een bestand per scherm.</b> Het beheerscherm wordt opgedeeld in een bestand per scherm, plus een paar gedeelde bestanden (aanroepen van de API, inloggen, meldingen). Dat kan zonder bouwstap, en het voorkomt één bestand van duizenden regels.</p>
+<p>Waarom zonder npm:</p>
+<ul>
+<li><b>Er is niets om te bouwen.</b> De browser leest de bestanden zoals ze zijn. Een bouwstap zou alleen nodig zijn voor TypeScript of voor een raamwerk als React, en die gebruiken we niet.</li>
+<li><b>Minder om bij te houden.</b> Een project met npm haalt al snel honderden pakketten van anderen binnen, die elk bijgewerkt moeten worden en elk een risico zijn voor de beveiliging.</li>
+<li><b>Eén gereedschap.</b> Wie de code wil bouwen, heeft alleen Java en Maven nodig, of alleen een container.</li>
+</ul>
+<p>Wat we daarmee laten liggen:</p>
+<ul>
+<li><b>Geen controle op typen in het JavaScript.</b> Een tikfout in een naam blijkt pas in de browser. Dat vangen de tests in de browser op.</li>
+<li><b>Geen verkleinde bestanden.</b> De bestanden zijn klein; het verschil is voor een bezoeker niet te merken.</li>
+<li><b>Wat een bibliotheek zou doen, schrijven we zelf.</b> Dat geldt vooral voor de teksteditor in het beheer. Die blijft daarom eenvoudig: koppen, vet, cursief, lijsten, links en afbeeldingen.</li>
+</ul>
+<p>Blijkt er later toch een bibliotheek nodig, dan komt die via Maven binnen, als WebJar. De versie staat dan in de <code>pom.xml</code>, net als bij de Kotlin-bibliotheken. Ook dan wordt er niets van een andere site geladen: alles staat in de eigen image of op de eigen hosting.</p>
+<p><b>Versies in de adressen.</b> Omdat er niets wordt gebouwd, krijgen de bestanden geen andere naam bij een wijziging. Om te voorkomen dat een browser een oude versie bewaart, zet <code>hkh-server</code> bij het opbouwen een kenmerk van de inhoud achter het adres, bijvoorbeeld <code>site.css?v=3f9a2c</code>.</p>
+<p><b>Testen.</b> De tests van de site en het beheer draaien in een echte browser, met Playwright voor Java, gestart vanuit Maven. hkh-workflow gebruikt dat ook al. Daar is evenmin npm voor nodig.</p>
+<p>Het enige waar Node voor wordt gebruikt, is het controleren van dit ontwerp (<a href="15-ontwerp-van-de-api.html">hoofdstuk 15</a>). Dat hoort bij de documentatie, niet bij het programma.</p>
+<p>Mocht het beheerscherm later zo groot worden dat TypeScript of een raamwerk de moeite loont, dan kan dat alsnog: het wordt dan een eigen map met npm, en Maven roept die bouwstap aan. Dat verandert niets aan de images.</p>
+</article>
+</main>
+</body>
+</html>

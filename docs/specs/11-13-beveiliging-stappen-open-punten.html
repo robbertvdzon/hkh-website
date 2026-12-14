@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Beveiliging, stappen en open punten</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>Beveiliging, stappen en open punten</h1>
+<h2>11. Beveiliging en beheer</h2>
+<ul>
+<li><b>Geheimen</b> (ftp-wachtwoord, databasewachtwoord, sleutels) staan in een instellingenbestand op de server, buiten de repository. Deze repository is openbaar.</li>
+<li><b>Het beheer staat op de server, niet op de hosting.</b> Op de hosting draait ook het oude WordPress. Wie daar een bestand van het beheerscherm zou kunnen wijzigen, kan de inlog van de beheerder opvangen. Daarom levert <code>hkh-server</code> het scherm zelf uit (<a href="03-hosting.html">hoofdstuk 3</a>).</li>
+<li><b>Ftp-accounts.</b> Drie accounts, <code>new</code>, <code>test</code> en <code>dev</code>, die elk alleen in de map van hun eigen omgeving kunnen (<a href="03-hosting.html">hoofdstuk 3</a>). Daarnaast het bestaande account voor ZCBS: hkh-workflow schrijft ermee, <code>hkh-server</code> productie leest er alleen mee. Een alleen-lezen ftp-account kan de hosting niet maken.</li>
+<li><b>Alleen-lezen toegang voor onderzoek.</b> Het opvragen van bestanden in het logboek krijgt de hosting als extra bron: maplijst en download, via <code>hkh-server</code>, zonder dat het wachtwoord de server verlaat. Schrijven kan langs die weg niet.</li>
+<li><b>Back-up.</b> De opslag op de Windows-server is de bron van alles (<a href="04-windows-server.html">hoofdstuk 4</a>). Elke nacht een export van beide databases en de uploads naar een schijf van de HKH, en versleuteld naar een plek buiten het gebouw. Terugzetten wordt één keer echt geoefend.</li>
+<li><b>Versleuteling.</b> De back-up wordt versleuteld voordat hij de server verlaat, ook naar de netwerkschijf. De schijf van de Windows-server zelf is versleuteld met BitLocker, voor als de machine wordt gestolen. Sturen naar de hosting gaat met FTPS, niet met gewone ftp.</li>
+<li><b>GitHub.</b> De server haalt zijn programma's uit de eigen opslag bij GitHub. Het account daar heeft tweestapsinlog, en de hoofdtak is beschermd.</li>
+<li><b>Test is even streng als productie.</b> Test krijgt bij het vullen echte gegevens en kan productie terugzetten. Alles wordt daarom eerst lokaal getest.</li>
+<li><b>Bewaking.</b> Een eenvoudige controle van buiten die meldt als de site of de server niet bereikbaar is.</li>
+<li><b>Herstarten.</b> De containers starten vanzelf na een herstart van Windows en na een crash.</li>
+</ul>
+<h2>12. Stappen</h2>
+<ol>
+<li><b>Proef en server.</b> Eerst op een willekeurige Windows-computer proberen: Podman, de containers, en vanzelf starten na een herstart. Ook: meten wat de AI aan geheugen en geld kost bij 1 tot 30 aanroepen tegelijk (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>). Daarna de server kopen en inrichten: de nieuwe repository <code>hkh-website</code> met een leeg <code>hkh-server</code>, de containers, de bijwerker en de back-up. Tegelijk: de map <code>dev</code> op de hosting, en publiceren daarheen vanaf de eigen computer.</li>
+<li><b>Verbinding naar buiten:</b> de regels van de domeinnaam naar Cloudflare verhuizen, de tunnel inrichten, en <code>api.historischekringheemskerk.nl</code> eraan hangen.</li>
+<li><b>Het ontwerp van de API en van de database.</b> Het ontwerp van de API staat in <a href="15-ontwerp-van-de-api.html">hoofdstuk 15</a>; het schema van de database volgt daaruit, met bijlage B als lijst van wat erin moet.</li>
+<li><b>De eerste modules</b> in <code>hkh-server</code>: inloggen, archief en logboek, overgenomen na nalopen of nieuw geschreven, met de tests van het proefmodel als lijst. De uitkomsten van de AI over het archief overzetten. hkh-workflow meldt zich daarna bij de nieuwe plek.</li>
+<li><b>Redactie in Kotlin:</b> inhoud, opbouwen, uploads, formulieren, met de overgezette tests.</li>
+<li><b>Publiceren naar de hosting</b>, eerst alleen naar <code>test</code>.</li>
+<li><b>Inhoud overzetten</b> van de proefomgeving op het cluster naar de database van productie, en publiceren naar <code>new</code>.</li>
+<li><b>Productie naar test kopiëren.</b></li>
+<li><b>Proefperiode:</b> de redactie werkt in het nieuwe beheer, <code>new</code> is de site, <code>www</code> is nog WordPress.</li>
+<li><b>De wissel van <code>www</code></b>, met de doorverwijzingen.</li>
+<li><b>Het proefmodel uit:</b> het cluster uit. De repository <code>hkh</code> blijft staan als naslag.</li>
+</ol>
+<p>Stap 1 tot en met 4 leveren al iets bruikbaars op: het logboek en het opvragen op afstand draaien dan bij de HKH en niet meer thuis.</p>
+<h2>13. Nog te beslissen of uit te zoeken</h2>
+<div class="tw"><table>
+<tr><th>Onderwerp</th><th>Vraag</th><th>Wie</th></tr>
+<tr><td>Verbinding naar buiten</td><td>het besluit om de regels van de domeinnaam (de DNS) naar Cloudflare te verhuizen; een account bij Cloudflare op naam van de HKH, met twee beheerders; de overstap zelf, met DNSSEC in de goede volgorde (<a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a>). Tweede keus: een apart domein voor de tunnel (<a href="bijlage-d-verbinding.html">bijlage D</a>)</td><td>bestuur, HKH en de beheerder van de hosting</td></tr>
+<tr><td>Zoeken met AI</td><td>de voorwaarden van OpenRouter voor teksten die niet openbaar zijn; welke modellen per stap; hoe het tegoed wordt betaald en aangevuld</td><td>HKH</td></tr>
+<tr><td>Onderzoeksapp</td><td>mee naar de hosting of vervallen</td><td>HKH</td></tr>
+<tr><td>Subdomeinen en ftp-accounts</td><td>drie subdomeinen aanmaken (<code>new</code>, <code>test</code>, <code>dev</code>), wachtwoord op <code>test</code>, en drie ftp-accounts die elk alleen in hun eigen map kunnen; nagaan of een subdomein naar een zelfgekozen map kan wijzen</td><td>beheerder van de hosting</td></tr>
+<tr><td>De nieuwe server</td><td>aanmelden bij TechSoup voor Windows 11 Pro; offerte bij een computerwinkel; eerst meten wat de AI aan geheugen vraagt (<a href="bijlage-c-machine.html">bijlage C</a>)</td><td>HKH</td></tr>
+<tr><td>Beheer op afstand van de server</td><td>hoe wordt er ingelogd als de bijwerker niet werkt</td><td>HKH</td></tr>
+<tr><td>Windows-updates</td><td>wie doet ze, en wanneer mag de server herstarten</td><td>HKH</td></tr>
+<tr><td>Niet-gepubliceerde stukken en de AI</td><td>mag de AI stukken gebruiken die nog niet openbaar zijn, zoals recente nummers van Heemskring; keuze 1 tot en met 4 in <a href="05-hkh-server.html">hoofdstuk 5</a>. Andere niet-gepubliceerde stukken gebruikt de AI nooit</td><td>HKH</td></tr>
+<tr><td>Bestanden van ZCBS</td><td>waar staan de gegevensbestanden, hoe zijn ze opgebouwd, waar staat het kenmerk gepubliceerd, en waaraan is een stuk van Heemskring te herkennen; staan pdf's van niet-gepubliceerde stukken in een openbare map</td><td>beheerder van ZCBS</td></tr>
+<tr><td>Dossiers en artikelen</td><td>de serverkant niet overzetten (<a href="bijlage-a-adressen.html">bijlage A7</a>)</td><td>HKH</td></tr>
+<tr><td>Afbeeldingen van het archief</td><td>rechtstreeks van de hosting in plaats van via de server (<a href="05-hkh-server.html">hoofdstuk 5</a>); waar komen de miniaturen van pdf-scans te staan, en hoeveel ruimte kost dat</td><td>ontwikkelaar en de beheerder van de hosting</td></tr>
+<tr><td>Back-up buiten het gebouw</td><td>de versleutelde kopie op de hosting (<a href="04-windows-server.html">hoofdstuk 4</a>) of een andere plek</td><td>HKH</td></tr>
+<tr><td>E-mail</td><td>het proefmodel verstuurt geen e-mail; moet een inschrijving een bevestiging per mail krijgen, en via welke server (test mag dan nooit naar echte adressen sturen)</td><td>HKH en de beheerder van de hosting</td></tr>
+<tr><td>Het ontwerp van de API</td><td>de keuzes die bij het uitschrijven zijn gemaakt en nog bevestigd moeten worden: <a href="../api/besluiten-bij-de-api.html">de besluiten bij de API</a></td><td>ontwikkelaar en HKH</td></tr>
+</table></div>
+</article>
+</main>
+</body>
+</html>

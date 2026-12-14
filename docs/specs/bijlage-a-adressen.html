@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · Bijlage A. Wat de server moet kunnen: de adressen van het proefmodel</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>Bijlage A. Wat de server moet kunnen: de adressen van het proefmodel</h1>
+<p>Dit is geen ontwerp van de nieuwe API. Het is een inventaris van het proefmodel: wat de Kotlin-backend en de Python-redactie daar aanbieden. De lijst dient als controle dat er niets vergeten wordt.</p>
+<p>De nieuwe site wordt opnieuw opgezet (<a href="05-hkh-server.html">hoofdstuk 5</a>). De adressen worden daarbij opnieuw ontworpen: de namen en de indeling hieronder zijn die van het proefmodel en hoeven niet terug te komen. De kolom "In de nieuwe opzet" zegt alleen of de functie nodig blijft. Het ontwerp van de nieuwe API staat in <a href="15-ontwerp-van-de-api.html">hoofdstuk 15</a>.</p>
+<h2>A1. Voor bezoekers van de site</h2>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/version</code></td><td>welke versie draait er</td><td>nodig</td></tr>
+<tr><td><code>GET /api/collections</code></td><td>de collecties van het archief</td><td>nodig</td></tr>
+<tr><td><code>GET /api/collections/search</code></td><td>zoeken in het archief</td><td>nodig</td></tr>
+<tr><td><code>GET /api/collections/facets</code></td><td>de filters bij het zoeken</td><td>nodig</td></tr>
+<tr><td><code>GET /api/collections/{collectie}/{nummer}</code></td><td>één archiefstuk</td><td>nodig; weigert een stuk dat nog niet gepubliceerd is</td></tr>
+<tr><td><code>GET /api/collection-media/{code}</code></td><td>afbeelding of pdf doorgeven (geen JSON)</td><td>vervalt, zie <a href="05-hkh-server.html">hoofdstuk 5</a></td></tr>
+<tr><td><code>GET /api/collection-thumbnail/{code}</code></td><td>miniatuur van een pdf-scan (geen JSON)</td><td>vervalt, zie <a href="05-hkh-server.html">hoofdstuk 5</a></td></tr>
+<tr><td><code>GET /api/redactie/agenda/{activiteit}/plaatsen</code></td><td>hoeveel plaatsen er nog vrij zijn</td><td>nodig</td></tr>
+<tr><td><code>POST /api/redactie/formulieren</code></td><td>de formulieren van de site: inschrijven, afmelden, aanvragen</td><td>nodig</td></tr>
+<tr><td><code>GET /api/shared-answers/{code}</code></td><td>een gedeeld antwoord van de AI lezen</td><td>nodig</td></tr>
+<tr><td><code>GET /api/news</code></td><td>korte berichten voor de onderzoeksapp</td><td>vervalt als de onderzoeksapp vervalt</td></tr>
+</table></div>
+<h2>A2. Zoeken met AI</h2>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/ai-search/options</code></td><td>welke keuzes de bezoeker heeft</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>POST /api/ai-search/sessions</code></td><td>eigen gesprekken tonen, een nieuw gesprek beginnen</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>DELETE /api/ai-search/sessions/{gesprek}</code></td><td>een gesprek lezen of verwijderen</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/{gesprek}/questions</code></td><td>een vervolgvraag stellen</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/{gesprek}/cancel</code></td><td>een lopende vraag afbreken</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/{gesprek}/turns/{vraag}/steer</code></td><td>bijsturen terwijl de AI zoekt</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/{gesprek}/turns/{vraag}/expand</code></td><td>een antwoord laten uitbreiden</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/{gesprek}/turns/{vraag}/article</code></td><td>van een antwoord een artikel laten maken</td><td>nodig</td></tr>
+<tr><td><code>POST /api/ai-search/sessions/claim</code></td><td>gesprekken van vóór het inloggen aan het account koppelen</td><td>nodig</td></tr>
+<tr><td><code>GET /api/ai-search/{antwoord}/export/pdf</code></td><td>een antwoord als pdf (geen JSON)</td><td>nodig</td></tr>
+<tr><td><code>GET /api/ai-search/answers/{antwoord}/sources</code></td><td>de bronnen bij een antwoord</td><td>nodig</td></tr>
+<tr><td><code>GET</code>, <code>POST</code> en <code>DELETE /api/ai-search/answers/{antwoord}/share</code></td><td>een antwoord delen of het delen stoppen</td><td>nodig</td></tr>
+</table></div>
+<p>Twee adressen zijn niet voor mensen maar voor de AI zelf, terwijl hij aan een vraag werkt. Het adres bevat een geheime code die alleen voor die ene vraag geldt.</p>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/ai-search/research/{vraag}/{code}/search</code></td><td>de AI zoekt in het archief (platte tekst)</td><td>nodig; dit is de enige weg waarlangs de AI bij het archief mag</td></tr>
+<tr><td><code>POST /api/ai-search/research/{vraag}/{code}/rounds</code></td><td>de AI meldt zijn voortgang en krijgt bijsturing terug</td><td>nodig</td></tr>
+</table></div>
+<h2>A3. Inloggen</h2>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/auth/config</code></td><td>gegevens die het inlogscherm nodig heeft</td><td>nodig</td></tr>
+<tr><td><code>POST /api/auth/google</code></td><td>inloggen met een Google-account</td><td>nodig</td></tr>
+<tr><td><code>GET /api/auth/me</code></td><td>wie ben ik</td><td>nodig</td></tr>
+<tr><td><code>POST /api/auth/logout</code> en <code>/logout-all</code></td><td>uitloggen, hier of overal</td><td>nodig</td></tr>
+<tr><td><code>DELETE /api/auth/account</code></td><td>het eigen account verwijderen</td><td>nodig</td></tr>
+<tr><td><code>POST /api/auth/beheerrol</code></td><td>de beheerrol gebruiken</td><td>nodig</td></tr>
+<tr><td><code>GET /api/auth/agent-login</code> en <code>POST /api/auth/agent-session</code></td><td>aparte login voor hulp van AI bij onderzoek en testen (de eerste geeft een pagina)</td><td>nog te beslissen; op productie alleen na toestemming</td></tr>
+</table></div>
+<h2>A4. Functioneel beheer: de redactie (na inloggen, met rechten per onderdeel)</h2>
+<p>Dit deel is nu Python en wordt opnieuw geschreven in Kotlin.</p>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/redactie/account</code></td><td>wat mag deze redacteur</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>POST /api/redactie/toegang</code></td><td>wie mag wat: bekijken en wijzigen</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>POST /api/redactie/items/{onderdeel}</code></td><td>pagina's, nieuws en agenda: lezen, opslaan als concept, publiceren</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>DELETE /api/redactie/items/agenda/{activiteit}</code></td><td>één activiteit lezen of verwijderen</td><td>nodig</td></tr>
+<tr><td><code>POST /api/redactie/upload/{onderdeel}</code></td><td>een foto of document uploaden</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/{onderdeel}/{pagina}/foto/{bestand}</code></td><td>een foto bij een concept tonen (geen JSON)</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/agenda/inschrijflijsten</code></td><td>per activiteit de inschrijvingen en de wachtlijst</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/aanvragen/{onderdeel}</code></td><td>binnengekomen formulieren</td><td>nodig</td></tr>
+<tr><td><code>PUT /api/redactie/aanvragen/inschrijvingen/{nummer}</code></td><td>een inschrijving wijzigen</td><td>nodig</td></tr>
+<tr><td><code>POST /api/redactie/aanvragen/{onderdeel}/{nummer}</code></td><td>een aanvraag afhandelen</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/collectiestand</code></td><td>hoeveel stukken er in het archief staan</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/onderzoek/toegang</code></td><td>mag deze medewerker het onderzoek voor medewerkers gebruiken</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>POST /api/redactie/onderzoek</code></td><td>onderzoeken door het hele archief: lijst en nieuw</td><td>nodig; gebruikt dezelfde AI als <a href="10-zoeken-met-ai.html">hoofdstuk 10</a></td></tr>
+<tr><td><code>GET /api/redactie/onderzoek/{onderzoek}</code></td><td>de stand van één onderzoek</td><td>nodig</td></tr>
+<tr><td><code>POST /api/redactie/onderzoek/{onderzoek}/{actie}</code></td><td>een onderzoek pauzeren, hervatten of stoppen</td><td>nodig</td></tr>
+<tr><td><code>GET /api/redactie/website.zip</code></td><td>de hele site als zip-bestand downloaden</td><td>vervalt; publiceren naar de hosting komt ervoor in de plaats</td></tr>
+</table></div>
+<h2>A5. Technisch beheer (alleen voor de beheerder)</h2>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>GET /api/admin/me</code></td><td>controle van de beheerrol</td><td>nodig</td></tr>
+<tr><td><code>GET /api/admin/dashboard</code></td><td>de stand van alles voor de startpagina</td><td>nodig</td></tr>
+<tr><td><code>GET /api/admin/requests</code></td><td>logboek van aanroepen van de server</td><td>nodig</td></tr>
+<tr><td><code>POST /api/admin/collections/scrape</code>, <code>GET .../status</code>, <code>POST .../stop</code></td><td>het archief opnieuw inlezen uit ZCBS</td><td>nodig; leest straks de bestanden in plaats van de webpagina's</td></tr>
+<tr><td><code>GET</code>, <code>PUT</code> en <code>DELETE /api/admin/ai-search/model</code></td><td>welk AI-model wordt gebruikt</td><td>nodig; hangt af van de keuze in <a href="10-zoeken-met-ai.html">hoofdstuk 10</a></td></tr>
+<tr><td><code>PUT /api/admin/ai-search/method</code>, <code>/model-searches</code>, <code>/short-first</code></td><td>hoe de AI zoekt</td><td>nodig</td></tr>
+<tr><td><code>PUT</code> en <code>DELETE /api/admin/ai-search/write-budget</code></td><td>hoe lang een antwoord mag worden</td><td>nodig</td></tr>
+<tr><td><code>GET</code> en <code>PUT /api/admin/ai-search/mock-request</code></td><td>de AI nadoen bij het testen</td><td>nodig, alleen op test</td></tr>
+<tr><td><code>GET /api/admin/ai-search/turns</code></td><td>gestelde vragen en hoe ze verliepen</td><td>nodig</td></tr>
+<tr><td><code>GET</code>, <code>POST</code> en <code>DELETE /api/admin/ai-search/benchmark</code>, <code>POST .../run</code></td><td>vaste proefvragen om de kwaliteit te meten</td><td>nodig</td></tr>
+<tr><td><code>/api/admin/ai-search/capacity/...</code> (7 adressen)</td><td>proeven met veel vragen tegelijk</td><td>herzien; gemaakt voor de Agent Runtime</td></tr>
+<tr><td><code>GET /api/admin/workflow-log/sessions</code>, <code>/sessions/{nummer}</code>, <code>/logins</code>, <code>/app-logs</code>, <code>/app-logs/overview</code>, <code>/app-logs/versions</code>, <code>/settings-changes</code>, <code>/settings-changes/{nummer}</code>, <code>/version-changes</code>, <code>/sources</code></td><td>het logboek van hkh-workflow lezen</td><td>nodig</td></tr>
+<tr><td><code>GET</code>, <code>POST</code> en <code>DELETE /api/admin/workflow-log/commands</code></td><td>opdrachten op afstand voor hkh-workflow</td><td>nodig</td></tr>
+<tr><td><code>GET</code>, <code>POST</code> en <code>DELETE /api/admin/workflow-log/file-requests</code>, <code>GET .../{nummer}</code>, <code>GET .../{nummer}/files/{bestand}</code></td><td>bestanden opvragen van de werkplek en ze bekijken</td><td>nodig; krijgt de hosting als extra bron</td></tr>
+<tr><td><code>POST /api/admin/preview/test-data/ensure</code></td><td>testgegevens maken op een proefomgeving van het cluster</td><td>vervalt</td></tr>
+</table></div>
+<h2>A6. Voor hkh-workflow (met een eigen sleutel)</h2>
+<div class="tw"><table>
+<tr><th>Adres</th><th>Wat</th><th>In de nieuwe opzet</th></tr>
+<tr><td><code>PUT /api/workflow-log/sessions/{nummer}</code></td><td>een doorloop melden en bijwerken</td><td>nodig</td></tr>
+<tr><td><code>POST /api/workflow-log/logins</code>, <code>/app-logs</code>, <code>/settings-changes</code>, <code>/version-changes</code></td><td>inlogs, logregels en wijzigingen melden</td><td>nodig</td></tr>
+<tr><td><code>GET /api/workflow-log/commands</code>, <code>POST .../{nummer}/result</code></td><td>opdrachten ophalen en de uitkomst melden</td><td>nodig</td></tr>
+<tr><td><code>GET /api/workflow-log/file-requests</code>, <code>PUT .../{nummer}/files</code>, <code>POST .../{nummer}/result</code></td><td>verzoeken om bestanden ophalen, bestanden insturen, uitkomst melden</td><td>nodig</td></tr>
+</table></div>
+<h2>A7. Dossiers en artikelen</h2>
+<p><code>/api/dossiers/...</code> en <code>/api/articles/...</code>, samen 34 adressen. De schermen hiervoor zijn uit de site gehaald; alleen de serverkant bestaat nog. Voorstel: niet overzetten naar <code>hkh-server</code>. De code blijft in de geschiedenis van de repository als het later terug moet komen.</p>
+<h2>A8. Nieuw in <code>hkh-server</code></h2>
+<p>Deze functies heeft het proefmodel niet.</p>
+<div class="tw"><table>
+<tr><th>Wat</th><th>Voor wie</th></tr>
+<tr><td>de site naar de hosting sturen, en de stand en het verslag daarvan</td><td>technisch beheer</td></tr>
+<tr><td>productie naar test kopiëren</td><td>technisch beheer op test</td></tr>
+<tr><td>de hosting bekijken: maplijst en een bestand downloaden, zonder te kunnen schrijven</td><td>technisch beheer</td></tr>
+<tr><td>de back-up starten en de laatste back-up tonen</td><td>technisch beheer</td></tr>
+<tr><td>per container tonen welke versie draait en welke klaarstaan; een container naar een andere versie brengen of terugzetten</td><td>technisch beheer</td></tr>
+</table></div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · ADR 0012. Inloggen met Google en een code per aanroep, zonder cookies</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="../specs/bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · besluiten over de opbouw (ADR's)</h1>
+  <span class="top"><a href="../index.html">Start</a><a href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a class="on" href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle ADR's</a></p>
+<article>
+<h1>ADR 0012. Inloggen met Google en een code per aanroep, zonder cookies</h1>
+<div class="tw"><table>
+<tr><th>Status</th><td>Aanvaard</td></tr>
+<tr><th>Vastgelegd</th><td>14 december 2026</td></tr>
+</table></div>
+<h2>Waarom dit speelt</h2>
+<p>De site staat op de hosting en de API op een ander adres. Het beheer wordt ook thuis gebruikt.</p>
+<h2>Het besluit</h2>
+<ul>
+<li>Inloggen gaat met Google. De server geeft daarna een eigen code terug, die de browser bij elke aanroep meestuurt.</li>
+<li>Er zijn geen cookies. De server bewaart van de code alleen een vingerafdruk.</li>
+<li>Er zijn geen rollen, alleen rechten, los toe te kennen. Een account zonder rechten is een gewone bezoeker.</li>
+</ul>
+<h2>Wat het betekent</h2>
+<ul>
+<li>De HKH beheert geen wachtwoorden.</li>
+<li>Geen cookiemelding en geen risico van aanroepen vanaf een andere site met de cookie van de bezoeker.</li>
+<li>De code staat in de browser; een script van buiten op de pagina zou hem kunnen lezen. Daarom wordt er niets van buiten geladen.</li>
+</ul>
+</article>
+</main>
+</body>
+</html>

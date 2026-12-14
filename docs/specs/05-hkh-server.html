@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HKH · 5. Het programma hkh-server</title>
+<link rel="stylesheet" href="../api/bron/stijl.css">
+<link rel="stylesheet" href="bron/stijl.css">
+</head>
+<body>
+<header>
+  <h1>HKH · het voorstel en het ontwerp</h1>
+  <span class="top"><a href="../index.html">Start</a><a class="on" href="../specs/index.html">Specs</a><a href="../api/index.html">API</a><a href="../modules/index.html">Modules</a><a href="../adr/index.html">ADR's</a><a href="../skills/index.html">Skills</a><a href="../ux/beheer.html">Beheer</a><a href="../mockup-website/index.html">Mockup</a></span>
+</header>
+<main class="los">
+<p class="crumb"><a href="index.html">Alle hoofdstukken op één pagina</a> · <a href="overzicht.html">Overzicht</a></p>
+<article>
+<h1>5. Het programma <code>hkh-server</code></h1>
+<p>Eén Kotlin-programma (Spring Boot, Spring Modulith, zoals de <code>backend</code> van het proefmodel en hkh-workflow) dat de <code>backend</code> en de Python-redactie van het proefmodel vervangt. Het wordt nieuw opgezet in een eigen repository, <code>hkh-website</code>.</p>
+<h2>Eén programma, ook voor het beheer</h2>
+<p>Twee namen lopen makkelijk door elkaar:</p>
+<ul>
+<li><b><code>hkh-server</code></b> is het programma op de Windows-server. Het is de hele API: voor bezoekers van de site én voor het beheer.</li>
+<li><b>Het beheer</b> is de schermen op <code>/beheer/</code>, die <code>hkh-server</code> zelf uitlevert (<a href="03-hosting.html">hoofdstuk 3</a>). Die gebruiken een deel van de API, na inloggen.</li>
+</ul>
+<p>Er is dus geen apart programma voor het beheer. Binnen <code>hkh-server</code> is het een eigen groep modules. Daar is voor gekozen omdat:</p>
+<ul>
+<li>het beheer en de site met dezelfde gegevens werken: een redacteur maakt een activiteit aan, een bezoeker schrijft zich in, de redacteur ziet de lijst. Twee programma's zouden dezelfde database delen of elkaar steeds moeten aanroepen;</li>
+<li>twee programma's bij elke wijziging aan de gegevens tegelijk moeten worden bijgewerkt, en één programma niet uit de pas kan lopen;</li>
+<li>het klein is: een paar redacteuren en een bescheiden aantal bezoekers;</li>
+<li>de grenzen er toch zijn: modules mogen elkaar alleen via afgesproken ingangen gebruiken, en dat wordt bij het bouwen gecontroleerd. Later splitsen blijft mogelijk.</li>
+</ul>
+<p>Een apart programma zou het beheer niet veiliger maken: de redactie werkt ook thuis, dus het moet hoe dan ook van buiten bereikbaar zijn. Het ene echte risico, dat een vastgelopen <code>hkh-server</code> ook het bijwerken blokkeert, is opgevangen doordat test en productie elkaar kunnen terugzetten (<a href="04-windows-server.html">hoofdstuk 4</a>).</p>
+<h2>Wat erin zit</h2>
+<p>Het programma is ingedeeld in vijftien modules. Per module staat in <a href="../modules/index.html">het ontwerp van de modules</a> hoe hij werkt, welke interfaces hij aanbiedt, welke REST-controllers erin zitten en welke tabellen van hem zijn, met een diagram van wie wie aanroept. De besluiten over de opbouw staan bij de <a href="../adr/index.html">ADR's</a>.</p>
+<p>In de kolom Herkomst staan bestanden die eindigen op <code>.py</code>. Dat zijn de Python-programma's van het proefmodel. Ze dienen alleen als voorbeeld van wat het nieuwe deel moet doen en worden niet meer gebruikt: alles wordt Kotlin.</p>
+<div class="tw"><table>
+<tr><th>Module</th><th>Doet</th><th>Herkomst</th></tr>
+<tr><td><a href="../modules/index.html#content"><code>content</code></a></td><td>nieuws, nieuwsbrieven, agenda en exposities: de werkversie, de gepubliceerde versie en de geschiedenis</td><td>nieuw in Kotlin; vervangt <code>website/cms.py</code> uit het proefmodel</td></tr>
+<tr><td><a href="../modules/index.html#render"><code>render</code></a></td><td>de site opbouwen uit sjablonen en inhoud, in een nieuwe editie; de voorbeelden in het beheer</td><td>nieuw in Kotlin; vervangt <code>website/render.py</code> uit het proefmodel</td></tr>
+<tr><td><a href="../modules/index.html#publish"><code>publish</code></a></td><td>publiceren: versies vastleggen, de site opbouwen en laten versturen (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 6</a>)</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#hosting"><code>hosting</code></a></td><td>de verbinding met de webhosting: bestanden sturen en ophalen met ftp</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#media"><code>media</code></a></td><td>foto's en documenten uploaden en verkleinen</td><td>nieuw in Kotlin; vervangt <code>website/cms.py</code> uit het proefmodel</td></tr>
+<tr><td><a href="../modules/index.html#forms"><code>forms</code></a></td><td>inschrijven, wachtlijst, afmelden, contactberichten en aanmeldingen als lid</td><td>nieuw in Kotlin; vervangt <code>website/cms.py</code> uit het proefmodel</td></tr>
+<tr><td><a href="../modules/index.html#mail"><code>mail</code></a></td><td>e-mail versturen, via een wachtrij in de database</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#auth"><code>auth</code></a></td><td>inloggen met Google, de inlogs, de accounts en de rechten</td><td>overnemen uit het proefmodel na nalopen</td></tr>
+<tr><td><a href="../modules/index.html#collection"><code>collection</code></a></td><td>het archief: inlezen uit de bestanden van ZCBS, zoeken, en de regel voor niet-gepubliceerde stukken</td><td>het inlezen nieuw; het zoeken overnemen na nalopen</td></tr>
+<tr><td><a href="../modules/index.html#aisearch"><code>aisearch</code></a></td><td>zoeken met AI</td><td>de aanroep van de AI nieuw (<a href="10-zoeken-met-ai.html">hoofdstuk 10</a>); de rest overnemen na nalopen</td></tr>
+<tr><td><a href="../modules/index.html#workflowlog"><code>workflowlog</code></a></td><td>logboek van hkh-workflow, bestanden opvragen, opdrachten op afstand</td><td>overnemen uit het proefmodel na nalopen</td></tr>
+<tr><td><a href="../modules/index.html#operations"><code>operations</code></a></td><td>het loket naar de bijwerker: containers bijwerken, back-ups maken en terugzetten (<a href="04-windows-server.html">hoofdstuk 4</a>)</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#environment"><code>environment</code></a></td><td>test vullen met een kopie van productie (<a href="06-08-publiceren-en-omgevingen.html">hoofdstuk 7</a>)</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#audit"><code>audit</code></a></td><td>de logboeken: gebeurtenissen, aanroepen van de API en handelingen in het beheer</td><td>nieuw</td></tr>
+<tr><td><a href="../modules/index.html#overview"><code>overview</code></a></td><td>de tellingen voor de startschermen van het beheer, en de status voor de site</td><td>nieuw</td></tr>
+</table></div>
+<p>De sjablonen zijn nu Jinja. Voor Kotlin bestaat Pebble, met bijna dezelfde schrijfwijze; de sjablonen in <code>website/templates</code> van het proefmodel kunnen dan grotendeels worden overgenomen. Het JavaScript en de CSS van de site (<code>website/assets</code>) en het beheerscherm (<code>website/admin</code>) gaan als uitgangspunt mee naar de nieuwe repository. Hoe de code is ingedeeld en wat er apart wordt uitgerold, staat in <a href="16-modules-en-uitrollen.html">hoofdstuk 16</a>.</p>
+<p>De tests van de redactie uit het proefmodel (<code>website/test_editorial.py</code>: rollen, versieconflicten, publiceren, wachtlijsten, afmelden) worden eerst als tests in Kotlin overgezet. Zij leggen vast wat het nieuwe deel moet doen.</p>
+<h2>Opnieuw beginnen, in een nieuwe repository</h2>
+<p>De nieuwe site wordt opnieuw opgezet, in een nieuwe repository: <code>hkh-website</code>. Het proefmodel in de repository <code>hkh</code> blijft bestaan en blijft draaien op het cluster.</p>
+<p>Dat geeft twee dingen:</p>
+<ul>
+<li><b>De oude code blijft na te lezen.</b> Niets wordt weggegooid of omgebouwd; bij elke vraag hoe iets in het proefmodel werkte, is het antwoord op te zoeken.</li>
+<li><b>De twee versies zijn in de browser naast elkaar te leggen.</b> Het proefmodel draait door, zodat de nieuwe site scherm voor scherm met de oude te vergelijken is.</li>
+</ul>
+<p>Waarom opnieuw en niet verder bouwen op de bestaande backend:</p>
+<ul>
+<li><b>De kern verandert toch.</b> Het archief wordt ingelezen uit bestanden in plaats van via het web, het zoeken met AI roept de modellen zelf aan in plaats van via de Agent Runtime, en het beheer wordt hoe dan ook nieuw.</li>
+<li><b>Er zit veel in wat vervalt:</b> dossiers, de proefomgevingen van het cluster, de proeven met veel vragen tegelijk. Verder bouwen zou betekenen dat eerst allemaal weghalen.</li>
+<li><b>De database kan in één keer goed.</b> Het proefmodel heeft 44 opeenvolgende aanpassingen van de tabellen, waarin de hele zoektocht zit. De nieuwe begint met één schema.</li>
+</ul>
+<p>Het kost meer werk dan verder bouwen. Dat is een bewuste keuze: liever in één keer goed.</p>
+<p>Zo gaat het in zijn werk:</p>
+<ul>
+<li><b>Een leeg project</b> met de opbouw zoals die nu bedoeld is.</li>
+<li><b>Per module bewust beslissen:</b> nieuw schrijven, of overnemen uit het proefmodel na nalopen. Niets komt er ongezien in. De kolom Herkomst in de tabel hierboven zegt per module wat het uitgangspunt is.</li>
+<li><b>De adressen en de tabellen worden opnieuw ontworpen.</b> Bijlage A en B zijn een inventaris van het proefmodel, om niets te vergeten; de namen en de indeling daar hoeven niet terug te komen. Het ontwerp van de nieuwe API staat in <a href="15-ontwerp-van-de-api.html">hoofdstuk 15</a>; het nieuwe schema van de database volgt daaruit.</li>
+<li><b>De tests van het proefmodel zijn de lijst van wat het moet kunnen.</b> In die tests liggen de uitzonderingen vast die onderweg zijn opgelost. Ze worden per module overgezet of vervangen, zodat er geen ongemerkt verdwijnt.</li>
+<li><b>Eén overzetting van gegevens:</b> de uitkomsten van de AI over de ruim 5.000 lange stukken van het archief. Die hebben veel tijd en rekenwerk gekost en worden overgenomen in de nieuwe database, niet opnieuw gemaakt. De inhoud van de site wordt in stap 7 overgezet (<a href="11-13-beveiliging-stappen-open-punten.html">hoofdstuk 12</a>).</li>
+</ul>
+<p>Wat niet meekomt naar de nieuwe repository: de Python-redactie, de Flutter-beheerapp (<code>frontend-admin</code>), alles onder <code>deploy/</code> (OpenShift, ArgoCD, sealed secrets), de previews per pull request, de containerbuilds en de dossiers.</p>
+<p>Het proefmodel gaat pas uit als de nieuwe site het heeft overgenomen (<a href="11-13-beveiliging-stappen-open-punten.html">hoofdstuk 12</a>). Tot die tijd meldt hkh-workflow zich nog bij het logboek van het proefmodel.</p>
+<p>Nog te beslissen: de Flutter-onderzoeksapp (<code>frontend</code>), die nu onder <code>/onderzoek/</code> hangt. Die kan als gebouwde bestanden mee naar de hosting, of vervallen als het zoekscherm van de nieuwe site volstaat.</p>
+<h2>Waar het beheerscherm staat</h2>
+<p>Het beheerscherm (<code>website/admin</code>) is HTML en JavaScript, zonder eigen programma erachter. Het logt in met een code die het bij elke aanroep meestuurt.</p>
+<p><code>hkh-server</code> levert het zelf uit, op <code>/beheer/</code>, via de verbinding naar buiten. Het staat niet op de hosting (<a href="03-hosting.html">hoofdstuk 3</a>): wie daar een bestand zou kunnen wijzigen, zou anders de inlog van de beheerder kunnen opvangen.</p>
+<ul>
+<li><b>Bijwerken:</b> het scherm zit in de image van <code>hkh-server</code>. Scherm en server passen daardoor altijd bij elkaar.</li>
+<li><b>Als de server uit staat:</b> dan is er geen beheer. Terugzetten kan via het beheer van de andere omgeving.</li>
+<li><b>Bescherming:</b> inloggen met Google, rechten per persoon, en een grens aan het aantal pogingen.</li>
+</ul>
+<p>De API krijgt het adres <code>api.</code> van de HKH (<a href="09-verbinding-naar-buiten.html">hoofdstuk 9</a>). Er worden geen cookies gebruikt.</p>
+<h2>Het archief inlezen</h2>
+<p><b>Nu:</b> het proefmodel leest het archief in door de pagina's van ZCBS één voor één op te vragen via het web.</p>
+<p><b>Straks:</b> de gegevensbestanden van ZCBS staan op dezelfde hosting. <code>hkh-server</code> haalt die bestanden met ftp op en leest ze rechtstreeks in. Dat is sneller, vollediger en belast de site van ZCBS niet. Het inlezen blijft alleen-lezen: er wordt niets aan de bestanden van ZCBS veranderd.</p>
+<p><b>Test neemt het archief over van productie.</b> Van elk nieuw lang stuk maakt de AI een samenvatting en trefwoorden. Dat kost geld bij de aanbieder van de AI, en het is zonde om het voor test nog een keer te doen. Daarom leest alleen productie in. Test neemt elke nacht het archief van productie over: de stukken, de teksten, de samenvattingen en de trefwoorden.</p>
+<p>Om het inlezen of het samenvatten zelf te proberen, bijvoorbeeld met een ander model of een andere opdracht aan de AI, zet de beheerder test om naar zelf inlezen. De AI van test maakt dan de samenvattingen, tot een aantal per nacht dat erbij wordt opgegeven. Wordt test weer teruggezet, dan neemt het de volgende nacht alles weer over van productie.</p>
+<p>Uit te zoeken: in welke mappen de gegevensbestanden staan, hoe ze zijn opgebouwd, en hoe <code>hkh-server</code> merkt dat er iets is gewijzigd, zodat niet elke keer alles opnieuw hoeft.</p>
+<h2>Stukken die nog niet gepubliceerd zijn</h2>
+<p>Met het rechtstreeks inlezen komt er een nieuwe regel bij. In ZCBS heeft een stuk een kenmerk "gepubliceerd". Staat dat uit, dan toont ZCBS het stuk niet. In de bestanden staat het wel, en dus straks ook in de database van <code>hkh-server</code>.</p>
+<p>De aanleiding is het tijdschrift Heemskring. Daar betalen leden voor. De nummers staan in het archief, maar worden pas na vijf jaar op gepubliceerd gezet.</p>
+<p>Er zijn dus twee soorten niet-gepubliceerde stukken, en ze worden verschillend behandeld:</p>
+<ul>
+<li><b>Heemskring:</b> het stuk is af en gecontroleerd, maar nog niet vrij. De AI mag het gebruiken.</li>
+<li><b>Alle andere stukken:</b> het stuk is mogelijk nog niet goed gecontroleerd. Het bestaat voor bezoekers en voor de AI niet.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Onderdeel</th><th>Heemskring, niet gepubliceerd</th><th>Ander stuk, niet gepubliceerd</th></tr>
+<tr><td>Gewoon zoeken in het archief</td><td>komt niet in de resultaten</td><td>komt niet in de resultaten</td></tr>
+<tr><td>Een stuk opvragen op nummer</td><td>geweigerd, met de melding dat het stuk nog niet openbaar is</td><td>geweigerd, alsof het stuk niet bestaat</td></tr>
+<tr><td>Afbeelding, pdf en miniatuur</td><td>niet getoond; er gaat geen miniatuur naar de hosting</td><td>niet getoond; er gaat geen miniatuur naar de hosting</td></tr>
+<tr><td>Zoeken met AI</td><td>de AI mag het stuk lezen en gebruiken, onder voorbehoud (zie hieronder)</td><td>de AI krijgt het stuk niet te zien</td></tr>
+<tr><td>Samenvatting en trefwoorden door de AI</td><td>worden gemaakt</td><td>worden pas gemaakt als het stuk gepubliceerd is</td></tr>
+<tr><td>Bronnen bij een antwoord van de AI</td><td>het stuk wordt genoemd (titel, jaar), maar openen kan niet: "dit stuk is nog niet openbaar"</td><td>komt niet voor</td></tr>
+<tr><td>Gedeelde antwoorden en de pdf van een antwoord</td><td>dezelfde regel als bij de bronnen</td><td>komt niet voor</td></tr>
+</table></div>
+<p>De server moet een stuk van Heemskring dus kunnen herkennen. Uit te zoeken: of dat aan de collectie in ZCBS te zien is, of aan een ander kenmerk. Bij twijfel geldt de strenge regel.</p>
+<p>Dit wordt op één plek in de server afgedwongen, niet in het JavaScript van de site. Het kenmerk wordt bij elke keer inlezen bijgewerkt, zodat een nummer vanzelf zichtbaar wordt zodra de HKH het publiceert.</p>
+<p><b>Voorbehoud bij de AI en Heemskring.</b> Als de AI een stuk mag lezen, kan de inhoud in het antwoord terechtkomen: samengevat, of letterlijk als iemand erom vraagt. Wie gericht doorvraagt, kan zo een artikel uit een recent nummer grotendeels te lezen krijgen zonder te betalen. De HKH moet dus kiezen:</p>
+<ol>
+<li>de AI mag niet-gepubliceerde stukken vrij gebruiken;</li>
+<li>de AI mag ze gebruiken om iets te vinden en kort te noemen, maar niet uitgebreid weergeven of citeren. Dat is een opdracht aan de AI en houdt de meeste gevallen tegen, maar het is geen slot;</li>
+<li>alleen ingelogde leden krijgen antwoorden waarin deze stukken zijn gebruikt;</li>
+<li>de AI mag ze niet gebruiken.</li>
+</ol>
+<p>Dezelfde vraag geldt voor de samenvattingen en trefwoorden die de AI van een nummer van Heemskring heeft gemaakt: ook die mogen bij een niet-gepubliceerd nummer niet zomaar getoond worden.</p>
+<p>Een tweede punt om na te gaan: als de pdf's van recente nummers op de hosting in een openbare map staan, zijn ze voor iemand die het adres kent toch op te vragen, ook al toont ZCBS ze niet. Dat staat los van de nieuwe site, maar het is goed om te weten.</p>
+<h2>Afbeeldingen en pdf's van het archief</h2>
+<p>De opmaak van het archief staat op de hosting: de pagina, de stijl en het JavaScript zijn gewone bestanden. Het JavaScript vraagt gegevens op bij <code>hkh-server</code> en bouwt daar zelf de pagina van. De server geeft dus JSON terug, met één uitzondering.</p>
+<p><b>Nu:</b> de afbeeldingen en pdf's van archiefstukken lopen ook via de server (<code>/api/collection-media/...</code> en <code>/api/collection-thumbnail/...</code>). De server haalt het bestand op bij ZCBS en geeft het door. Dat had in het proefmodel twee redenen:</p>
+<ul>
+<li>de site stond op een ander adres dan ZCBS, en dat adres moest niet zichtbaar zijn;</li>
+<li>van een pdf-scan maakt de server een kleine afbeelding van de eerste bladzijde, als miniatuur.</li>
+</ul>
+<p><b>In de nieuwe opzet</b> staan de site en ZCBS op dezelfde hosting. De eerste reden vervalt dus, en het doorgeven wordt een omweg: elke foto reist van de hosting naar de Windows-server en via de tunnel weer naar de bezoeker. Dat kost bandbreedte van de HKH en maakt het archief trager.</p>
+<p>Voorstel:</p>
+<ul>
+<li><b>Afbeeldingen en pdf's:</b> de JSON wijst rechtstreeks naar het bestand op de hosting. De server geeft ze niet meer door. Het herstellen van oude adressen (sommige stukken verwijzen naar een viewer in plaats van naar de pdf zelf) blijft, maar gebeurt bij het maken van de JSON.</li>
+<li><b>Miniaturen van pdf-scans:</b> niet meer maken op het moment dat een bezoeker erom vraagt, maar één keer bij het inlezen van het archief, en dan als bestand naar de hosting sturen. Daarna zijn ook de miniaturen gewone bestanden.</li>
+</ul>
+<p>Het resultaat: de server geeft bij zoeken alleen nog JSON terug, en een bezoeker die door zoekresultaten bladert, belast de Windows-server nauwelijks.</p>
+<p>Een bijkomend punt: in het proefmodel staat het adres van het cluster vast in de code. In de nieuwe opzet is dat een instelling.</p>
+</article>
+</main>
+</body>
+</html>
